@@ -247,6 +247,7 @@ The final browser evidence contains **25 passed checks**: seventeen served-appli
 | [Final integrated suite](../evidence/final-tests.json) | 75 automated tests, including deterministic packaging and native/packaged worker parity; full output retained beside the report |
 | [Full Atlas qualification](../evidence/qualification.json) | Every saved observation fingerprint, two seeded runs, JSON checkpoint roundtrip and 17 additional exact continuation ticks |
 | [GitHub CI checkpoint](../evidence/ci-checkpoint.json) | Linux Node 22/24 and Windows Node 24: fresh checkout, installation, tests, build, Atlas validation and quick numerical qualification |
+| [Final source CI](../evidence/ci-final.json) | All three platform/runtime jobs passed for application commit `3df68224e907ce3d3719b766441626bd0bd0e756`, including all 75 tests and the standalone build |
 | [Browser numerics](../evidence/browser-numerics.json) | Seven models in Chromium and Firefox against Node, including checkpoint continuation |
 | [Browser workflows](../evidence/browser-ui.json) | Actual rendering, stepping, intervention, import/export, malformed import preservation, branching, probes, Life rules and worker search |
 | [Atlas provenance audit](../campaigns/results/provenance-audit.json) | 32/32 entries consistent with source definitions, observed hashes, longer horizons and thumbnails |

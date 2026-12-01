@@ -10,6 +10,8 @@ MICROCOSM is a working instrument for exploring the space between equations, mat
 
 The evolving field is the centre of the laboratory. Its Atlas contains reproducible specimens drawn from recorded search campaigns and explicit reference controls. An independent discovery worker explores new parameter combinations while the main instrument remains available for observation.
 
+The mission evaluated **236 candidates in six campaigns** and curated **32 Atlas worlds: 24 search-derived specimens and eight reference controls**. All 32 reproduce their recorded observation fingerprints. The [GENESIS-001 mission report](docs/GENESIS-001-REPORT.md) records the discoveries, controlled experiments, failed hypotheses and qualification evidence.
+
 ## Start the laboratory
 
 **Open the ready-to-run [MICROCOSM.html](distribution/MICROCOSM.html) from the downloaded repository.** Save the HTML file to your computer and double-click it. The standalone instrument includes its engine, all 32 Atlas specimens, real thumbnails and discovery worker. It runs locally without Node.js, an account or a network connection. Chromium and Firefox are the qualified browsers.
@@ -54,7 +56,7 @@ Only the optional server launcher requires Node.js; the standalone HTML does not
 
 Start with **Lacuna Reef**. Pause it, step once, then resume. Paint a small patch into the activator field and watch the disturbance evolve. Restart from its seed to recover the unmodified experiment.
 
-Then open **Ember Estuary**, **Chromatic Faults**, **Ivory Labyrinth**, and **Radial Memory**. These use different computational mechanisms: excitable activation/recovery, discrete phase invasion, nonlocal continuous growth, and mobile agents reinforcing a shared trail field. The differences are in their rules and state, not just their palettes.
+Then open **Repellent Tide**, **Ember Estuary**, **Chromatic Faults**, **Ivory Labyrinth**, and **Radial Memory**. These use different computational mechanisms: reciprocal agent/chemical feedback, excitable activation/recovery, discrete phase invasion, nonlocal continuous growth, and mobile agents reinforcing a shared trail field. The differences are in their rules and state, not just their palettes.
 
 Select **Observe**, place a point probe, and watch the numerical trace. Pin a reference state before changing parameters. Select **Record → Export exact checkpoint** when you want to preserve an intervention.
 
@@ -132,11 +134,14 @@ A candidate's score is a search heuristic. It is not a measure of biological lif
 - [Discovery and metrics](docs/DISCOVERY.md) explains search, descriptors and failure handling.
 - [Architecture](docs/ARCHITECTURE.md) explains the shared engine, CPU choice, world model and deterministic boundaries.
 - [Research sources](docs/RESEARCH-SOURCES.md) records the mathematical and computational prior art.
+- [Measured performance](docs/PERFORMANCE.md) reports 31 cloud workloads with raw wall-clock and process CPU samples.
 - `campaigns/` retains actual campaign definitions, results and candidate histories.
 - `atlas/index.json` is the authoritative retained specimen index.
 - `evidence/` holds qualification outputs, image evidence and measured performance.
 
 ## Qualification
+
+The final integrated suite passes **75 tests**. Full qualification reproduces all **32 Atlas specimens**, and browser evidence records **25 successful interaction/delivery checks** across explicitly retained sessions. [Final source CI](evidence/ci-final.json) passed on Linux with Node 22 and 24 and on Windows with Node 24. The [mission report](docs/GENESIS-001-REPORT.md#qualification-and-evidence) explains the exact scope and source commits.
 
 ```sh
 npm test
