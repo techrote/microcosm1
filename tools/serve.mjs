@@ -2,7 +2,7 @@ import http from 'node:http';
 import { readFile, stat, realpath } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const project = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const project = resolve(fileURLToPath(new URL(import.meta.url.endsWith('/launch.mjs') ? '.' : '..', import.meta.url)));
 const args = process.argv.slice(2);
 const portArg = args.indexOf('--port'), rootArg = args.indexOf('--root'), hostArg = args.indexOf('--host');
 const port = Number(portArg >= 0 ? args[portArg + 1] : process.env.PORT || 4173);
