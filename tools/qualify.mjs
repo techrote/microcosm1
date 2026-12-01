@@ -23,7 +23,7 @@ for(const d of atlas){
       const saved=JSON.parse(JSON.stringify(a.snapshot())),restored=restoreWorld(saved);
       if(a.hash()!==restored.hash())throw new Error('Snapshot roundtrip mismatch');
       a.step(17);restored.step(17);if(a.hash()!==restored.hash())throw new Error('Continuation mismatch');
-      const metrics=measureWorld(b);if(Object.values(metrics).some(v=>typeof v==='number'&&!Number.isFinite(v)))throw new Error('Nonfinite metric');
+      const metrics=measureWorld(b);if(Object.values(metrics).some(v=>typeof v==='number'&&!Number.isFinite(v)))throw new Error('Nonfinite metric');if(!metrics.bounded)throw new Error('Scalar state outside model domain');
       result.reproduced=true;result.tick=b.tick;result.hash=b.hash();result.snapshotContinuationTicks=17;result.metrics=metrics;
       const expected=d.provenance?.stateHash||d.provenance?.hash||d.observation?.stateHash;
       if(expected&&!quick){result.recordedHash=expected;result.recordedHashMatches=expected===b.hash();if(!result.recordedHashMatches)throw new Error('Recorded Atlas hash mismatch');}

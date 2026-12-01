@@ -1,0 +1,16 @@
+{
+  "id": "genesis-ecologies-novelty",
+  "seed": 120109,
+  "families": [
+    "physarum",
+    "hybrid"
+  ],
+  "strategy": "novelty",
+  "candidates": 40,
+  "steps": 700,
+  "width": 96,
+  "height": 96,
+  "retain": 12,
+  "sampleEvery": 50,
+  "mutationStrength": 0.18
+}

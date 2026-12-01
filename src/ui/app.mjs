@@ -1,0 +1,945 @@
+import {
+  ENGINE_VERSION,FAMILIES,createExperiment,validateExperiment,createWorld,restoreWorld,parseLifeRule,formatLifeRule
+}
+from '../engine/index.mjs';
+import {
+  PALETTES,colorize
+}
+from '../render/color.mjs';
+import {
+  measureWorld,mutateExperiment
+}
+from '../discovery/index.mjs';
+import {
+  shell
+}
+from './shell.mjs';
+import {
+  icon
+}
+from './icons.mjs';
+import {
+  clamp,esc,slug,number,csv,download,parseImport,screenToCell,nextFrame
+}
+from './helpers.mjs';
+import {
+  lineChart,histogram,COLORS
+}
+from './charts.mjs';
+document.getElementById('app').innerHTML=shell();
+const $=id=>document.getElementById(id);
+const state={
+  world:null,atlas:[],playing:false,loading:false,loadToken:0,skipWarm:false,dirty:false,tool:'paint',render:{
+    palette:'lagoon',channel:'v',mode:'scalar',gain:1
+  },rgba:null,metrics:null,previous:null,previousTick:null,trace:[],sampleEvery:32,nextSample:32,probes:[],checkpoints:[],pinned:null,zoom:1,panX:0,panY:0,needsRender:true,pointer:null,worker:null,campaign:null,discoveryRunning:false
+};
+const canvas=$('world-canvas'),ctx=canvas.getContext('2d',{
+  alpha:false
+});
+let toastTimer,throughputAt=performance.now(),throughputTicks=0;
+function toast(message,error=false){
+  clearTimeout(toastTimer);
+  $('toast').textContent=message;
+  $('toast').classList.toggle('error',error);
+  $('toast').hidden=false;
+  toastTimer=setTimeout(()=>$('toast').hidden=true,error?8000:4000);
+}
+function safe(action){
+  return (...args)=>{
+    try{
+      const result=action(...args);
+      if(result?.catch)result.catch(reportError);
+    }
+    catch(error){
+      reportError(error);
+    }
+  };
+}
+function reportError(error){
+  console.error(error);
+  toast(error.message||String(error),true);
+}
+function setPlaying(value){
+  state.playing=!!value;
+  $('play-toggle').innerHTML=icon(state.playing?'pause':'play');
+  $('play-toggle').setAttribute('aria-label',state.playing?'Pause simulation':'Play simulation');
+  $('run-state').textContent=state.loading?'PREPARING':state.playing?'EVOLVING':'PAUSED';
+  $('run-dot').classList.toggle('paused',!state.playing);
+}
+function setEditing(enabled){
+  document.querySelectorAll('#parameter-controls input').forEach(input=>input.disabled=!enabled);
+  $('mutate-world').disabled=!enabled;
+  $('restore-parameters').disabled=!enabled;
+}
+function markDirty(){
+  state.dirty=true;
+  $('world-modified').hidden=false;
+  $('world-hash').textContent='';
+}
+function currentDefinition(){
+  if(!state.world)throw new Error('No world is loaded.');
+  const def=structuredClone(state.world.definition);
+  def.name=$('experiment-name').value.trim()||def.name;
+  def.parameters={
+    ...state.world.parameters
+  };
+  def.render={
+    ...state.render
+  };
+  def.steps=0;
+  def.provenance={
+    ...def.provenance,parentSpecimen:state.world.definition.id,editedAtTick:state.world.tick,exportedFrom:'MICROCOSM laboratory',exportKind:'definition',note:'Fresh seeded experiment. Painted state is only retained in checkpoints.'
+  };
+  return validateExperiment(def);
+}
+function currentSnapshot(){
+  const snapshot=state.world.snapshot();
+  snapshot.definition.name=$('experiment-name').value.trim()||snapshot.definition.name;
+  snapshot.definition.render={
+    ...state.render
+  };
+  return snapshot;
+}
+// Validate the candidate before replacing current state: failed imports preserve the world.
+async function loadWorld(definition,{
+  warm=true,checkpoint=null,play=true
+}
+={
+}){
+  const candidate=checkpoint?restoreWorld(checkpoint):createWorld(validateExperiment(definition));
+  const token=++state.loadToken;
+  state.world=candidate;
+  state.loading=true;
+  state.skipWarm=false;
+  state.dirty=!!checkpoint;
+  state.previous=null;
+  state.previousTick=null;
+  state.trace=[];
+  state.metrics=null;
+  state.probes=[];
+  state.nextSample=candidate.tick+state.sampleEvery;
+  state.zoom=1;
+  state.panX=0;
+  state.panY=0;
+  state.rgba=null;
+  const meta=FAMILIES[candidate.definition.family],render=candidate.definition.render||{
+  };
+  state.render={
+    palette:PALETTES[render.palette]?render.palette:'lagoon',channel:meta.channels.includes(render.channel)?render.channel:meta.defaultChannel,mode:['scalar','gradient','contour'].includes(render.mode)?render.mode:'scalar',gain:clamp(render.gain||1,.1,20)
+  };
+  setPlaying(false);
+  describeWorld();
+  buildParameters();
+  setEditing(false);
+  fitCanvas();
+  draw();
+  sample('initial');
+  const target=warm&&!checkpoint?Math.min(20000,Math.max(0,Number(candidate.definition.steps)||0)):candidate.tick;
+  $('loading-overlay').hidden=target<=candidate.tick;
+  $('loading-title').textContent='Reproducing '+candidate.definition.name;
+  $('loading-progress').max=Math.max(1,target);
+  $('loading-progress').value=candidate.tick;
+  try{
+    while(candidate.tick<target&&token===state.loadToken&&!state.skipWarm){
+      const began=performance.now();
+      do{
+        candidate.step(1);
+        if(candidate.tick>=state.nextSample){
+          sample('interval');
+          state.nextSample=candidate.tick+state.sampleEvery;
+        }
+      }
+      while(candidate.tick<target&&performance.now()-began<12);
+      $('loading-progress').value=candidate.tick;
+      $('loading-detail').textContent=`Tick ${candidate.tick.toLocaleString()} of ${target.toLocaleString()} · identical rules, recorded seed`;
+      state.needsRender=true;
+      draw();
+      await nextFrame();
+    }
+  }
+  catch(error){
+    if(token===state.loadToken){
+      state.loading=false;
+      $('loading-overlay').hidden=true;
+      setEditing(true);
+      setPlaying(false);
+      $('health-status').textContent='Simulation halted: '+error.message;
+    }
+    throw error;
+  }
+  if(token!==state.loadToken)return;
+  state.loading=false;
+  $('loading-overlay').hidden=true;
+  setEditing(true);
+  state.nextSample=candidate.tick+state.sampleEvery;
+  sample('observation');
+  setPlaying(play);
+  state.needsRender=true;
+  draw();
+  updateAtlasSelection();
+}
+function describeWorld(){
+  const w=state.world,d=w.definition,m=FAMILIES[d.family];
+  $('world-name').textContent=d.name;
+  $('world-description').textContent=d.description||m.description;
+  $('family-label').textContent=m.name.toUpperCase();
+  $('specimen-code').textContent='SPECIMEN '+(d.id||'CUSTOM').slice(0,22).toUpperCase();
+  $('model-name').textContent=m.name;
+  $('model-description').textContent=m.description;
+  $('dimensions-label').textContent=`${w.width} × ${w.height}`;
+  $('boundary-label').textContent=d.boundary==='wrap'?'TOROIDAL BOUNDARY':'REFLECTING BOUNDARY';
+  $('seed-label').textContent='SEED '+d.seed;
+  $('engine-label').textContent='CPU / ENGINE '+ENGINE_VERSION;
+  $('experiment-name').value=d.name;
+  $('world-modified').hidden=!state.dirty;
+  $('health-status').textContent='Deterministic CPU engine';
+  $('world-hash').textContent='';
+  $('channel-select').replaceChildren(...m.channels.map(c=>new Option(c,c)));
+  $('palette-select').value=state.render.palette;
+  $('channel-select').value=state.render.channel;
+  $('mapping-select').value=state.render.mode;
+  $('gain-range').value=state.render.gain;
+  $('gain-value').textContent=number(state.render.gain,1);
+  $('smooth-display').checked=!['life','cyclic'].includes(d.family);
+  canvas.style.imageRendering=$('smooth-display').checked?'auto':'pixelated';
+  const provenance=[['Engine',ENGINE_VERSION],['Seed',d.seed],['Family',d.family],['Domain',`${w.width} × ${w.height}`],['Initialization',d.initialization?.kind||'default'],['Observation tick',d.steps||0]];
+  $('provenance-details').innerHTML=provenance.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('provenance-json').textContent=JSON.stringify(d.provenance||{
+  },null,2).slice(0,30000);
+  updateLegend();
+  updateProbes();
+}
+function buildParameters(){
+  const boundWorld=state.world,meta=FAMILIES[state.world.definition.family],root=$('parameter-controls');
+  root.replaceChildren();
+  if(state.world.definition.family==='life'){
+    const label=document.createElement('label');
+    label.className='stacked-field';
+    label.innerHTML='<span>Birth / survival rule</span><input id="life-rule" aria-label="Life birth survival rule" placeholder="B3/S23">';
+    root.append(label);
+    $('life-rule').value=formatLifeRule(state.world.parameters);
+    $('life-rule').addEventListener('change',safe(()=>{
+      if(state.world!==boundWorld||state.loading)return;
+      const values=parseLifeRule($('life-rule').value);
+      for(const [key,value] of Object.entries(values))state.world.setParameter(key,value);
+      markDirty();
+      for(const key of ['birthMask','survivalMask']){
+        $('param-'+key).value=state.world.parameters[key];
+        $('value-'+key).value=state.world.parameters[key];
+      }
+      $('life-rule').value=formatLifeRule(state.world.parameters);
+    }));
+  }
+  for(const [key,p] of Object.entries(meta.parameters)){
+    const div=document.createElement('div');
+    div.className='parameter-control';
+    const value=state.world.parameters[key];
+    div.innerHTML=`<div class="parameter-header"><label for="param-${key}">${esc(p.label)}</label><input id="value-${key}" type="number" aria-label="${esc(p.label)} exact value" min="${p.min}" max="${p.max}" step="${p.step}" value="${value}"></div><input id="param-${key}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${value}"><div class="parameter-range"><span>${p.min}</span><span>${p.max}</span></div>`;
+    root.append(div);
+    const range=$('param-'+key),input=$('value-'+key);
+    const change=source=>safe(()=>{
+      if(state.world!==boundWorld||state.loading)return;
+      const v=Number(source.value);
+      if(!Number.isFinite(v)||v<p.min||v>p.max)throw new Error(`${p.label} must be between ${p.min} and ${p.max}.`);
+      state.world.setParameter(key,v);
+      range.value=state.world.parameters[key];
+      input.value=state.world.parameters[key];
+      markDirty();
+      state.needsRender=true;
+    });
+    range.addEventListener('input',change(range));
+    input.addEventListener('change',change(input));
+  }
+}
+function updateLegend(){
+  const c=document.createElement('canvas');
+  c.width=100;
+  c.height=1;
+  const fake={
+    width:100,height:1,field:Float32Array.from({
+      length:100
+    },(_,i)=>i/99)
+  };
+  const colors=colorize(fake,{
+    palette:state.render.palette,gain:state.render.gain
+  });
+  c.getContext('2d').putImageData(new ImageData(colors,100,1),0,0);
+  $('color-legend').style.background=`url(${c.toDataURL()}) center / 100% 100%`;
+  $('channel-label').textContent=`${state.render.mode==='scalar'?'FIELD':state.render.mode.toUpperCase()} ${state.render.channel.toUpperCase()}`;
+}
+function fitCanvas(){
+  if(!state.world)return;
+  const stage=$('scope-stage'),w=state.world.width,h=state.world.height;
+  const scale=Math.min((stage.clientWidth-78)/w,(stage.clientHeight-92)/h)*state.zoom;
+  canvas.style.width=Math.max(1,w*scale)+'px';
+  canvas.style.height=Math.max(1,h*scale)+'px';
+  canvas.style.left=`calc(50% + ${state.panX}px)`;
+  canvas.style.top=`calc(50% + ${state.panY}px)`;
+  $('zoom-label').textContent=number(state.zoom,1)+'×';
+  drawOverlays();
+}
+function draw(){
+  if(!state.world)return;
+  const w=state.world;
+  if(canvas.width!==w.width||canvas.height!==w.height){
+    canvas.width=w.width;
+    canvas.height=w.height;
+    state.rgba=null;
+  }
+  if(state.needsRender||state.loading){
+    state.rgba=colorize(w,state.render,state.rgba);
+    ctx.putImageData(new ImageData(state.rgba,w.width,w.height),0,0);
+    state.needsRender=false;
+  }
+  $('tick-counter').textContent=String(w.tick).padStart(6,'0');
+  drawOverlays();
+}
+function drawOverlays(){
+  if(!state.world)return;
+  const overlay=$('overlay-canvas'),stage=$('scope-stage').getBoundingClientRect(),r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  if(overlay.width!==Math.round(stage.width*dpr)||overlay.height!==Math.round(stage.height*dpr)){
+    overlay.width=Math.round(stage.width*dpr);
+    overlay.height=Math.round(stage.height*dpr);
+  }
+  const c=overlay.getContext('2d');
+  c.setTransform(dpr,0,0,dpr,0,0);
+  c.clearRect(0,0,stage.width,stage.height);
+  state.probes.forEach((p,i)=>{
+    const x=r.left-stage.left+(p.x+.5)/state.world.width*r.width,y=r.top-stage.top+(p.y+.5)/state.world.height*r.height;
+    c.strokeStyle=COLORS[i];
+    c.fillStyle=COLORS[i];
+    c.lineWidth=1;
+    c.beginPath();
+    c.arc(x,y,6,0,Math.PI*2);
+    c.moveTo(x-10,y);
+    c.lineTo(x-3,y);
+    c.moveTo(x+3,y);
+    c.lineTo(x+10,y);
+    c.moveTo(x,y-10);
+    c.lineTo(x,y-3);
+    c.moveTo(x,y+3);
+    c.lineTo(x,y+10);
+    c.stroke();
+    c.font='9px monospace';
+    c.fillText('P'+(i+1),x+10,y-9);
+  });
+}
+// Manual steps and interventions have different lags from the regular 32-tick sample.
+function sample(reason='interval'){
+  if(!state.world)return;
+  const w=state.world;
+  if(reason==='observation'&&state.previousTick===w.tick)return;
+  const activityInterval=state.previousTick===null?0:w.tick-state.previousTick,m=measureWorld(w,state.previous);
+  state.previous=new Float32Array(w.field);
+  state.previousTick=w.tick;
+  state.metrics=m;
+  const row={
+    tick:w.tick,reason,activityInterval,...m
+  };
+  state.probes.forEach((p,i)=>{
+    const v=w.fields[state.render.channel]?.[p.y*w.width+p.x]??0;
+    p.values.push(v);
+    if(p.values.length>160)p.values.shift();
+    row['probe'+(i+1)]=v;
+  });
+  state.trace.push(row);
+  if(state.trace.length>4096)state.trace.shift();
+  $('metric-occupancy').textContent=number(m.occupancy*100,1)+'%';
+  $('metric-entropy').textContent=number(m.entropy,2);
+  $('metric-activity').textContent=number(m.activity,4);
+  $('sample-count').textContent=state.trace.length+' samples';
+  lineChart($('activity-chart'),[{
+    values:state.trace.map(t=>t.activity)
+  }],{
+    fill:true
+  });
+  const names={
+    mean:'Mean field',variance:'Variance',occupancy:'Occupancy',entropy:'Entropy',activity:'Activity',edgeDensity:'Edge density',components:'Components',bounded:'Bounded',finite:'Finite'
+  };
+  $('metrics-table').innerHTML=Object.entries(names).filter(([k])=>k in m).map(([k,v])=>`<div class="metric-row"><span>${v}</span><strong>${k==='components'?m[k]:k==='bounded'||k==='finite'?(m[k]?'yes':'no'):number(m[k],4)}</strong></div>`).join('');
+  updateProbes();
+  if(!$('panel-observe').hidden)histogram($('histogram-chart'),w.fields[state.render.channel]||w.field);
+  if(state.pinned)updateComparison();
+}
+function updateProbes(){
+  if(!state.probes.length){
+    $('probe-list').innerHTML='<p class="control-note">Choose Probe, then click the world. Up to four probes follow the selected channel.</p>';
+  }
+  else{
+    $('probe-list').innerHTML=state.probes.map((p,i)=>`<div class="probe-item"><span class="probe-name"><i class="probe-swatch" style="background:${COLORS[i]}"></i>P${i+1}</span><span>${p.x}, ${p.y}</span><strong>${number(p.values.at(-1),4)}</strong></div>`).join('');
+  }
+  if(!$('panel-observe').hidden)lineChart($('probe-chart'),state.probes.map((p,i)=>({
+    values:p.values,color:COLORS[i]
+  })),{
+    max:Math.max(1,...state.probes.flatMap(p=>p.values)),labels:true
+  });
+  drawOverlays();
+}
+// Frame pacing chooses whole numerical ticks and never changes the model dt.
+function frame(now){
+  try{
+    if(state.world&&state.playing&&!state.loading&&!document.hidden){
+      const start=performance.now(),limit=Number($('speed-select').value);
+      for(let i=0;i<limit;i++){
+        state.world.step(1);
+        throughputTicks++;
+        if(state.world.tick>=state.nextSample){
+          sample();
+          state.nextSample=state.world.tick+state.sampleEvery;
+        }
+        if(performance.now()-start>13)break;
+      }
+      state.needsRender=true;
+    }
+    draw();
+    if(now-throughputAt>1000){
+      $('throughput').textContent=number(throughputTicks*1000/(now-throughputAt),0)+' ticks/s';
+      throughputTicks=0;
+      throughputAt=now;
+    }
+  }
+  catch(error){
+    setPlaying(false);
+    $('health-status').textContent='Simulation halted';
+    reportError(error);
+  }
+  requestAnimationFrame(frame);
+}
+function renderAtlas(){
+  const query=$('atlas-search').value.trim().toLowerCase(),family=$('atlas-family').value;
+  const matches=state.atlas.filter(d=>(family==='all'||d.family===family)&&[d.name,d.description,...(d.tags||[])].join(' ').toLowerCase().includes(query));
+  $('atlas-count').textContent=state.atlas.length;
+  const root=$('atlas-list');
+  root.replaceChildren();
+  for(const [familyId,meta]of Object.entries(FAMILIES)){
+    const group=matches.filter(d=>d.family===familyId);
+    if(!group.length)continue;
+    const title=document.createElement('p');
+    title.className='atlas-group-heading';
+    title.textContent=meta.name+' / '+group.length;
+    root.append(title);
+    for(const d of group){
+      const card=document.createElement('button');
+      card.className='atlas-card';
+      card.dataset.id=d.id;
+      card.setAttribute('aria-label',`Load ${d.name}, ${meta.name}`);
+      card.innerHTML=`<img src="atlas/thumbnails/${encodeURIComponent(d.id)}.png" alt="" loading="lazy"><span class="atlas-card-copy"><span class="atlas-card-name">${esc(d.name)}</span><span class="atlas-card-meta">${d.width} × ${d.height} · ${Number(d.steps||0).toLocaleString()} ticks</span><span class="atlas-card-tag">${esc((d.tags||[]).slice(0,2).join(' / '))}</span></span>`;
+      card.querySelector('img').addEventListener('error',event=>{
+        const fallback=document.createElement('span');
+        fallback.className='atlas-thumbnail-fallback';
+        fallback.textContent=familyId.slice(0,2).toUpperCase();
+        event.target.replaceWith(fallback);
+      },{
+        once:true
+      });
+      card.addEventListener('click',safe(()=>loadWorld(d)));
+      root.append(card);
+    }
+  }
+  if(!matches.length)root.innerHTML='<p class="empty-state">No specimens match. Try another family or a shorter search.</p>';
+  updateAtlasSelection();
+}
+function updateAtlasSelection(){
+  document.querySelectorAll('.atlas-card').forEach(card=>{
+    const selected=card.dataset.id===state.world?.definition.id;
+    card.classList.toggle('active',selected);
+    card.setAttribute('aria-pressed',String(selected));
+  });
+}
+function showPanel(panel){
+  document.querySelectorAll('[data-panel]').forEach(tab=>{
+    const selected=tab.dataset.panel===panel;
+    tab.classList.toggle('active',selected);
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected?0:-1;
+  });
+  for(const id of ['controls','observe','record'])$('panel-'+id).hidden=id!==panel;
+  if(panel==='observe'&&state.world){
+    updateProbes();
+    histogram($('histogram-chart'),state.world.fields[state.render.channel]||state.world.field);
+  }
+}
+function setTool(tool){
+  state.tool=tool;
+  document.querySelectorAll('[data-tool]').forEach(button=>{
+    button.classList.toggle('active',button.dataset.tool===tool);
+    button.setAttribute('aria-pressed',String(button.dataset.tool===tool));
+  });
+  $('scope-stage').style.cursor=tool==='pan'?'grab':'crosshair';
+  $('brush-cursor').hidden=true;
+}
+function pointerPosition(event){
+  return screenToCell(event.clientX,event.clientY,canvas.getBoundingClientRect(),state.world.width,state.world.height);
+}
+function paintPoint(point){
+  if(!point.inside)return;
+  const w=state.world,r=Number($('brush-radius').value),value=state.tool==='erase'?0:clamp(Number($('paint-value').value)||0,0,1);
+  const previous=state.pointer?.last;
+  const count=previous?Math.min(64,Math.max(1,Math.ceil(Math.hypot(point.x-previous.x,point.y-previous.y)/Math.max(1,r/2)))):1;
+  for(let i=1;i<=count;i++){
+    const x=previous?previous.x+(point.x-previous.x)*i/count:point.x,y=previous?previous.y+(point.y-previous.y)*i/count:point.y;
+    w.paint(x,y,r,value,state.render.channel);
+  }
+  if(state.pointer)state.pointer.last=point;
+  markDirty();
+  state.needsRender=true;
+}
+function updateCursor(event){
+  if(!state.world)return;
+  const p=pointerPosition(event),stage=$('scope-stage').getBoundingClientRect();
+  $('pointer-position').textContent=p.inside?`x ${Math.floor(p.x)} / y ${Math.floor(p.y)}`:'x — / y —';
+  const cursor=$('brush-cursor');
+  cursor.hidden=!p.inside||!['paint','erase'].includes(state.tool)||state.loading;
+  if(!cursor.hidden){
+    const size=Number($('brush-radius').value)*2/state.world.width*canvas.getBoundingClientRect().width;
+    cursor.style.width=size+'px';
+    cursor.style.height=size+'px';
+    cursor.style.left=(event.clientX-stage.left)+'px';
+    cursor.style.top=(event.clientY-stage.top)+'px';
+    cursor.style.borderStyle=state.tool==='erase'?'dashed':'solid';
+  }
+}
+function addProbe(point){
+  if(!point.inside)return;
+  const p={
+    x:clamp(Math.floor(point.x),0,state.world.width-1),y:clamp(Math.floor(point.y),0,state.world.height-1),values:[]
+  };
+  p.values.push(state.world.fields[state.render.channel][p.y*state.world.width+p.x]);
+  if(state.probes.length===4)state.probes.shift();
+  state.probes.push(p);
+  showPanel('observe');
+  updateProbes();
+  toast(`Probe P${state.probes.length} at ${p.x}, ${p.y}`);
+}
+function updateComparison(){
+  if(!state.pinned||!state.metrics)return;
+  const keys=['occupancy','entropy','activity','edgeDensity','components'];
+  $('comparison-metrics').innerHTML='<table class="comparison-table"><thead><tr><th>Descriptor</th><th>Reference</th><th>Current</th></tr></thead><tbody>'+keys.map(k=>`<tr><td>${esc(k)}</td><td>${number(state.pinned.metrics[k],k==='components'?0:3)}</td><td>${number(state.metrics[k],k==='components'?0:3)}</td></tr>`).join('')+'</tbody></table>';
+}
+function pinWorld(){
+  const snapshot=currentSnapshot();
+  state.pinned={
+    snapshot,metrics:{
+      ...state.metrics
+    },name:$('experiment-name').value,tick:state.world.tick
+  };
+  $('comparison-panel').hidden=false;
+  const c=$('comparison-canvas');
+  c.width=state.world.width;
+  c.height=state.world.height;
+  c.getContext('2d').putImageData(new ImageData(colorize(state.world,state.render),c.width,c.height),0,0);
+  $('comparison-label').textContent=`${state.pinned.name} · tick ${state.pinned.tick.toLocaleString()} · fixed reference`;
+  updateComparison();
+  toast('Reference state pinned. It stays fixed while your world evolves.');
+}
+function captureCheckpoint(){
+  const snapshot=JSON.stringify(currentSnapshot());
+  const item={
+    data:snapshot,name:$('experiment-name').value,tick:state.world.tick
+  };
+  state.checkpoints.unshift(item);
+  let bytes=0;
+  state.checkpoints=state.checkpoints.filter((c,i)=>{
+    bytes+=c.data.length;
+    return i<6&&bytes<32*1024*1024;
+  });
+  if(!state.checkpoints.includes(item))throw new Error('This checkpoint exceeds the session memory budget; export it instead.');
+  renderCheckpoints();
+  toast('Checkpoint captured at tick '+item.tick.toLocaleString());
+}
+function renderCheckpoints(){
+  $('checkpoint-list').replaceChildren(...state.checkpoints.map((cp,i)=>{
+    const row=document.createElement('div');
+    row.className='checkpoint-row';
+    const button=document.createElement('button');
+    button.className='button quiet small';
+    button.innerHTML=`<span>↶ ${String(cp.tick).padStart(6,'0')}</span><small>${esc(cp.name.slice(0,22))}</small>`;
+    button.setAttribute('aria-label',`Restore checkpoint ${i+1} at tick ${cp.tick}`);
+    button.addEventListener('click',safe(()=>loadWorld(null,{
+      checkpoint:JSON.parse(cp.data),play:false
+    })));
+    row.append(button);
+    return row;
+  }));
+}
+function discoveryDone(){
+  state.discoveryRunning=false;
+  $('run-discovery').disabled=false;
+  $('stop-discovery').hidden=true;
+  $('stop-discovery').disabled=false;
+  document.querySelectorAll('#discovery-form select,#discovery-form input').forEach(el=>el.disabled=false);
+}
+function renderDiscoveryReport(report){
+  const retained=report.retained.slice(0,8),results=report.results||[];
+  const root=$('discovery-results');
+  root.replaceChildren();
+  const summary=document.createElement('div');
+  summary.className='discovery-summary';
+  summary.textContent=`${results.length} candidates evaluated · ${retained.length} retained · ${results.filter(r=>r.status==='failed'||r.error).length} failed · ${report.summary?.cancelled?'stopped early':'complete'}`;
+  root.append(summary);
+  for(const def of retained){
+    const card=document.createElement('article');
+    card.className='discovery-card';
+    card.innerHTML=`<canvas width="${def.width}" height="${def.height}" aria-label="Reproducible preview of ${esc(def.name)}"></canvas><div class="discovery-card-body"><h3>${esc(def.name)}</h3><p>${esc(FAMILIES[def.family].name)} · seed ${def.seed}</p><p>${esc((typeof def.observation==='string'?def.observation:def.observation?.classification||def.observation?.summary)||def.tags?.join(' / ')||'Measured candidate').slice(0,160)}</p><div class="discovery-card-metrics"><span>occ ${number((def.metrics?.occupancy||0)*100,1)}%</span><span>H ${number(def.metrics?.entropy,2)}</span></div><button class="button quiet small">Inspect this world ${icon('arrow')}</button></div>`;
+    card.querySelector('canvas').dataset.previewId=def.id;
+    card.querySelector('button').addEventListener('click',safe(()=>{
+      $('discovery-dialog').close();
+      return loadWorld(def);
+    }));
+    root.append(card);
+  }
+  if(!retained.length){
+    const note=document.createElement('p');
+    note.className='empty-state';
+    note.textContent='No candidates retained. This is a negative result. Try a different family, seed, or longer observation window.';
+    root.append(note);
+  }
+}
+// An independent worker shares the engine and search modules without mutating the observed world.
+function startDiscovery(event){
+  event.preventDefault();
+  if(state.discoveryRunning)return;
+  if(!('Worker'in window))throw new Error('This browser cannot run module workers. Use the headless discovery command instead.');
+  state.worker?.terminate();
+  state.worker=new Worker(new URL('./discovery-worker.mjs',import.meta.url),{
+    type:'module'
+  });
+  const family=$('discovery-family').value,size=Number($('discovery-size').value),seed=Number($('discovery-seed').value);
+  const config={
+    id:`browser-${seed}-${Date.now()}`,seed,families:family==='all'?Object.keys(FAMILIES):[family],strategy:$('discovery-strategy').value,candidates:Number($('discovery-candidates').value),steps:Number($('discovery-steps').value),width:size,height:size,retain:6
+  };
+  state.discoveryRunning=true;
+  state.campaign=null;
+  $('run-discovery').disabled=true;
+  $('export-campaign').disabled=true;
+  $('stop-discovery').hidden=false;
+  $('discovery-progress').max=config.candidates;
+  $('discovery-progress').value=0;
+  $('discovery-status').textContent='Searching 0 / '+config.candidates+' candidates';
+  $('discovery-results').innerHTML='<div class="discovery-empty"><span class="loading-orbit"></span><h3>Exploring possible worlds.</h3><p>Each candidate runs from a recorded seed. The worker will retain a diverse set of measured outcomes.</p></div>';
+  document.querySelectorAll('#discovery-form select,#discovery-form input').forEach(el=>el.disabled=true);
+  state.worker.onmessage=safe(event=>{
+    const data=event.data;
+    if(data.type==='progress'){
+      $('discovery-progress').value=data.completed;
+      $('discovery-status').textContent=`Searching ${data.completed} / ${data.total} candidates`;
+    }
+    else if(data.type==='report'){
+      state.campaign=data.report;
+      $('export-campaign').disabled=false;
+      renderDiscoveryReport(data.report);
+      $('discovery-status').textContent='Rendering retained candidates…';
+    }
+    else if(data.type==='preview'){
+      const c=[...document.querySelectorAll('[data-preview-id]')].find(el=>el.dataset.previewId===data.id);
+      if(c){
+        c.width=data.width;
+        c.height=data.height;
+        c.getContext('2d').putImageData(new ImageData(data.rgba,data.width,data.height),0,0);
+      }
+    }
+    else if(data.type==='error'){
+      discoveryDone();
+      $('discovery-status').textContent='Campaign failed: '+data.error;
+      toast(data.error,true);
+    }
+    else if(data.type==='preview-error'){
+      console.warn('Preview failed:',data.error);
+    }
+    else if(data.type==='complete'){
+      discoveryDone();
+      $('discovery-status').textContent=data.cancelled?'Campaign stopped. Partial report retained.':'Campaign complete. Inspect a retained world.';
+    }
+  });
+  state.worker.onerror=event=>{
+    discoveryDone();
+    $('discovery-status').textContent='Worker stopped with an error.';
+    reportError(new Error(event.message||'Discovery worker failed.'));
+  };
+  state.worker.postMessage({
+    type:'run',config
+  });
+}
+function updateNewFamily(){
+  const family=$('new-family').value,meta=FAMILIES[family];
+  $('new-family-description').textContent=meta.description;
+  $('new-initialization').replaceChildren(...meta.initializations.map(v=>new Option(v.replaceAll('-',' '),v)));
+  $('new-initialization').value=meta.defaultInitialization||meta.initializations[0];
+}
+function bind(){
+  for(const [id,meta]of Object.entries(FAMILIES)){
+    for(const select of ['atlas-family','new-family','discovery-family'])$(select).append(new Option(meta.name,id));
+  }
+  $('new-family').value='gray-scott';
+  updateNewFamily();
+  $('atlas-search').addEventListener('input',renderAtlas);
+  $('atlas-family').addEventListener('change',renderAtlas);
+  $('play-toggle').addEventListener('click',()=>{
+    if(!state.loading)setPlaying(!state.playing);
+  });
+  $('step-world').addEventListener('click',safe(()=>{
+    if(state.loading)return;
+    setPlaying(false);
+    state.world.step(1);
+    state.needsRender=true;
+    sample('single-step');
+    state.nextSample=state.world.tick+state.sampleEvery;
+    draw();
+  }));
+  $('reset-world').addEventListener('click',safe(()=>loadWorld(state.world.definition,{
+    warm:false,play:state.playing
+  })));
+  $('cancel-loading').addEventListener('click',()=>state.skipWarm=true);
+  $('new-experiment').addEventListener('click',()=>$('new-dialog').showModal());
+  $('open-discovery').addEventListener('click',()=>$('discovery-dialog').showModal());
+  $('open-help').addEventListener('click',()=>$('help-dialog').showModal());
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
+  document.querySelectorAll('[data-panel]').forEach(tab=>{
+    tab.addEventListener('click',()=>showPanel(tab.dataset.panel));
+    tab.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();
+      const tabs=[...document.querySelectorAll('[data-panel]')],index=tabs.indexOf(tab),next=tabs[(index+(event.key==='ArrowRight'?1:2))%3];
+      showPanel(next.dataset.panel);
+      next.focus();
+    });
+  });
+  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+  $('brush-radius').addEventListener('input',()=>$('brush-radius-value').value=$('brush-radius').value);
+  $('fit-view').addEventListener('click',()=>{
+    state.zoom=1;
+    state.panX=0;
+    state.panY=0;
+    fitCanvas();
+  });
+  $('fullscreen').addEventListener('click',()=>{
+    const on=document.body.classList.toggle('observation-mode');
+    $('fullscreen').setAttribute('aria-label',on?'Exit observation mode':'Enter observation mode');
+    fitCanvas();
+    toast(on?'Observation mode. Press Escape to return.':'Laboratory view restored.');
+  });
+  for(const id of ['palette-select','channel-select','mapping-select','gain-range'])$(id).addEventListener(id==='gain-range'?'input':'change',safe(()=>{
+    const previousChannel=state.render.channel;
+    state.render={
+      palette:$('palette-select').value,channel:$('channel-select').value,mode:$('mapping-select').value,gain:Number($('gain-range').value)
+    };
+    if(previousChannel!==state.render.channel)state.probes.forEach(p=>p.values=[]);
+    $('gain-value').value=number(state.render.gain,1);
+    updateLegend();
+    state.needsRender=true;
+    updateProbes();
+    if(!$('panel-observe').hidden)histogram($('histogram-chart'),state.world.fields[state.render.channel]);
+  }));
+  $('smooth-display').addEventListener('change',()=>canvas.style.imageRendering=$('smooth-display').checked?'auto':'pixelated');
+  $('mutate-world').addEventListener('click',safe(()=>{
+    const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+    const definition=mutateExperiment(currentDefinition(),seed,.1);
+    definition.name=state.world.definition.name+' / mutation';
+    definition.steps=0;
+    toast('Starting a reproducible mutation from its recorded seed.');
+    return loadWorld(definition,{
+      warm:false
+    });
+  }));
+  $('restore-parameters').addEventListener('click',safe(()=>{
+    for(const [key,value]of Object.entries(state.world.definition.parameters))state.world.setParameter(key,value);
+    buildParameters();
+    markDirty();
+    toast('Original parameter values restored. Current field is preserved.');
+  }));
+  $('experiment-name').addEventListener('change',()=>{
+    if($('experiment-name').value.trim()){
+      $('world-name').textContent=$('experiment-name').value.trim();
+      markDirty();
+    }
+  });
+  $('save-definition').addEventListener('click',safe(()=>download(JSON.stringify(currentDefinition(),null,2),slug($('experiment-name').value)+'.experiment.json')));
+  $('save-checkpoint').addEventListener('click',safe(()=>download(JSON.stringify(currentSnapshot()),slug($('experiment-name').value)+'-t'+state.world.tick+'.checkpoint.json')));
+  $('import-experiment').addEventListener('click',()=>$('import-file').click());
+  $('import-file').addEventListener('change',safe(async()=>{
+    const file=$('import-file').files[0];
+    $('import-file').value='';
+    if(!file)return;
+    if(file.size>32*1024*1024)throw new Error('Files are limited to 32 MiB.');
+    const input=parseImport(await file.text());
+    await loadWorld(input.value,{
+      warm:false,checkpoint:input.kind==='checkpoint'?input.value:null,play:false
+    });
+    toast(input.kind==='checkpoint'?'Exact checkpoint restored, paused.':'Experiment definition loaded at tick zero, paused.');
+  }));
+  $('capture-checkpoint').addEventListener('click',safe(captureCheckpoint));
+  $('hash-world').addEventListener('click',safe(()=>$('world-hash').textContent=state.world.hash()));
+  $('export-metrics').addEventListener('click',safe(()=>download(csv(state.trace),slug($('experiment-name').value)+'-measurements.csv','text/csv')));
+  $('export-image').addEventListener('click',safe(()=>{
+    draw();
+    canvas.toBlob(blob=>{
+      if(blob)download(blob,slug($('experiment-name').value)+'-t'+state.world.tick+'.png','image/png');
+      else toast('PNG export failed.',true);
+    },'image/png');
+  }));
+  $('pin-world').addEventListener('click',safe(pinWorld));
+  $('close-comparison').addEventListener('click',()=>{
+    state.pinned=null;
+    $('comparison-panel').hidden=true;
+  });
+  $('restore-comparison').addEventListener('click',safe(()=>loadWorld(null,{
+    checkpoint:state.pinned.snapshot,play:false
+  })));
+  $('clear-probes').addEventListener('click',()=>{
+    state.probes=[];
+    updateProbes();
+  });
+  $('new-family').addEventListener('change',updateNewFamily);
+  $('random-seed').addEventListener('click',()=>$('new-seed').value=crypto.getRandomValues(new Uint32Array(1))[0]);
+  $('new-form').addEventListener('submit',safe(async event=>{
+    event.preventDefault();
+    const family=$('new-family').value;
+    const definition=createExperiment(family,{
+      name:'Untitled '+FAMILIES[family].name,seed:Number($('new-seed').value),width:Number($('new-width').value),height:Number($('new-height').value),boundary:$('new-boundary').value,initialization:{
+        kind:$('new-initialization').value,density:Number($('new-density').value)
+      },steps:0
+    });
+    $('new-dialog').close();
+    await loadWorld(definition,{
+      warm:false
+    });
+  }));
+  $('discovery-form').addEventListener('submit',safe(startDiscovery));
+  $('stop-discovery').addEventListener('click',()=>{
+    state.worker?.postMessage({
+      type:'stop'
+    });
+    $('stop-discovery').disabled=true;
+    $('discovery-status').textContent='Stopping after the current bounded batch…';
+  });
+  $('export-campaign').addEventListener('click',safe(()=>download(JSON.stringify(state.campaign,null,2),slug(state.campaign.config?.id||'campaign')+'.json')));
+  const stage=$('scope-stage');
+  stage.addEventListener('contextmenu',event=>event.preventDefault());
+  stage.addEventListener('pointerdown',safe(event=>{
+    if(!state.world||state.loading||event.target.closest('button'))return;
+    event.preventDefault();
+    stage.focus({
+      preventScroll:true
+    });
+    stage.setPointerCapture(event.pointerId);
+    const pan=state.tool==='pan'||event.button===1||event.button===2;
+    state.pointer={
+      id:event.pointerId,pan,startX:event.clientX,startY:event.clientY,panX:state.panX,panY:state.panY,last:null
+    };
+    if(pan){
+      stage.style.cursor='grabbing';
+      return;
+    }
+    const point=pointerPosition(event);
+    if(state.tool==='probe'){
+      addProbe(point);
+      state.pointer=null;
+    }
+    else paintPoint(point);
+  }));
+  stage.addEventListener('pointermove',event=>{
+    updateCursor(event);
+    if(!state.pointer||state.pointer.id!==event.pointerId)return;
+    if(state.pointer.pan){
+      state.panX=state.pointer.panX+event.clientX-state.pointer.startX;
+      state.panY=state.pointer.panY+event.clientY-state.pointer.startY;
+      fitCanvas();
+    }
+    else if(!state.pointer.failed){
+      try{
+        paintPoint(pointerPosition(event));
+      }
+      catch(error){
+        state.pointer.failed=true;
+        reportError(error);
+      }
+    }
+  });
+  const release=()=>{
+    if(state.pointer?.last&&!state.pointer.pan)sample('intervention');
+    state.pointer=null;
+    stage.style.cursor=state.tool==='pan'?'grab':'crosshair';
+  };
+  stage.addEventListener('pointerup',release);
+  stage.addEventListener('pointercancel',release);
+  stage.addEventListener('lostpointercapture',release);
+  stage.addEventListener('pointerleave',()=>$('brush-cursor').hidden=true);
+  stage.addEventListener('wheel',event=>{
+    if(!state.world)return;
+    event.preventDefault();
+    state.zoom=clamp(state.zoom*Math.exp(-event.deltaY*.0015),.4,10);
+    fitCanvas();
+    updateCursor(event);
+  },{
+    passive:false
+  });
+  stage.addEventListener('dblclick',()=>{
+    state.zoom=1;
+    state.panX=0;
+    state.panY=0;
+    fitCanvas();
+  });
+  window.addEventListener('keydown',safe(event=>{
+    if(event.target.matches('input,select,textarea')||event.target.isContentEditable||document.querySelector('dialog[open]'))return;
+    const key=event.key.toLowerCase();
+    if(key==='escape'){
+      document.body.classList.remove('observation-mode');
+      fitCanvas();
+      return;
+    }
+    if(key===' '){
+      event.preventDefault();
+      if(!state.loading)setPlaying(!state.playing);
+    }
+    else if(key==='s')$('step-world').click();
+    else if(key==='r')$('reset-world').click();
+    else if(key==='b')setTool('paint');
+    else if(key==='e')setTool('erase');
+    else if(key==='i')setTool('probe');
+    else if(key==='h')setTool('pan');
+    else if(key==='?')$('help-dialog').showModal();
+  }));
+  new ResizeObserver(()=>{
+    fitCanvas();
+    if(state.trace.length)lineChart($('activity-chart'),[{
+      values:state.trace.map(t=>t.activity)
+    }],{
+      fill:true
+    });
+  }).observe(stage);
+  window.addEventListener('beforeunload',()=>state.worker?.terminate());
+}
+async function init(){
+  bind();
+  requestAnimationFrame(frame);
+  try{
+    const response=await fetch(new URL('../../atlas/index.json',import.meta.url));
+    if(!response.ok)throw new Error(`Atlas request returned ${response.status}`);
+    const atlas=await response.json();
+    if(!Array.isArray(atlas))throw new Error('Atlas index must be an array.');
+    state.atlas=atlas.map(validateExperiment);
+  }
+  catch(error){
+    console.warn('Atlas fallback:',error);
+    state.atlas=Object.keys(FAMILIES).map((family,i)=>createExperiment(family,{
+      id:'baseline-'+family,name:FAMILIES[family].name+' / baseline',seed:831407+i,width:128,height:128,steps:FAMILIES[family].defaultSteps||200,provenance:{
+        origin:'Built-in baseline; atlas unavailable'
+      },tags:['baseline']
+    }));
+    toast('Atlas unavailable. Built-in reproducible baselines are available.',true);
+  }
+  renderAtlas();
+  const requested=new URL(location.href).searchParams.get('specimen');
+  const def=state.atlas.find(d=>d.id===requested)||state.atlas[0];
+  if(!def)throw new Error('No simulation families are available.');
+  await loadWorld(def);
+  document.documentElement.dataset.ready='true';
+}
+init().catch(error=>{
+  state.loading=false;
+  $('loading-overlay').hidden=false;
+  $('loading-title').textContent='The laboratory could not start.';
+  $('loading-detail').textContent=error.message;
+  $('cancel-loading').hidden=true;
+  reportError(error);
+});

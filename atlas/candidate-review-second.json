@@ -1,0 +1,2435 @@
+[
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 3576368965,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-039",
+    "name": "Gray–Scott · 39",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0434858751,
+      "kill": 0.0636198745,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0.0817385361,
+      "feedGradient": -0.00131075691
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 38,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6955076626917711,
+        "novelty": 0.059674334751803795
+      }
+    },
+    "metrics": {
+      "mean": 0.11441454383425917,
+      "variance": 0.016328167018129728,
+      "min": 1.0381778103862871e-8,
+      "max": 0.41244229674339294,
+      "occupancy": 0.3972439236111111,
+      "entropy": 0.5828977130820371,
+      "activity": 0.013451994190267614,
+      "edgeDensity": 0.020059440479453503,
+      "boundaryDensity": 0.060221354166666664,
+      "components": 8,
+      "largestComponent": 776,
+      "largestComponentFraction": 0.2119639442775198,
+      "componentDensity": 0.0008680555555555555,
+      "spatialCorrelation": 0.9701772018986378,
+      "symmetry": 0.8693581226580795,
+      "centroidX": 0.40278785881644374,
+      "centroidY": 0.7369712416281489,
+      "centroidConcentration": 0.11932920203487471,
+      "mass": 1054.4444359765325,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "structured-dynamic",
+      "stateHash": "a0c0ae78977addeb",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured structured-dynamic state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 784742455,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-021",
+    "name": "Gray–Scott · 21",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0191074998,
+      "kill": 0.0496277605,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0.201181771,
+      "feedGradient": 0.000369838934
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 20,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.5659387928041995,
+        "novelty": 0.24224918599201448
+      }
+    },
+    "metrics": {
+      "mean": 0.10117878692729063,
+      "variance": 0.008114733002228206,
+      "min": 0.0005298412870615721,
+      "max": 0.38690194487571716,
+      "occupancy": 0.4357638888888889,
+      "entropy": 0.607856048853108,
+      "activity": 0.11403425227932039,
+      "edgeDensity": 0.010646626187931614,
+      "boundaryDensity": 0.041558159722222224,
+      "components": 3,
+      "largestComponent": 3713,
+      "largestComponentFraction": 0.9245517928286853,
+      "componentDensity": 0.0003255208333333333,
+      "spatialCorrelation": 0.9821172617287623,
+      "symmetry": 0.9322831379145984,
+      "centroidX": 0.421749972655002,
+      "centroidY": 0.7503629990627342,
+      "centroidConcentration": 0.21430827591606919,
+      "mass": 932.4637003219104,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "high-activity",
+      "stateHash": "0598aa7ae5bdb14c",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 696649950,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-028",
+    "name": "Gray–Scott · 28",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0340710163,
+      "kill": 0.0588122523,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0.021044002,
+      "feedGradient": 0.00399909154
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 27,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.5590172833216852,
+        "novelty": 0.19131246621334505
+      }
+    },
+    "metrics": {
+      "mean": 0.17365357647738872,
+      "variance": 0.010637540832506304,
+      "min": 0.00986879039555788,
+      "max": 0.37752270698547363,
+      "occupancy": 0.6605902777777778,
+      "entropy": 0.675316549671179,
+      "activity": 0.005912836005235376,
+      "edgeDensity": 0.022004109449375794,
+      "boundaryDensity": 0.07769097222222222,
+      "components": 2,
+      "largestComponent": 5846,
+      "largestComponentFraction": 0.9602496714848883,
+      "componentDensity": 0.00021701388888888888,
+      "spatialCorrelation": 0.9607995526942127,
+      "symmetry": 0.8837038478288579,
+      "centroidX": 0.7531090577913133,
+      "centroidY": 0.33678625427796494,
+      "centroidConcentration": 0.0011811424396993297,
+      "mass": 1600.3913608156145,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "connected",
+      "stateHash": "39b77e7b22418d0e",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 646845456,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-006",
+    "name": "Gray–Scott · 6",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0209218026,
+      "kill": 0.0544671638,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": -0.363892595,
+      "feedGradient": -0.00433271662
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 5,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.686537196881783,
+        "novelty": 0.2664046141824217
+      }
+    },
+    "metrics": {
+      "mean": 0.12853547399952936,
+      "variance": 0.011342273384189607,
+      "min": 0.000003225536374884541,
+      "max": 0.4377666115760803,
+      "occupancy": 0.5049913194444444,
+      "entropy": 0.6587596537700264,
+      "activity": 0.05086754610650093,
+      "edgeDensity": 0.01837993422881179,
+      "boundaryDensity": 0.0712890625,
+      "components": 7,
+      "largestComponent": 1401,
+      "largestComponentFraction": 0.3010313708637731,
+      "componentDensity": 0.0007595486111111111,
+      "spatialCorrelation": 0.9683234090733042,
+      "symmetry": 0.8849639622012829,
+      "centroidX": 0.293163433449678,
+      "centroidY": 0.4173906613169265,
+      "centroidConcentration": 0.046389795515806465,
+      "mass": 1184.5829283796625,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "structured-dynamic",
+      "stateHash": "a26c3c11a89e5e48",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured structured-dynamic state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 2809028145,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-047",
+    "name": "Gray–Scott · 47",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0302594181,
+      "kill": 0.0590219897,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": -0.29641624,
+      "feedGradient": 0.0000496545419
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 46,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.5741458699653599,
+        "novelty": 0.12373855679492145
+      }
+    },
+    "metrics": {
+      "mean": 0.14748456374445595,
+      "variance": 0.011113625447276097,
+      "min": 0.0038790819235146046,
+      "max": 0.3600809872150421,
+      "occupancy": 0.5600043402777778,
+      "entropy": 0.6646380600252713,
+      "activity": 0.005341738823820681,
+      "edgeDensity": 0.02260878577862968,
+      "boundaryDensity": 0.0810546875,
+      "components": 5,
+      "largestComponent": 2966,
+      "largestComponentFraction": 0.5746948265839954,
+      "componentDensity": 0.0005425347222222222,
+      "spatialCorrelation": 0.9591367750856994,
+      "symmetry": 0.905243681776786,
+      "centroidX": 0.39982608409511067,
+      "centroidY": 0.7672671173812875,
+      "centroidConcentration": 0.0015113570209106906,
+      "mass": 1359.217739468906,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "structured-dynamic",
+      "stateHash": "62102f4b9dae3904",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured structured-dynamic state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 2689761687,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-016",
+    "name": "Gray–Scott · 16",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0388681778,
+      "kill": 0.062199543,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": -0.226541703,
+      "feedGradient": 0.00293718695
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 15,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6786515643164615,
+        "novelty": 0.08503203546159258
+      }
+    },
+    "metrics": {
+      "mean": 0.1499356430602903,
+      "variance": 0.014264554809260168,
+      "min": 0.002297733910381794,
+      "max": 0.3920232951641083,
+      "occupancy": 0.5322265625,
+      "entropy": 0.6746238940083994,
+      "activity": 0.00931768166041517,
+      "edgeDensity": 0.025856987152489335,
+      "boundaryDensity": 0.08430989583333333,
+      "components": 10,
+      "largestComponent": 1592,
+      "largestComponentFraction": 0.32456676860346584,
+      "componentDensity": 0.0010850694444444445,
+      "spatialCorrelation": 0.958943847385508,
+      "symmetry": 0.8608872044053695,
+      "centroidX": 0.7681520303233322,
+      "centroidY": 0.08122294201083968,
+      "centroidConcentration": 0.008509505556830136,
+      "mass": 1381.8068864436354,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "structured-dynamic",
+      "stateHash": "b366d8b8e7ffe27f",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured structured-dynamic state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 600397189,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-036",
+    "name": "Gray–Scott · 36",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0509375422,
+      "kill": 0.0645789808,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": -0.254804387,
+      "feedGradient": 0.00554748615
+    },
+    "initialization": {
+      "kind": "ring",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 35,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.36170125814009907,
+        "novelty": 0.18025292158812922
+      }
+    },
+    "metrics": {
+      "mean": 0.04291293781226432,
+      "variance": 0.009822129917169155,
+      "min": 2.8102557368515717e-16,
+      "max": 0.37049221992492676,
+      "occupancy": 0.14485677083333334,
+      "entropy": 0.27100617976227437,
+      "activity": 0.001394944426911279,
+      "edgeDensity": 0.0072323967429200366,
+      "boundaryDensity": 0.019748263888888888,
+      "components": 1,
+      "largestComponent": 1335,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9816773452482077,
+      "symmetry": 0.9948417857712596,
+      "centroidX": 0.4938189403883366,
+      "centroidY": 0.4999002403229944,
+      "centroidConcentration": 0.4756854106319468,
+      "mass": 395.48563487782803,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "connected",
+      "stateHash": "fe4feb43a5d697d7",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 2004360295,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-008",
+    "name": "Gray–Scott · 8",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0200079226,
+      "kill": 0.0554881188,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": -0.270893297,
+      "feedGradient": -0.00525210379
+    },
+    "initialization": {
+      "kind": "ring",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 7,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6069062929221026,
+        "novelty": 0.13922845633769826
+      }
+    },
+    "metrics": {
+      "mean": 0.10074843994114088,
+      "variance": 0.009699416295849316,
+      "min": 0.000046180553908925503,
+      "max": 0.38910022377967834,
+      "occupancy": 0.3948567708333333,
+      "entropy": 0.594379570666901,
+      "activity": 0.03604742095417043,
+      "edgeDensity": 0.016077310401656005,
+      "boundaryDensity": 0.0652126736111111,
+      "components": 13,
+      "largestComponent": 1705,
+      "largestComponentFraction": 0.4685353118988733,
+      "componentDensity": 0.0014105902777777778,
+      "spatialCorrelation": 0.971061646799183,
+      "symmetry": 0.9081221354801478,
+      "centroidX": 0.19245299470130517,
+      "centroidY": 0.6219595638330631,
+      "centroidConcentration": 0.020527057291784036,
+      "mass": 928.4976224975544,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "structured-dynamic",
+      "stateHash": "fd8dd8d063eeb922",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured structured-dynamic state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 2188900747,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-007",
+    "name": "Gray–Scott · 7",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0350280491,
+      "kill": 0.0623662106,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": -0.0873162308,
+      "feedGradient": 0.000672735333
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 6,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6663852392844237,
+        "novelty": 0.1712264980403584
+      }
+    },
+    "metrics": {
+      "mean": 0.12459138414104605,
+      "variance": 0.013840038970493952,
+      "min": 0.00024093112733680755,
+      "max": 0.38111966848373413,
+      "occupancy": 0.4395616319444444,
+      "entropy": 0.63451730757833,
+      "activity": 0.011859370385301481,
+      "edgeDensity": 0.02303654125753951,
+      "boundaryDensity": 0.07769097222222222,
+      "components": 18,
+      "largestComponent": 752,
+      "largestComponentFraction": 0.18563317699333498,
+      "componentDensity": 0.001953125,
+      "spatialCorrelation": 0.9621094778302699,
+      "symmetry": 0.87000604518806,
+      "centroidX": 0.7814034967889694,
+      "centroidY": 0.33929997929638667,
+      "centroidConcentration": 0.015196968760146631,
+      "mass": 1148.2341962438804,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "structured-dynamic",
+      "stateHash": "88c78dbda0cf3c33",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured structured-dynamic state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 1653716839,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-chemistry-latin-012",
+    "name": "Gray–Scott · 12",
+    "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+    "parameters": {
+      "feed": 0.0289993053,
+      "kill": 0.0617138106,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": -0.140543615,
+      "feedGradient": -0.00249035389
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "lagoon",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 1600,
+    "provenance": {
+      "campaign": "genesis-chemistry-latin",
+      "candidate": 11,
+      "searchSeed": 120106,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.5889677656740244,
+        "novelty": 0.05372700664708052
+      }
+    },
+    "metrics": {
+      "mean": 0.10317830053316533,
+      "variance": 0.012287642516893897,
+      "min": 0.00019293611694592983,
+      "max": 0.37218260765075684,
+      "occupancy": 0.3583984375,
+      "entropy": 0.5794052621866358,
+      "activity": 0.008158204822965982,
+      "edgeDensity": 0.020683267612870142,
+      "boundaryDensity": 0.07259114583333333,
+      "components": 26,
+      "largestComponent": 223,
+      "largestComponentFraction": 0.0675143808658795,
+      "componentDensity": 0.0028211805555555555,
+      "spatialCorrelation": 0.9622682159264103,
+      "symmetry": 0.8811333663316216,
+      "centroidX": 0.3049728419809665,
+      "centroidY": 0.7653131962206264,
+      "centroidConcentration": 0.010697203195737756,
+      "mass": 950.8912177136517,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1600,
+      "classification": "fragmented",
+      "stateHash": "90d06af1d3275715",
+      "activityInterval": 100,
+      "qualification": "observed",
+      "description": "Measured fragmented state at tick 1600; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 2323205311,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-037",
+    "name": "Trail collective · 37",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2229,
+      "sensorDistance": 1.22775963,
+      "sensorAngle": 0.645144943,
+      "turnAngle": 1.03230762,
+      "speed": 0.871888779,
+      "deposit": 0.210452712,
+      "decay": 0.0274501905,
+      "trailDiffusion": 0.692227478,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.39469752424862237
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 36,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-025",
+      "mutation": {
+        "seed": 2323205311,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.8786740583853409,
+        "novelty": 0.060757981516774626
+      }
+    },
+    "metrics": {
+      "mean": 0.33839388890767924,
+      "variance": 0.07446049242105227,
+      "min": 0.015408996492624283,
+      "max": 0.9938218593597412,
+      "occupancy": 0.759765625,
+      "entropy": 0.94140617774507,
+      "activity": 0.04452319661130685,
+      "edgeDensity": 0.05256759691039608,
+      "boundaryDensity": 0.04416232638888889,
+      "components": 1,
+      "largestComponent": 7002,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9636925325865553,
+      "symmetry": 0.7137829899844899,
+      "centroidX": 0.8510918103530845,
+      "centroidY": 0.7394312598943884,
+      "centroidConcentration": 0.03978190825464013,
+      "mass": 3118.638080173172,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2229
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "de3a00347e67b1b9",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "hybrid",
+    "seed": 3637326957,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-034",
+    "name": "Chemical gardeners · 34",
+    "description": "Two-way coupling: agents sense activator, leave chemical seeds, and alter their future environment.",
+    "parameters": {
+      "feed": 0.0521206979,
+      "kill": 0.0616926579,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0,
+      "feedGradient": 0,
+      "agentCount": 1317,
+      "sensorDistance": 4.88428889,
+      "sensorAngle": 0.427705762,
+      "turnAngle": 0.4,
+      "speed": 1.2,
+      "deposit": 0.12,
+      "decay": 0.035,
+      "trailDiffusion": 0.7,
+      "wander": 0.015,
+      "chemistrySense": 1.96037764,
+      "chemicalDeposit": 0.0141593716,
+      "trailFeed": -0.0110905572
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.3467261987924576
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "v",
+      "mode": "scalar",
+      "gain": 2.4
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 33,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-024",
+      "mutation": {
+        "seed": 3637326957,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7284355401646053,
+        "novelty": 0.08488854101616493
+      }
+    },
+    "metrics": {
+      "mean": 0.1807475636439268,
+      "variance": 0.018968285150066738,
+      "min": 0.000003747553591892938,
+      "max": 0.48290154337882996,
+      "occupancy": 0.6049262152777778,
+      "entropy": 0.7127719193275915,
+      "activity": 0.011647753258471609,
+      "edgeDensity": 0.024164558638850316,
+      "boundaryDensity": 0.06608072916666667,
+      "components": 2,
+      "largestComponent": 5096,
+      "largestComponentFraction": 0.9140807174887893,
+      "componentDensity": 0.00021701388888888888,
+      "spatialCorrelation": 0.9675466250259221,
+      "symmetry": 0.8475177110778979,
+      "centroidX": 0.6384602938923473,
+      "centroidY": 0.36976341406618296,
+      "centroidConcentration": 0.042579433216629596,
+      "mass": 1665.7695465424295,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 1317
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "6d5e49322aff2608",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 4193712830,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-039",
+    "name": "Trail collective · 39",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2539,
+      "sensorDistance": 11.8056746,
+      "sensorAngle": 1.01478452,
+      "turnAngle": 0.187027003,
+      "speed": 1.35522892,
+      "deposit": 0.16356172,
+      "decay": 0.0378697491,
+      "trailDiffusion": 0.576399906,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 38,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6836931221810268,
+        "novelty": 0.1483399538740679
+      }
+    },
+    "metrics": {
+      "mean": 0.13948377743718587,
+      "variance": 0.07225437366510105,
+      "min": 0.00034436126588843763,
+      "max": 0.9915911555290222,
+      "occupancy": 0.20616319444444445,
+      "entropy": 0.5260191327902022,
+      "activity": 0.025504714049273187,
+      "edgeDensity": 0.015733867850406744,
+      "boundaryDensity": 0.028971354166666668,
+      "components": 50,
+      "largestComponent": 1747,
+      "largestComponentFraction": 0.9194736842105263,
+      "componentDensity": 0.005425347222222222,
+      "spatialCorrelation": 0.9860391888911934,
+      "symmetry": 0.9745183501615,
+      "centroidX": 0.8779815416259582,
+      "centroidY": 0.10256280032515552,
+      "centroidConcentration": 0.052248396645998015,
+      "mass": 1285.4824928611051,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2539
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "fragmented",
+      "stateHash": "79fede1eb28b8c3a",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured fragmented state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 1007462242,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-021",
+    "name": "Trail collective · 21",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 1812,
+      "sensorDistance": 12.3971141,
+      "sensorAngle": 0.906134954,
+      "turnAngle": 0.314368345,
+      "speed": 1.62047432,
+      "deposit": 0.140879687,
+      "decay": 0.0739735851,
+      "trailDiffusion": 0.697200769,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 20,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.8146263102766509,
+        "novelty": 0.09668471771764223
+      }
+    },
+    "metrics": {
+      "mean": 0.19089970774826467,
+      "variance": 0.048089998142082,
+      "min": 0.000019986093320767395,
+      "max": 0.8181073069572449,
+      "occupancy": 0.4539930555555556,
+      "entropy": 0.7197495343111181,
+      "activity": 0.03303106485330471,
+      "edgeDensity": 0.03582558478412009,
+      "boundaryDensity": 0.04014756944444445,
+      "components": 17,
+      "largestComponent": 4167,
+      "largestComponentFraction": 0.9959369024856597,
+      "componentDensity": 0.0018446180555555555,
+      "spatialCorrelation": 0.959943284193873,
+      "symmetry": 0.7347353833884607,
+      "centroidX": 0.31109710270399327,
+      "centroidY": 0.48370155507664037,
+      "centroidConcentration": 0.04183599907338383,
+      "mass": 1759.3317066080072,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 1812
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "2de071b96464ca6a",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 652134757,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-031",
+    "name": "Trail collective · 31",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2229,
+      "sensorDistance": 5.62283222,
+      "sensorAngle": 0.70384888,
+      "turnAngle": 1.02644612,
+      "speed": 0.841261784,
+      "deposit": 0.205315258,
+      "decay": 0.0266692449,
+      "trailDiffusion": 0.710754338,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.34534117893781513
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 30,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-003",
+      "mutation": {
+        "seed": 652134757,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.8447990556860744,
+        "novelty": 0.04233239846808336
+      }
+    },
+    "metrics": {
+      "mean": 0.22373867882560777,
+      "variance": 0.0851922718010185,
+      "min": 0.000031143274100031704,
+      "max": 0.9942159652709961,
+      "occupancy": 0.4586588541666667,
+      "entropy": 0.7537770672097163,
+      "activity": 0.060072316026353434,
+      "edgeDensity": 0.03603133627265404,
+      "boundaryDensity": 0.029513888888888888,
+      "components": 1,
+      "largestComponent": 4227,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9755602572908773,
+      "symmetry": 0.7680215877847714,
+      "centroidX": 0.49886801765286615,
+      "centroidY": 0.39524226369567117,
+      "centroidConcentration": 0.2346853819311683,
+      "mass": 2061.975664056801,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2229
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "cc1a84bdddfef309",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 2455768189,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-017",
+    "name": "Trail collective · 17",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 1237,
+      "sensorDistance": 14.7618806,
+      "sensorAngle": 1.26703987,
+      "turnAngle": 1.09308489,
+      "speed": 1.04245626,
+      "deposit": 0.0578891606,
+      "decay": 0.0392256305,
+      "trailDiffusion": 0.530342543,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 16,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.743914110875137,
+        "novelty": 0.12252307013189608
+      }
+    },
+    "metrics": {
+      "mean": 0.10743611789551026,
+      "variance": 0.029896873707802946,
+      "min": 1.5423623267452058e-8,
+      "max": 0.724992036819458,
+      "occupancy": 0.2965494791666667,
+      "entropy": 0.5182523564267166,
+      "activity": 0.04099090578272269,
+      "edgeDensity": 0.014995740480949359,
+      "boundaryDensity": 0.023328993055555556,
+      "components": 2,
+      "largestComponent": 2732,
+      "largestComponentFraction": 0.9996341017197219,
+      "componentDensity": 0.00021701388888888888,
+      "spatialCorrelation": 0.9830785085551474,
+      "symmetry": 0.8805076428694558,
+      "centroidX": 0.3757819722322333,
+      "centroidY": 0.5009143418842841,
+      "centroidConcentration": 0.30697655139545516,
+      "mass": 990.1312625250225,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 1237
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "953615d7b1b3b077",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 622285835,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-005",
+    "name": "Trail collective · 5",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2229,
+      "sensorDistance": 1.93942155,
+      "sensorAngle": 0.679919995,
+      "turnAngle": 0.969811774,
+      "speed": 0.805095758,
+      "deposit": 0.193803527,
+      "decay": 0.0266692449,
+      "trailDiffusion": 0.690844187,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.36109178895596417
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 4,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-003",
+      "mutation": {
+        "seed": 622285835,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.855220653214015,
+        "novelty": 0.0798756690049121
+      }
+    },
+    "metrics": {
+      "mean": 0.24804113399514133,
+      "variance": 0.07119725267343753,
+      "min": 0.0018000795971602201,
+      "max": 0.9951696991920471,
+      "occupancy": 0.5598958333333334,
+      "entropy": 0.8497609464490665,
+      "activity": 0.03165328951254449,
+      "edgeDensity": 0.045788107983008156,
+      "boundaryDensity": 0.0400390625,
+      "components": 1,
+      "largestComponent": 5160,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9609999943824271,
+      "symmetry": 0.7385252284369572,
+      "centroidX": 0.5726959454626606,
+      "centroidY": 0.6330656751142452,
+      "centroidConcentration": 0.07173425414229705,
+      "mass": 2285.9470908992225,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2229
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "c8e2e715f39ae1f7",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 2218583257,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-019",
+    "name": "Trail collective · 19",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2229,
+      "sensorDistance": 1,
+      "sensorAngle": 0.601121296,
+      "turnAngle": 0.961017028,
+      "speed": 0.495743324,
+      "deposit": 0.184327519,
+      "decay": 0.0282484955,
+      "trailDiffusion": 0.731057198,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.2942171538667754
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 18,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-005",
+      "mutation": {
+        "seed": 2218583257,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.8292635765408151,
+        "novelty": 0.16439978989567988
+      }
+    },
+    "metrics": {
+      "mean": 0.36636177222943744,
+      "variance": 0.05900084614248291,
+      "min": 0.025747492909431458,
+      "max": 0.9774012565612793,
+      "occupancy": 0.8874782986111112,
+      "entropy": 0.9447685331175176,
+      "activity": 0.06795751566035808,
+      "edgeDensity": 0.05166793205494792,
+      "boundaryDensity": 0.0244140625,
+      "components": 3,
+      "largestComponent": 8159,
+      "largestComponentFraction": 0.9975547132901332,
+      "componentDensity": 0.0003255208333333333,
+      "spatialCorrelation": 0.9532119675821278,
+      "symmetry": 0.7681273947354283,
+      "centroidX": 0.707629005663591,
+      "centroidY": 0.3000398845994825,
+      "centroidConcentration": 0.01877247010538942,
+      "mass": 3376.3900928664953,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2229
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "7d31c912c1195da3",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 2203542827,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-027",
+    "name": "Trail collective · 27",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2229,
+      "sensorDistance": 1.9860341,
+      "sensorAngle": 0.689255526,
+      "turnAngle": 1.05407807,
+      "speed": 0.797221268,
+      "deposit": 0.176917623,
+      "decay": 0.0107814266,
+      "trailDiffusion": 0.843848036,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.23938466134946793
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 26,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-025",
+      "mutation": {
+        "seed": 2203542827,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.8528754205165334,
+        "novelty": 0.0722811536367212
+      }
+    },
+    "metrics": {
+      "mean": 0.2896961132701108,
+      "variance": 0.07621624360065903,
+      "min": 0.008504643104970455,
+      "max": 0.997313916683197,
+      "occupancy": 0.6557074652777778,
+      "entropy": 0.9061049409841384,
+      "activity": 0.030823419371396692,
+      "edgeDensity": 0.029576407544381154,
+      "boundaryDensity": 0.021592881944444444,
+      "components": 1,
+      "largestComponent": 6043,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9852423207167526,
+      "symmetry": 0.718665117976343,
+      "centroidX": 0.15811325222713335,
+      "centroidY": 0.6638846110412722,
+      "centroidConcentration": 0.22004698108269002,
+      "mass": 2669.839379897341,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2229
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "f8ef29f11c8979b6",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 293936010,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-029",
+    "name": "Trail collective · 29",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2501,
+      "sensorDistance": 11.3810608,
+      "sensorAngle": 0.737204225,
+      "turnAngle": 0.6964147,
+      "speed": 1.03817181,
+      "deposit": 0.0962458895,
+      "decay": 0.0396584868,
+      "trailDiffusion": 0.774220812,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 28,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7522641096978891,
+        "novelty": 0.08990498173547753
+      }
+    },
+    "metrics": {
+      "mean": 0.15510143745570454,
+      "variance": 0.07139399170985031,
+      "min": 1.99629770492038e-8,
+      "max": 0.9502825736999512,
+      "occupancy": 0.2917751736111111,
+      "entropy": 0.5407444469247716,
+      "activity": 0.03993077848840313,
+      "edgeDensity": 0.019420798523730846,
+      "boundaryDensity": 0.018012152777777776,
+      "components": 1,
+      "largestComponent": 2689,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9838499298401403,
+      "symmetry": 0.9182810344488372,
+      "centroidX": 0.5164679120545141,
+      "centroidY": 0.5042694354156934,
+      "centroidConcentration": 0.45540161288903785,
+      "mass": 1429.414847591773,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2501
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "3d87bd70de5c1bf1",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 664503913,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-007",
+    "name": "Trail collective · 7",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2229,
+      "sensorDistance": 1.93942155,
+      "sensorAngle": 0.679919995,
+      "turnAngle": 1.16518375,
+      "speed": 0.857863949,
+      "deposit": 0.183564701,
+      "decay": 0.0329951085,
+      "trailDiffusion": 0.696137166,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.4121271364670247
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 6,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-005",
+      "mutation": {
+        "seed": 664503913,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.8183800710881762,
+        "novelty": 0.04517790234689253
+      }
+    },
+    "metrics": {
+      "mean": 0.19246871586622344,
+      "variance": 0.06719439147627596,
+      "min": 0.0004206006706226617,
+      "max": 0.9937076568603516,
+      "occupancy": 0.4236111111111111,
+      "entropy": 0.7320690239917569,
+      "activity": 0.03293643005860582,
+      "edgeDensity": 0.0390436609351165,
+      "boundaryDensity": 0.038628472222222224,
+      "components": 1,
+      "largestComponent": 3904,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9603541770535932,
+      "symmetry": 0.7717886848656437,
+      "centroidX": 0.1499521139869615,
+      "centroidY": 0.15923618026185626,
+      "centroidConcentration": 0.08233019468273782,
+      "mass": 1773.7916854231153,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2229
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "e3cdea7c140eba4f",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 1432719017,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-ecologies-novelty-025",
+    "name": "Trail collective · 25",
+    "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+    "parameters": {
+      "agentCount": 2229,
+      "sensorDistance": 1,
+      "sensorAngle": 0.636085733,
+      "turnAngle": 1.03230762,
+      "speed": 0.716905951,
+      "deposit": 0.193803527,
+      "decay": 0.0251273323,
+      "trailDiffusion": 0.785939381,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.3140677392994985
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 700,
+    "provenance": {
+      "campaign": "genesis-ecologies-novelty",
+      "candidate": 24,
+      "searchSeed": 120109,
+      "strategy": "novelty",
+      "engineVersion": "0.1.0",
+      "parent": "genesis-ecologies-novelty-005",
+      "mutation": {
+        "seed": 1432719017,
+        "strength": 0.18
+      },
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.8514972747148541,
+        "novelty": 0.11340554663450324
+      }
+    },
+    "metrics": {
+      "mean": 0.3533980612751798,
+      "variance": 0.06769355113795464,
+      "min": 0.023524172604084015,
+      "max": 0.9939222931861877,
+      "occupancy": 0.8391927083333334,
+      "entropy": 0.9433514052019586,
+      "activity": 0.05064329934228024,
+      "edgeDensity": 0.0502027998332374,
+      "boundaryDensity": 0.029839409722222224,
+      "components": 1,
+      "largestComponent": 7734,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.963720059347964,
+      "symmetry": 0.7157618515246011,
+      "centroidX": 0.57107783209204,
+      "centroidY": 0.37949739033594576,
+      "centroidConcentration": 0.04797906421240849,
+      "mass": 3256.9165327120572,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 2229
+    },
+    "observation": {
+      "tick": 700,
+      "classification": "connected",
+      "stateHash": "f01de1e91e3537b2",
+      "activityInterval": 50,
+      "qualification": "observed",
+      "description": "Measured connected state at tick 700; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1701,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "glider-convoy",
+    "name": "Glider Convoy",
+    "steps": 64,
+    "parameters": {
+      "birthMask": 8,
+      "survivalMask": 12
+    },
+    "initialization": {
+      "kind": "gliders",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "lagoon",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "A periodic array of Conway gliders: a reference control for translation and stepping.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.01953125,
+      "variance": 0.0191497802734375,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.01953125,
+      "entropy": 0.027760099596812044,
+      "activity": 0.0390625,
+      "edgeDensity": 0.02734375,
+      "boundaryDensity": 0.02734375,
+      "components": 72,
+      "largestComponent": 4,
+      "largestComponentFraction": 0.022222222222222223,
+      "componentDensity": 0.0078125,
+      "spatialCorrelation": 0.2860557768924303,
+      "symmetry": 0.9609375,
+      "centroidX": 0.31521499970025824,
+      "centroidY": 0.6453732744483797,
+      "centroidConcentration": 6.657339230788835e-17,
+      "mass": 180,
+      "saturated": 0.01953125,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 64,
+      "stateHash": "3c6bebc74c2b7358",
+      "activityInterval": 32,
+      "classification": "fragmented",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 64; fragmented."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1702,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "acorn-ledger",
+    "name": "Acorn Ledger",
+    "steps": 256,
+    "parameters": {
+      "birthMask": 8,
+      "survivalMask": 12
+    },
+    "initialization": {
+      "kind": "acorn",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "mono",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "A seven-cell acorn seed after synchronous Conway evolution. Compare the fragments with the initial seed.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.0091552734375,
+      "variance": 0.009071454405784607,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.0091552734375,
+      "entropy": 0.015027927190456172,
+      "activity": 0.012451171875,
+      "edgeDensity": 0.01171875,
+      "boundaryDensity": 0.01171875,
+      "components": 49,
+      "largestComponent": 13,
+      "largestComponentFraction": 0.08666666666666667,
+      "componentDensity": 0.00299072265625,
+      "spatialCorrelation": 0.3540864851546138,
+      "symmetry": 0.981689453125,
+      "centroidX": 0.26370577793193584,
+      "centroidY": 0.5262858768734764,
+      "centroidConcentration": 0.811608131772465,
+      "mass": 150,
+      "saturated": 0.0091552734375,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 256,
+      "stateHash": "98753d5a3961b705",
+      "activityInterval": 32,
+      "classification": "fragmented",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 256; fragmented."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1703,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "coral-rule",
+    "name": "Coral Rule",
+    "steps": 180,
+    "parameters": {
+      "birthMask": 8,
+      "survivalMask": 496
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "ember",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "Explicit outer-totalistic rule B3/S45678, initialized with seeded binary noise. Compare rules at identical dimensions.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.1723090277777778,
+      "variance": 0.1426186267240548,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.1723090277777778,
+      "entropy": 0.1325919394413982,
+      "activity": 0.048285590277777776,
+      "edgeDensity": 0.05002170138888889,
+      "boundaryDensity": 0.05002170138888889,
+      "components": 7,
+      "largestComponent": 814,
+      "largestComponentFraction": 0.5125944584382871,
+      "componentDensity": 0.0007595486111111111,
+      "spatialCorrelation": 0.8246312472016296,
+      "symmetry": 0.7235243055555556,
+      "centroidX": 0.10389563688922321,
+      "centroidY": 0.46999527754321724,
+      "centroidConcentration": 0.044565170041890076,
+      "mass": 1588,
+      "saturated": 0.1723090277777778,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 180,
+      "stateHash": "637b6e65dfd0285e",
+      "activityInterval": 32,
+      "classification": "structured-dynamic",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 180; structured-dynamic."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1704,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "seeds-field",
+    "name": "Seeds Field",
+    "steps": 160,
+    "parameters": {
+      "birthMask": 4,
+      "survivalMask": 0
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "mineral",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "B2/S allows births with exactly two neighbours and no survival. All active cells die next tick; turnover sustains the field.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.21299913194444445,
+      "variance": 0.1676305017353576,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.21299913194444445,
+      "entropy": 0.14943529922974808,
+      "activity": 0.3384331597222222,
+      "edgeDensity": 0.3145616319444444,
+      "boundaryDensity": 0.3145616319444444,
+      "components": 959,
+      "largestComponent": 20,
+      "largestComponentFraction": 0.010188487009679063,
+      "componentDensity": 0.10405815972222222,
+      "spatialCorrelation": 0.061741065355005065,
+      "symmetry": 0.6625434027777778,
+      "centroidX": 0.9661237484460014,
+      "centroidY": 0.9993819862520515,
+      "centroidConcentration": 0.01158697017742263,
+      "mass": 1963,
+      "saturated": 0.21299913194444445,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 160,
+      "stateHash": "b337f65ba71f56d3",
+      "activityInterval": 32,
+      "classification": "high-activity",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 160; high-activity."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 1705,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "lacuna-reef",
+    "name": "Lacuna Reef",
+    "steps": 1800,
+    "parameters": {
+      "feed": 0.035,
+      "kill": 0.062,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0,
+      "feedGradient": 0
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "lagoon",
+      "gain": 2.4,
+      "channel": "v",
+      "mode": "scalar"
+    },
+    "description": "A Gray–Scott reference plate with localized activator patches, feed 0.035 and removal 0.062.",
+    "tags": [
+      "reference",
+      "gray-scott"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.13566078150754635,
+      "variance": 0.013367447994595851,
+      "min": 0.0007268257322721183,
+      "max": 0.38436159491539,
+      "occupancy": 0.4881591796875,
+      "entropy": 0.6616329656486188,
+      "activity": 0.0025128316267313267,
+      "edgeDensity": 0.023840672726326062,
+      "boundaryDensity": 0.08099365234375,
+      "components": 25,
+      "largestComponent": 1585,
+      "largestComponentFraction": 0.19817454363590897,
+      "componentDensity": 0.00152587890625,
+      "spatialCorrelation": 0.9601378350419524,
+      "symmetry": 0.8731307952716207,
+      "centroidX": 0.8194191093501235,
+      "centroidY": 0.9871437945235481,
+      "centroidConcentration": 0.001714954227061493,
+      "mass": 2222.6662442196393,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1800,
+      "stateHash": "71e5efdeb2ca0150",
+      "activityInterval": 32,
+      "classification": "fragmented",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 1800; fragmented."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "barkley",
+    "seed": 1706,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "split-horizon",
+    "name": "Split Horizon",
+    "steps": 600,
+    "parameters": {
+      "a": 0.75,
+      "b": 0.02,
+      "epsilon": 0.04,
+      "diffusion": 1,
+      "dx": 0.5,
+      "dt": 0.04
+    },
+    "initialization": {
+      "kind": "spiral",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "ember",
+      "gain": 1,
+      "channel": "u",
+      "mode": "scalar"
+    },
+    "description": "An activation front meets a pre-existing recovery half-plane, exposing curved propagation in excitable matter.",
+    "tags": [
+      "reference",
+      "barkley"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.2806050934083142,
+      "variance": 0.1538909052223702,
+      "min": 3.038364297935914e-7,
+      "max": 0.9997557401657104,
+      "occupancy": 0.384521484375,
+      "entropy": 0.5820373515957332,
+      "activity": 0.4747707693254234,
+      "edgeDensity": 0.047833848949324034,
+      "boundaryDensity": 0.04901123046875,
+      "components": 2,
+      "largestComponent": 5978,
+      "largestComponentFraction": 0.9488888888888889,
+      "componentDensity": 0.0001220703125,
+      "spatialCorrelation": 0.9672635438319402,
+      "symmetry": 0.7459191117269341,
+      "centroidX": 0.7460937499999999,
+      "centroidY": 0.25,
+      "centroidConcentration": 0.08721462828043938,
+      "mass": 4597.43385040182,
+      "saturated": 0.005615234375,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 600,
+      "stateHash": "0f7cad7f6117a51b",
+      "activityInterval": 32,
+      "classification": "high-activity",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 600; high-activity."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 1707,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "radial-memory",
+    "name": "Radial Memory",
+    "steps": 700,
+    "parameters": {
+      "agentCount": 1800,
+      "sensorDistance": 10,
+      "sensorAngle": 0.65,
+      "turnAngle": 0.4,
+      "speed": 1.2,
+      "deposit": 0.1,
+      "decay": 0.04,
+      "trailDiffusion": 0.65,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "ring",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "lagoon",
+      "gain": 1.8,
+      "channel": "trail",
+      "mode": "scalar"
+    },
+    "description": "Trail-following agents begin on an inward-facing ring and rewrite their shared evaporating field.",
+    "tags": [
+      "reference",
+      "physarum"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.08975076074075736,
+      "variance": 0.03476130899152013,
+      "min": 8.999179179625116e-9,
+      "max": 0.9064562916755676,
+      "occupancy": 0.20928955078125,
+      "entropy": 0.436574308694815,
+      "activity": 0.010983940614748333,
+      "edgeDensity": 0.01913516916250169,
+      "boundaryDensity": 0.02276611328125,
+      "components": 1,
+      "largestComponent": 3429,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00006103515625,
+      "spatialCorrelation": 0.9673877813445564,
+      "symmetry": 0.8451587074329754,
+      "centroidX": 0.64096495005202,
+      "centroidY": 0.3774413280300475,
+      "centroidConcentration": 0.2575469213419492,
+      "mass": 1470.4764639765685,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 1800
+    },
+    "observation": {
+      "tick": 700,
+      "stateHash": "fb7124bb7369fef2",
+      "activityInterval": 32,
+      "classification": "connected",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 700; connected."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 1708,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "eightfold-landing",
+    "name": "Eightfold Landing",
+    "steps": 700,
+    "parameters": {
+      "agentCount": 1800,
+      "sensorDistance": 8,
+      "sensorAngle": 0.8,
+      "turnAngle": 0.45,
+      "speed": 1.2,
+      "deposit": 0.07,
+      "decay": 0.05,
+      "trailDiffusion": 0.7,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "spokes",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "mineral",
+      "gain": 1.8,
+      "channel": "trail",
+      "mode": "scalar"
+    },
+    "description": "Eight radial spokes initialize agents that sense and reinforce their own trail. Compare the surviving spatial bias with random release.",
+    "tags": [
+      "reference",
+      "physarum"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.06746031408016541,
+      "variance": 0.02197047693824159,
+      "min": 1.5989276569428057e-9,
+      "max": 0.8466123342514038,
+      "occupancy": 0.173583984375,
+      "entropy": 0.3932332752547318,
+      "activity": 0.015277940493164065,
+      "edgeDensity": 0.01580435883642224,
+      "boundaryDensity": 0.02410888671875,
+      "components": 1,
+      "largestComponent": 2844,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00006103515625,
+      "spatialCorrelation": 0.9617728189892888,
+      "symmetry": 0.9537223724628455,
+      "centroidX": 0.1876104652192474,
+      "centroidY": 0.6902619619757235,
+      "centroidConcentration": 0.19360075281458494,
+      "mass": 1105.26978588943,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 1800
+    },
+    "observation": {
+      "tick": 700,
+      "stateHash": "5c5f79a91b542bb4",
+      "activityInterval": 32,
+      "classification": "connected",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 700; connected."
+    }
+  }
+]

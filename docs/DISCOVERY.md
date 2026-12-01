@@ -44,9 +44,9 @@ Reports retain the normalized configuration, exact engine version, candidate def
 | `novelty` | Early random exploration followed by a mixture of random candidates and local mutations of archive elites | What different outcomes lie near already viable worlds? |
 | `grid` | Cartesian product of explicit parameter value arrays; one family per sweep | How do two or more controls change morphology? |
 
-For a grid, supply `grid`, for example `{"feed":[0.03,0.04],"kill":[0.055,0.06]}`, and set `candidates` to the number of Cartesian combinations. The first parameter varies fastest. Initial-condition seed is independently drawn for each grid point; inspect seed effects separately before attributing all differences to parameters.
+For a grid, supply `grid`, for example `{"feed":[0.03,0.04],"kill":[0.055,0.06]}`, and set `candidates` to the number of Cartesian combinations. The first parameter varies fastest. Grid points share the campaign seed and the base initialization, isolating the parameter values from seed variation. Investigate seed effects with separate campaigns.
 
-The novelty strategy is a modest quality-diversity implementation inspired by MAP-Elites and novelty search. It is not a claim of reproducing either published algorithm exactly. The archive has family-specific cells defined by binned occupancy, entropy and activity. A higher-quality candidate replaces the elite of its cell. Parent mutations perturb selected parameters and density, retaining parent provenance.
+The novelty strategy is a modest quality-diversity implementation inspired by MAP-Elites and novelty search. It is not a claim of reproducing either published algorithm exactly. The archive has family-specific cells defined by binned occupancy, entropy and activity. A higher-quality candidate replaces the elite of its cell. Parent mutations perturb selected parameters and density, retaining parent provenance. Default mutation may explore beyond the initial sampling ranges but remains within engine validation limits; explicitly supplied range overrides also constrain mutated candidates.
 
 Final curation first selects one high-scoring specimen per represented family where capacity permits. It then greedily selects candidates combining quality with nearest-neighbour distance from already selected members of the same family. Identical scalar fingerprints are rejected, and a descriptor-distance threshold rejects near duplicates. This guards against colour variants or tiny parameter differences inflating diversity, but descriptors can still miss important behavioural differences.
 
@@ -68,7 +68,7 @@ Measurements use the canonical scalar field for the simulation family. Unless sp
 | `symmetry` | One minus mean absolute difference from the horizontal mirror, clipped to [0,1]. High values can arise from an empty field. |
 | `centroidX`, `centroidY` | Scalar-mass centroid, normalized to the domain; circular means for periodic worlds. |
 | `centroidConcentration` | Minimum circular concentration along the two axes. A low value warns that a periodic centroid is ambiguous. |
-| `bounded`, `finite` | Numerical domain flags; bounded requires finite scalar values within [0,1] with a small roundoff tolerance. |
+| `bounded`, `finite` | Numerical domain flags; bounded requires finite scalar values within the engine domain: [0,4] for chemical concentration, [0,1] for other canonical fields, with a small roundoff tolerance. Histogram and feature scalings still clip to [0,1]. |
 | `agentCount` | Number of moving entities, where present; independent of scalar components. |
 
 The nine-dimensional descriptor combines occupancy, histogram entropy, standard deviation, activity, edge difference, logarithmic component count, aggregation, spatial correlation and mirror symmetry. Scaling coefficients are explicit in `featureVector`; distance is root-mean-square difference between scaled components.

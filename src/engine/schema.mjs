@@ -10,7 +10,7 @@ export function validateParameters(family,input={}) {
   const spec=FAMILIES[family]?.parameters;
   if(!spec) throw new RangeError(`Unknown simulation family: ${family}`);
   for(const key of Object.keys(input)) if(!Object.hasOwn(spec,key)) throw new RangeError(`Unknown ${family} parameter: ${key}`);
-  return Object.fromEntries(Object.entries(spec).map(([key,d])=>[key,finite(input[key]??d.default,`parameters.${key}`,d.min,d.max,d.integer)]));
+  return Object.fromEntries(Object.entries(spec).map(([key,d])=>[key,finite(Object.hasOwn(input,key)?input[key]:d.default,`parameters.${key}`,d.min,d.max,d.integer)]));
 }
 function jsonClone(value) {
   let str; try { str=JSON.stringify(value,(_key,item)=>{if(typeof item==='number'&&!Number.isFinite(item)) throw 0; if(typeof item==='function'||typeof item==='bigint') throw 0; return item;}); }

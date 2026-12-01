@@ -21,6 +21,7 @@ async function atlas() { const result=await json(join(root,'atlas/index.json'));
 async function load(which) {
   if (!which) throw new Error('Specify an Atlas id, family, or JSON file');
   if (Object.hasOwn(FAMILIES, which)) return createExperiment(which);
+  if (which.endsWith('.json') || which.includes('/') || which.includes('\\')) return json(resolve(which));
   const found = (await atlas()).find(x => x.id === which); if (found) return validateExperiment(found);
   return json(resolve(which));
 }
@@ -62,13 +63,17 @@ async function benchmark() {
   const sizes=String(opts.sizes||opts.size||'64,128,256').split(',').map(Number);
   if(!sizes.length||sizes.length>8||sizes.some(s=>!Number.isInteger(s)||s<16||s>512))throw new Error('--sizes requires up to 8 sizes in 16..512');
   const families=String(opts.families||Object.keys(FAMILIES).join(',')).split(',');
+  const counts=opts.counts?String(opts.counts).split(',').map(Number):[null];
+  if(counts.length>8||counts.some(n=>n!==null&&(!Number.isInteger(n)||n<32||n>32768)))throw new Error('--counts requires up to 8 populations in 32..32768');
   const steps=number('steps',60,1,10000), repeat=number('repeat',3,1,10), results=[];
-  for(const family of families)for(const size of sizes){
-    const times=[];let hash;let agentCount=0;
+  if(families.length*sizes.length*counts.length*repeat>256)throw new Error('Benchmark exceeds 256 runs; split the request');
+  for(const family of families)for(const size of sizes)for(const count of counts){
+    const times=[],cpuTimes=[];let hash;let agentCount=0;
     for(let repetition=0;repetition<repeat;repetition++){
-      const world=createWorld(createExperiment(family,{seed:429,width:size,height:size}));world.step(10);const start=performance.now();world.step(steps);times.push(performance.now()-start);hash=world.hash();agentCount=world.agents?.x?.length||0;
+      if(count!==null&&!FAMILIES[family]?.parameters.agentCount)throw new Error('--counts only applies to agent families');
+      const world=createWorld(createExperiment(family,{seed:429,width:size,height:size,parameters:count===null?{}:{agentCount:count}}));world.step(50);const start=performance.now(),cpuStart=process.cpuUsage();world.step(steps);times.push(performance.now()-start);const used=process.cpuUsage(cpuStart);cpuTimes.push((used.user+used.system)/1000);hash=world.hash();agentCount=world.agents?.x?.length||0;
     }
-    times.sort((a,b)=>a-b);const medianMs=times[Math.floor(times.length/2)];const row={family,width:size,height:size,agentCount,steps,repeat,medianMs,stepsPerSecond:steps*1000/medianMs,cellUpdatesPerSecond:steps*1000*size*size/medianMs,hash,samplesMs:times};results.push(row);console.error(`${family.padEnd(12)} ${size}²  ${row.stepsPerSecond.toFixed(1)} steps/s`);
+    times.sort((a,b)=>a-b);cpuTimes.sort((a,b)=>a-b);const medianMs=times[Math.floor(times.length/2)],medianCpuMs=cpuTimes[Math.floor(cpuTimes.length/2)];const row={family,width:size,height:size,agentCount,steps,repeat,warmupTicks:50,medianMs,medianCpuMs,stepsPerSecond:steps*1000/medianMs,stepsPerCpuSecond:steps*1000/medianCpuMs,cellUpdatesPerSecond:steps*1000*size*size/medianMs,hash,samplesMs:times,cpuSamplesMs:cpuTimes};results.push(row);console.error(`${family.padEnd(12)} ${size}² ${agentCount?agentCount+' agents ':''} ${row.stepsPerSecond.toFixed(1)} wall steps/s; ${row.stepsPerCpuSecond.toFixed(1)} CPU steps/s`);
   }
   const out=resolve(opts.out||'output/benchmark.json');await directory(resolve(out,'..'));await save(out,{environment:environment(),results});console.log(out);
 }
@@ -119,6 +124,7 @@ Common run options: --seed UINT32 --size 16..512 --steps N --sample N
 Search: --families gray-scott,hybrid --candidates 24 --steps 400
   --strategy random|latin|novelty --size 64 --seed 731 --retain 8
 Benchmark: --families gray-scott,physarum --steps 60 --repeat 3 --out FILE
+  --counts 250,1000,5000 (agent families only)
 
 Definitions restart from seed. Checkpoint input continues saved state;
 --steps specifies additional ticks. Node 22+; no dependencies required.`;

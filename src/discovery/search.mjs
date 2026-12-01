@@ -102,9 +102,10 @@ export function mutateExperiment(input, seed, strength=0.1) {
     const original=parameters[key]??descriptor.parameters[key].default;
     parameters[key]=parameterValue(original+(random()+random()+random()-1.5)*(max-min)*strength,descriptor.parameters[key]);
   }
-  const result=createExperiment(definition.family,{...definition,id:`${(definition.id??definition.family).slice(0,110)}-m${seed.toString(36)}`,name:`${definition.name} · mutation`,seed,parameters,
+  const result=createExperiment(definition.family,{...definition,id:`${(definition.id??definition.family).slice(0,110)}-m${seed.toString(36)}`,name:`${definition.name.slice(0,170)} · mutation`,seed,parameters,
     initialization:{...definition.initialization,density:clamp((definition.initialization.density??0.2)+(random()-0.5)*strength,0.01,0.95)},
     provenance:{...definition.provenance,parent:definition.id,mutation:{seed,strength}}});
+  delete result.metrics; delete result.observation; delete result.provenance.retention;
   return result;
 }
 
@@ -156,13 +157,16 @@ export async function runCampaign(input={},hooks={}) {
   let cancelled=false;
   for(let index=0;index<config.candidates;index++) {
     if(hooks.shouldStop?.()){cancelled=true;break;}
-    const family=config.families[index%config.families.length], candidateSeed=(random()*4294967296)>>>0;
+    const family=config.families[index%config.families.length], candidateSeed=config.strategy==='grid'?config.seed:(random()*4294967296)>>>0;
     let definition;
     try {
       const bases=config.bases.filter(b=>b.family===family), base=bases.length?bases[index%bases.length]:createExperiment(family);
       const parents=[...archive.values()].filter(r=>r.definition.family===family);
       const useParent=config.strategy==='novelty'&&parents.length&&index>=config.families.length*2&&random()<0.7;
-      if(useParent)definition=mutateExperiment(parents[Math.floor(random()*parents.length)].definition,candidateSeed,config.mutationStrength);
+      if(useParent) {
+        definition=mutateExperiment(parents[Math.floor(random()*parents.length)].definition,candidateSeed,config.mutationStrength);
+        for(const [key,[min,max]] of Object.entries(config.ranges[family]??{}))definition.parameters[key]=parameterValue(clamp(definition.parameters[key],min,max),FAMILIES[family].parameters[key]);
+      }
       else {
         const parameters={...base.parameters};
         if(config.strategy==='grid') {
@@ -173,23 +177,28 @@ export async function runCampaign(input={},hooks={}) {
           const fraction=config.strategy==='latin'?(strata[withinFamilyIndex]+random())/strata.length:random();
           parameters[key]=parameterValue(min+(max-min)*fraction,FAMILIES[family].parameters[key]);
         }
-        if(!bases.length && (family==='physarum'||family==='hybrid') && !config.ranges[family]?.agentCount)parameters.agentCount=Math.max(32,Math.round(config.width*config.height*(0.1+random()*0.18)));
+        if(config.strategy!=='grid' && !bases.length && (family==='physarum'||family==='hybrid') && !config.ranges[family]?.agentCount)parameters.agentCount=Math.max(32,Math.round(config.width*config.height*(0.1+random()*0.18)));
         const initializations=FAMILIES[family].initializations??[base.initialization.kind];
         const initialization={...base.initialization};
         // Preserve controlled initialization when an explicit base is supplied.
-        if(!bases.length&&initializations.length>1&&random()<0.35)initialization.kind=initializations[Math.floor(random()*initializations.length)];
+        if(config.strategy!=='grid'&&!bases.length&&initializations.length>1&&random()<0.35)initialization.kind=initializations[Math.floor(random()*initializations.length)];
         definition=createExperiment(family,{...base,parameters,initialization,seed:candidateSeed});
       }
+      delete definition.metrics; delete definition.observation; delete definition.provenance.retention;
       definition=validateExperiment({...definition,id:`${config.id}-${String(index+1).padStart(3,'0')}`,name:`${FAMILIES[family].name} · ${index+1}`,
-        width:config.width,height:config.height,steps:config.steps,provenance:{...definition.provenance,campaign:config.id,candidate:index,searchSeed:config.seed,strategy:config.strategy,engineVersion:ENGINE_VERSION}});
+        width:config.width,height:config.height,steps:config.steps,provenance:{...definition.provenance,...(!useParent&&bases.length?{sourceBase:base.id}:{}),generation:useParent?'mutation':'sampled',campaign:config.id,candidate:index,searchSeed:config.seed,strategy:config.strategy,engineVersion:ENGINE_VERSION}});
       const world=createWorld(definition), samples=[];
       let previous=world.field.slice(), previousTick=0, metrics;
-      samples.push({tick:0,...measureWorld(world)});
+      samples.push({tick:0,activityInterval:0,...measureWorld(world)});
       while(world.tick<config.steps) {
         if(hooks.shouldStop?.()){cancelled=true;break;}
         const target=Math.min(config.steps,previousTick+config.sampleEvery);
-        while(world.tick<target) {world.step(Math.min(128,target-world.tick));if(world.tick%128===0)await pause();}
-        metrics=measureWorld(world,previous);samples.push({tick:world.tick,...metrics});
+        while(world.tick<target) {
+          if(hooks.shouldStop?.()){cancelled=true;break;}
+          world.step(Math.min(32,target-world.tick));await pause();
+        }
+        if(cancelled)break;
+        metrics=measureWorld(world,previous);samples.push({tick:world.tick,activityInterval:world.tick-previousTick,...metrics});
         if(!metrics.finite||!metrics.bounded)throw new Error('Candidate produced nonfinite or out-of-domain scalar state.');
         previous=world.field.slice();previousTick=world.tick;
       }
@@ -210,7 +219,7 @@ export async function runCampaign(input={},hooks={}) {
   const selected=selectDiverse(results,config.retain,config.noveltyThreshold), selectedIds=new Set(selected.map(r=>r.index));
   for(const result of results)result.retained=selectedIds.has(result.index);
   const retained=selected.map(result=>({...copy(result.definition),metrics:copy(result.metrics),observation:{tick:config.steps,classification:result.classification,stateHash:result.hash,
-    activityInterval:config.sampleEvery,qualification:'observed',description:`Measured ${result.classification} state at tick ${config.steps}; heuristic classification, not a biological claim.`},
+    activityInterval:result.samples.at(-1).activityInterval,qualification:'observed',description:`Measured ${result.classification} state at tick ${config.steps}; heuristic classification, not a biological claim.`},
     provenance:{...result.definition.provenance,retention:{method:'family-balanced-farthest-descriptor',noveltyThreshold:config.noveltyThreshold,score:result.score,novelty:result.novelty}}}));
   const classes={};for(const result of results)if(result.status==='ok')classes[result.classification]=(classes[result.classification]??0)+1;
   return {schemaVersion:1,engineVersion:ENGINE_VERSION,algorithmVersion:'discovery-1',config,featureNames:[...FEATURE_NAMES],results,retained,

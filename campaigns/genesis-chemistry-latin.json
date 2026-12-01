@@ -1,0 +1,42 @@
+{
+  "id": "genesis-chemistry-latin",
+  "seed": 120106,
+  "families": [
+    "gray-scott"
+  ],
+  "strategy": "latin",
+  "candidates": 48,
+  "steps": 1600,
+  "width": 96,
+  "height": 96,
+  "retain": 10,
+  "sampleEvery": 100,
+  "ranges": {
+    "gray-scott": {
+      "feed": [
+        0.018,
+        0.06
+      ],
+      "kill": [
+        0.047,
+        0.068
+      ],
+      "diffusionU": [
+        1,
+        1
+      ],
+      "diffusionV": [
+        0.5,
+        0.5
+      ],
+      "anisotropy": [
+        -0.4,
+        0.4
+      ],
+      "feedGradient": [
+        -0.006,
+        0.006
+      ]
+    }
+  }
+}

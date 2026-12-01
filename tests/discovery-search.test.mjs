@@ -32,3 +32,28 @@ test('grid order covers every explicit parameter combination',async()=>{
   const report=await runCampaign({id:'tiny-grid',families:['gray-scott'],strategy:'grid',grid:{feed:[0.03,0.04],kill:[0.055,0.06]},candidates:4,steps:1,width:16,height:16,retain:1});
   assert.deepEqual(report.results.map(r=>[r.definition.parameters.feed,r.definition.parameters.kill]),[[0.03,0.055],[0.04,0.055],[0.03,0.06],[0.04,0.06]]);
 });
+test('Latin marginals occupy every stratum within each family',async()=>{
+ const report=await runCampaign({id:'latin-test',families:['gray-scott','barkley'],strategy:'latin',candidates:6,steps:1,width:16,height:16,retain:1,ranges:{'gray-scott':{feed:[0.03,0.06]}}});
+ const strata=report.results.filter(r=>r.definition.family==='gray-scott').map(r=>Math.floor((r.definition.parameters.feed-.03)/.03*3)).sort();
+ assert.deepEqual(strata,[0,1,2]);
+});
+test('reported activity interval reflects a shorter final sampling window',async()=>{
+ const report=await runCampaign({families:['cyclic'],candidates:1,steps:10,sampleEvery:4,width:16,height:16,retain:1});
+ assert.deepEqual(report.results[0].samples.map(s=>s.activityInterval),[0,4,4,2]);
+ for(const def of report.retained)assert.equal(def.observation.activityInterval,2);
+});
+test('grid holds initial seed and initialization fixed to isolate parameters',async()=>{
+ const report=await runCampaign({seed:822,families:['gray-scott'],strategy:'grid',grid:{feed:[.02,.04]},candidates:2,steps:1,width:16,height:16,retain:1});
+ assert.deepEqual(report.results.map(r=>r.definition.seed),[822,822]);
+ assert.deepEqual(report.results[0].definition.initialization,report.results[1].definition.initialization);
+});
+test('stop callback is polled inside a candidate rather than only between candidates',async()=>{
+ let polls=0;
+ const report=await runCampaign({families:['cyclic'],candidates:1,steps:301,sampleEvery:301,width:16,height:16,retain:1},{shouldStop:()=>++polls>=4});
+ assert.equal(report.summary.completed,0);assert.equal(report.summary.cancelled,true);assert.ok(polls>=4);
+});
+test('mutated definitions discard stale measured evidence from the parent',()=>{
+ const parent=createExperiment('gray-scott',{metrics:{mean:.2},observation:{stateHash:'old'}});
+ const mutation=mutateExperiment(parent,72);
+ assert.equal(mutation.metrics,undefined);assert.equal(mutation.observation,undefined);assert.equal(parent.observation.stateHash,'old');
+});

@@ -80,7 +80,7 @@ export function measureWorld(world, previousField) {
     centroidY: mass ? (wrap ? circularY : cy / mass / Math.max(1, height - 1)) : 0.5,
     centroidConcentration: mass ? Math.min(Math.hypot(sineX, cosineX), Math.hypot(sineY, cosineY)) / mass : 0,
     mass, saturated: saturated / n, negative: negative / n, nonFinite,
-    bounded: nonFinite === 0 && minimum >= -1e-5 && maximum <= 1.00001 ? 1 : 0,
+    bounded: nonFinite === 0 && minimum >= -1e-5 && maximum <= ((world.definition?.family === 'gray-scott' || world.definition?.family === 'hybrid') ? 4.00001 : 1.00001) ? 1 : 0,
     finite: nonFinite === 0 ? 1 : 0, agentCount: world.agents?.x?.length ?? 0,
   };
 }

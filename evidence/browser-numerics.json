@@ -1,0 +1,182 @@
+{
+  "timestamp": "2026-12-01T00:39:49.377Z",
+  "node": "v24.22.3",
+  "dimensions": [
+    48,
+    48
+  ],
+  "seed": 7419,
+  "ticks": 160,
+  "continuationTicks": 31,
+  "results": [
+    {
+      "family": "gray-scott",
+      "hash": "a1221e835cb46416",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "chromium",
+      "browserVersion": "141.0.7390.37",
+      "nodeHash": "a1221e835cb46416",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "barkley",
+      "hash": "b0d0701a69e28bdd",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "chromium",
+      "browserVersion": "141.0.7390.37",
+      "nodeHash": "b0d0701a69e28bdd",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "cyclic",
+      "hash": "1f4b64e4807b76ed",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "chromium",
+      "browserVersion": "141.0.7390.37",
+      "nodeHash": "1f4b64e4807b76ed",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "life",
+      "hash": "9e11f785dfffd420",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "chromium",
+      "browserVersion": "141.0.7390.37",
+      "nodeHash": "9e11f785dfffd420",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "lenia",
+      "hash": "6947cdbdad4769d2",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "chromium",
+      "browserVersion": "141.0.7390.37",
+      "nodeHash": "6947cdbdad4769d2",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "physarum",
+      "hash": "790faa59faa8b4b5",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "chromium",
+      "browserVersion": "141.0.7390.37",
+      "nodeHash": "790faa59faa8b4b5",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "hybrid",
+      "hash": "7a027dffaf371694",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "chromium",
+      "browserVersion": "141.0.7390.37",
+      "nodeHash": "7a027dffaf371694",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "gray-scott",
+      "hash": "a1221e835cb46416",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "nodeHash": "a1221e835cb46416",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "barkley",
+      "hash": "b0d0701a69e28bdd",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "nodeHash": "b0d0701a69e28bdd",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "cyclic",
+      "hash": "1f4b64e4807b76ed",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "nodeHash": "1f4b64e4807b76ed",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "life",
+      "hash": "9e11f785dfffd420",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "nodeHash": "9e11f785dfffd420",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "lenia",
+      "hash": "6947cdbdad4769d2",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "nodeHash": "6947cdbdad4769d2",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "physarum",
+      "hash": "790faa59faa8b4b5",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "nodeHash": "790faa59faa8b4b5",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    },
+    {
+      "family": "hybrid",
+      "hash": "7a027dffaf371694",
+      "sameSeed": true,
+      "checkpointContinuation": true,
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "nodeHash": "7a027dffaf371694",
+      "nodeExactMatch": true,
+      "meanAbsoluteFieldDifference": 0,
+      "maxAbsoluteFieldDifference": 0
+    }
+  ],
+  "scope": "Hosted headless browser numerical execution; not owner graphics or interaction performance."
+}

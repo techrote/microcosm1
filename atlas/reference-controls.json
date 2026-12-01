@@ -1,0 +1,601 @@
+[
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1701,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "glider-convoy",
+    "name": "Glider Convoy",
+    "steps": 64,
+    "parameters": {
+      "birthMask": 8,
+      "survivalMask": 12
+    },
+    "initialization": {
+      "kind": "gliders",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "lagoon",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "A periodic array of Conway gliders: a reference control for translation and stepping.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.01953125,
+      "variance": 0.0191497802734375,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.01953125,
+      "entropy": 0.027760099596812044,
+      "activity": 0.0390625,
+      "edgeDensity": 0.02734375,
+      "boundaryDensity": 0.02734375,
+      "components": 72,
+      "largestComponent": 4,
+      "largestComponentFraction": 0.022222222222222223,
+      "componentDensity": 0.0078125,
+      "spatialCorrelation": 0.2860557768924303,
+      "symmetry": 0.9609375,
+      "centroidX": 0.31521499970025824,
+      "centroidY": 0.6453732744483797,
+      "centroidConcentration": 6.657339230788835e-17,
+      "mass": 180,
+      "saturated": 0.01953125,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 64,
+      "stateHash": "3c6bebc74c2b7358",
+      "activityInterval": 32,
+      "classification": "fragmented",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 64; fragmented."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1702,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "acorn-ledger",
+    "name": "Acorn Ledger",
+    "steps": 256,
+    "parameters": {
+      "birthMask": 8,
+      "survivalMask": 12
+    },
+    "initialization": {
+      "kind": "acorn",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "mono",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "A seven-cell acorn seed after synchronous Conway evolution. Compare the fragments with the initial seed.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.0091552734375,
+      "variance": 0.009071454405784607,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.0091552734375,
+      "entropy": 0.015027927190456172,
+      "activity": 0.012451171875,
+      "edgeDensity": 0.01171875,
+      "boundaryDensity": 0.01171875,
+      "components": 49,
+      "largestComponent": 13,
+      "largestComponentFraction": 0.08666666666666667,
+      "componentDensity": 0.00299072265625,
+      "spatialCorrelation": 0.3540864851546138,
+      "symmetry": 0.981689453125,
+      "centroidX": 0.26370577793193584,
+      "centroidY": 0.5262858768734764,
+      "centroidConcentration": 0.811608131772465,
+      "mass": 150,
+      "saturated": 0.0091552734375,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 256,
+      "stateHash": "98753d5a3961b705",
+      "activityInterval": 32,
+      "classification": "fragmented",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 256; fragmented."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1703,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "coral-rule",
+    "name": "Coral Rule",
+    "steps": 180,
+    "parameters": {
+      "birthMask": 8,
+      "survivalMask": 496
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "ember",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "Explicit outer-totalistic rule B3/S45678, initialized with seeded binary noise. Compare rules at identical dimensions.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.1723090277777778,
+      "variance": 0.1426186267240548,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.1723090277777778,
+      "entropy": 0.1325919394413982,
+      "activity": 0.048285590277777776,
+      "edgeDensity": 0.05002170138888889,
+      "boundaryDensity": 0.05002170138888889,
+      "components": 7,
+      "largestComponent": 814,
+      "largestComponentFraction": 0.5125944584382871,
+      "componentDensity": 0.0007595486111111111,
+      "spatialCorrelation": 0.8246312472016296,
+      "symmetry": 0.7235243055555556,
+      "centroidX": 0.10389563688922321,
+      "centroidY": 0.46999527754321724,
+      "centroidConcentration": 0.044565170041890076,
+      "mass": 1588,
+      "saturated": 0.1723090277777778,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 180,
+      "stateHash": "637b6e65dfd0285e",
+      "activityInterval": 32,
+      "classification": "structured-dynamic",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 180; structured-dynamic."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "life",
+    "seed": 1704,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "seeds-field",
+    "name": "Seeds Field",
+    "steps": 160,
+    "parameters": {
+      "birthMask": 4,
+      "survivalMask": 0
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.25
+    },
+    "render": {
+      "palette": "mineral",
+      "gain": 1,
+      "channel": "cells",
+      "mode": "scalar"
+    },
+    "description": "B2/S allows births with exactly two neighbours and no survival. All active cells die next tick; turnover sustains the field.",
+    "tags": [
+      "reference",
+      "life"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.21299913194444445,
+      "variance": 0.1676305017353576,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.21299913194444445,
+      "entropy": 0.14943529922974808,
+      "activity": 0.3384331597222222,
+      "edgeDensity": 0.3145616319444444,
+      "boundaryDensity": 0.3145616319444444,
+      "components": 959,
+      "largestComponent": 20,
+      "largestComponentFraction": 0.010188487009679063,
+      "componentDensity": 0.10405815972222222,
+      "spatialCorrelation": 0.061741065355005065,
+      "symmetry": 0.6625434027777778,
+      "centroidX": 0.9661237484460014,
+      "centroidY": 0.9993819862520515,
+      "centroidConcentration": 0.01158697017742263,
+      "mass": 1963,
+      "saturated": 0.21299913194444445,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 160,
+      "stateHash": "b337f65ba71f56d3",
+      "activityInterval": 32,
+      "classification": "high-activity",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 160; high-activity."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "gray-scott",
+    "seed": 1705,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "lacuna-reef",
+    "name": "Lacuna Reef",
+    "steps": 1800,
+    "parameters": {
+      "feed": 0.035,
+      "kill": 0.062,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0,
+      "feedGradient": 0
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "lagoon",
+      "gain": 2.4,
+      "channel": "v",
+      "mode": "scalar"
+    },
+    "description": "A Gray–Scott reference plate with localized activator patches, feed 0.035 and removal 0.062.",
+    "tags": [
+      "reference",
+      "gray-scott"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.13566078150754635,
+      "variance": 0.013367447994595851,
+      "min": 0.0007268257322721183,
+      "max": 0.38436159491539,
+      "occupancy": 0.4881591796875,
+      "entropy": 0.6616329656486188,
+      "activity": 0.0025128316267313267,
+      "edgeDensity": 0.023840672726326062,
+      "boundaryDensity": 0.08099365234375,
+      "components": 25,
+      "largestComponent": 1585,
+      "largestComponentFraction": 0.19817454363590897,
+      "componentDensity": 0.00152587890625,
+      "spatialCorrelation": 0.9601378350419524,
+      "symmetry": 0.8731307952716207,
+      "centroidX": 0.8194191093501235,
+      "centroidY": 0.9871437945235481,
+      "centroidConcentration": 0.001714954227061493,
+      "mass": 2222.6662442196393,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 1800,
+      "stateHash": "71e5efdeb2ca0150",
+      "activityInterval": 32,
+      "classification": "fragmented",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 1800; fragmented."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "barkley",
+    "seed": 1706,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "split-horizon",
+    "name": "Split Horizon",
+    "steps": 600,
+    "parameters": {
+      "a": 0.75,
+      "b": 0.02,
+      "epsilon": 0.04,
+      "diffusion": 1,
+      "dx": 0.5,
+      "dt": 0.04
+    },
+    "initialization": {
+      "kind": "spiral",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "ember",
+      "gain": 1,
+      "channel": "u",
+      "mode": "scalar"
+    },
+    "description": "An activation front meets a pre-existing recovery half-plane, exposing curved propagation in excitable matter.",
+    "tags": [
+      "reference",
+      "barkley"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.2806050934083142,
+      "variance": 0.1538909052223702,
+      "min": 3.038364297935914e-7,
+      "max": 0.9997557401657104,
+      "occupancy": 0.384521484375,
+      "entropy": 0.5820373515957332,
+      "activity": 0.4747707693254234,
+      "edgeDensity": 0.047833848949324034,
+      "boundaryDensity": 0.04901123046875,
+      "components": 2,
+      "largestComponent": 5978,
+      "largestComponentFraction": 0.9488888888888889,
+      "componentDensity": 0.0001220703125,
+      "spatialCorrelation": 0.9672635438319402,
+      "symmetry": 0.7459191117269341,
+      "centroidX": 0.7460937499999999,
+      "centroidY": 0.25,
+      "centroidConcentration": 0.08721462828043938,
+      "mass": 4597.43385040182,
+      "saturated": 0.005615234375,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 600,
+      "stateHash": "0f7cad7f6117a51b",
+      "activityInterval": 32,
+      "classification": "high-activity",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 600; high-activity."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 1707,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "radial-memory",
+    "name": "Radial Memory",
+    "steps": 700,
+    "parameters": {
+      "agentCount": 1800,
+      "sensorDistance": 10,
+      "sensorAngle": 0.65,
+      "turnAngle": 0.4,
+      "speed": 1.2,
+      "deposit": 0.1,
+      "decay": 0.04,
+      "trailDiffusion": 0.65,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "ring",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "lagoon",
+      "gain": 1.8,
+      "channel": "trail",
+      "mode": "scalar"
+    },
+    "description": "Trail-following agents begin on an inward-facing ring and rewrite their shared evaporating field.",
+    "tags": [
+      "reference",
+      "physarum"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.08975076074075736,
+      "variance": 0.03476130899152013,
+      "min": 8.999179179625116e-9,
+      "max": 0.9064562916755676,
+      "occupancy": 0.20928955078125,
+      "entropy": 0.436574308694815,
+      "activity": 0.010983940614748333,
+      "edgeDensity": 0.01913516916250169,
+      "boundaryDensity": 0.02276611328125,
+      "components": 1,
+      "largestComponent": 3429,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00006103515625,
+      "spatialCorrelation": 0.9673877813445564,
+      "symmetry": 0.8451587074329754,
+      "centroidX": 0.64096495005202,
+      "centroidY": 0.3774413280300475,
+      "centroidConcentration": 0.2575469213419492,
+      "mass": 1470.4764639765685,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 1800
+    },
+    "observation": {
+      "tick": 700,
+      "stateHash": "fb7124bb7369fef2",
+      "activityInterval": 32,
+      "classification": "connected",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 700; connected."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "physarum",
+    "seed": 1708,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "eightfold-landing",
+    "name": "Eightfold Landing",
+    "steps": 700,
+    "parameters": {
+      "agentCount": 1800,
+      "sensorDistance": 8,
+      "sensorAngle": 0.8,
+      "turnAngle": 0.45,
+      "speed": 1.2,
+      "deposit": 0.07,
+      "decay": 0.05,
+      "trailDiffusion": 0.7,
+      "wander": 0.015
+    },
+    "initialization": {
+      "kind": "spokes",
+      "density": 0.32
+    },
+    "render": {
+      "palette": "mineral",
+      "gain": 1.8,
+      "channel": "trail",
+      "mode": "scalar"
+    },
+    "description": "Eight radial spokes initialize agents that sense and reinforce their own trail. Compare the surviving spatial bias with random release.",
+    "tags": [
+      "reference",
+      "physarum"
+    ],
+    "provenance": {
+      "origin": "manual-reference-control",
+      "campaign": "genesis-reference-controls",
+      "engineVersion": "0.1.0",
+      "noveltyClaim": "None: explicitly constructed control."
+    },
+    "metrics": {
+      "mean": 0.06746031408016541,
+      "variance": 0.02197047693824159,
+      "min": 1.5989276569428057e-9,
+      "max": 0.8466123342514038,
+      "occupancy": 0.173583984375,
+      "entropy": 0.3932332752547318,
+      "activity": 0.015277940493164065,
+      "edgeDensity": 0.01580435883642224,
+      "boundaryDensity": 0.02410888671875,
+      "components": 1,
+      "largestComponent": 2844,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00006103515625,
+      "spatialCorrelation": 0.9617728189892888,
+      "symmetry": 0.9537223724628455,
+      "centroidX": 0.1876104652192474,
+      "centroidY": 0.6902619619757235,
+      "centroidConcentration": 0.19360075281458494,
+      "mass": 1105.26978588943,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 1800
+    },
+    "observation": {
+      "tick": 700,
+      "stateHash": "5c5f79a91b542bb4",
+      "activityInterval": 32,
+      "classification": "connected",
+      "qualification": "observed",
+      "description": "Reference control measured at tick 700; connected."
+    }
+  }
+]

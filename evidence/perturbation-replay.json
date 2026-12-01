@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "protocol": "central-disc-erasure-v1",
+  "engineVersion": "0.1.0",
+  "engineSourceSha256": "374495f5b5277ee9016029d5e80cd2677d084e4ca4dbfd2ed296f90d6a884ae0",
+  "generatedAt": "2026-12-01T00:51:23.076Z",
+  "backend": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "passed": true,
+  "exactStateChecks": 108,
+  "pairedExperiments": [
+    {
+      "id": "lacuna-reef",
+      "initialMatch": true,
+      "samples": [
+        {
+          "after": 0,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 25,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 100,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 250,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 500,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1000,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1500,
+          "control": true,
+          "disturbed": true
+        }
+      ]
+    },
+    {
+      "id": "ivory-labyrinth",
+      "initialMatch": true,
+      "samples": [
+        {
+          "after": 0,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 25,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 100,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 250,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 500,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1000,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1500,
+          "control": true,
+          "disturbed": true
+        }
+      ]
+    },
+    {
+      "id": "expanding-diadem",
+      "initialMatch": true,
+      "samples": [
+        {
+          "after": 0,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 25,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 100,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 250,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 500,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1000,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1500,
+          "control": true,
+          "disturbed": true
+        }
+      ]
+    },
+    {
+      "id": "radial-memory",
+      "initialMatch": true,
+      "samples": [
+        {
+          "after": 0,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 25,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 100,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 250,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 500,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1000,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1500,
+          "control": true,
+          "disturbed": true
+        }
+      ]
+    },
+    {
+      "id": "gardeners-maze",
+      "initialMatch": true,
+      "samples": [
+        {
+          "after": 0,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 25,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 100,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 250,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 500,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1000,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1500,
+          "control": true,
+          "disturbed": true
+        }
+      ]
+    },
+    {
+      "id": "expanding-diadem-rim",
+      "initialMatch": true,
+      "samples": [
+        {
+          "after": 0,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 25,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 100,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 250,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 500,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1000,
+          "control": true,
+          "disturbed": true
+        },
+        {
+          "after": 1500,
+          "control": true,
+          "disturbed": true
+        }
+      ]
+    }
+  ],
+  "persistence": [
+    {
+      "id": "ivory-labyrinth",
+      "matched": true,
+      "ticks": [
+        320,
+        1200,
+        2000
+      ]
+    },
+    {
+      "id": "expanding-diadem",
+      "matched": true,
+      "ticks": [
+        320,
+        1200,
+        2000
+      ]
+    },
+    {
+      "id": "restless-filaments",
+      "matched": true,
+      "ticks": [
+        320,
+        1200,
+        2000
+      ]
+    },
+    {
+      "id": "slow-meander",
+      "matched": true,
+      "ticks": [
+        320,
+        1200,
+        2000
+      ]
+    },
+    {
+      "id": "radial-brocade",
+      "matched": true,
+      "ticks": [
+        320,
+        1200,
+        2000
+      ]
+    },
+    {
+      "id": "island-census",
+      "matched": true,
+      "ticks": [
+        320,
+        1200,
+        2000
+      ]
+    }
+  ],
+  "note": "Replayed embedded definitions and recorded interventions. Matched scalar/agent/RNG state fingerprints for every recorded checkpoint. Regional mask uses periodic distances and is checked against brush footprint. State identity is qualified for the recorded CPU JavaScript backend."
+}

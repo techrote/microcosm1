@@ -9,7 +9,7 @@ const index=(x,n,mode)=>{if(mode==='wrap')return((x%n)+n)%n;const v=((x%(2*n))+2
 test('schema rejects wrong versions, nonfinite values, unsafe dimensions and unknown parameters',()=>{
  const good=small('gray-scott');
  for(const [key,value] of [['schemaVersion',2],['engineVersion','next'],['family','__proto__'],['width',0],['height',513],['width',32.5],['seed',-1],['seed',2**32],['seed',NaN],['boundary','unknown'],['steps',1000001]]) assert.throws(()=>validateExperiment({...good,[key]:value}));
- for(const parameters of [{feed:NaN},{feed:Infinity},{feed:'0.04'},{typo:1},{dt:0},null]) assert.throws(()=>validateExperiment({...good,parameters}));
+ for(const parameters of [{feed:NaN},{feed:Infinity},{feed:null},{feed:undefined},{feed:'0.04'},{typo:1},{dt:0},null]) assert.throws(()=>validateExperiment({...good,parameters}));
  assert.throws(()=>validateExperiment({...good,provenance:{invalid:Infinity}}));
  assert.throws(()=>validateExperiment({...good,render:{channel:'oops'}}));
  assert.throws(()=>validateExperiment({...good,initialization:{kind:'oops'}}));
