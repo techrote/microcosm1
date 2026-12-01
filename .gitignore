@@ -1,0 +1,7 @@
+node_modules/
+dist/
+output/
+.playwright/
+*.log
+!evidence/clean-checkout-logs/*.log
+.DS_Store

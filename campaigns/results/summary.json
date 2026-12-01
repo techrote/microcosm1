@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "0.1.0",
+  "campaigns": [
+    {
+      "id": "genesis-chemistry-latin",
+      "strategy": "latin",
+      "families": [
+        "gray-scott"
+      ],
+      "candidates": 48,
+      "width": 96,
+      "height": 96,
+      "steps": 1600,
+      "automaticallyRetained": 10,
+      "archiveCells": 12,
+      "classifications": {
+        "fragmented": 6,
+        "connected": 9,
+        "stationary": 17,
+        "extinct": 2,
+        "structured-dynamic": 13,
+        "high-activity": 1
+      },
+      "failures": 0
+    },
+    {
+      "id": "genesis-waves-latin",
+      "strategy": "latin",
+      "families": [
+        "barkley",
+        "cyclic"
+      ],
+      "candidates": 32,
+      "width": 96,
+      "height": 96,
+      "steps": 420,
+      "automaticallyRetained": 10,
+      "archiveCells": 9,
+      "classifications": {
+        "high-activity": 19,
+        "extinct": 9,
+        "stationary": 4
+      },
+      "failures": 0
+    },
+    {
+      "id": "genesis-continuous-latin",
+      "strategy": "latin",
+      "families": [
+        "lenia"
+      ],
+      "candidates": 36,
+      "width": 64,
+      "height": 64,
+      "steps": 320,
+      "automaticallyRetained": 8,
+      "archiveCells": 7,
+      "classifications": {
+        "fragmented": 26,
+        "extinct": 7,
+        "structured-dynamic": 1,
+        "high-activity": 2
+      },
+      "failures": 0
+    },
+    {
+      "id": "genesis-ecologies-novelty",
+      "strategy": "novelty",
+      "families": [
+        "physarum",
+        "hybrid"
+      ],
+      "candidates": 40,
+      "width": 96,
+      "height": 96,
+      "steps": 700,
+      "automaticallyRetained": 12,
+      "archiveCells": 17,
+      "classifications": {
+        "connected": 39,
+        "fragmented": 1
+      },
+      "failures": 0
+    },
+    {
+      "id": "genesis-hybrid-refinement",
+      "strategy": "latin",
+      "families": [
+        "hybrid"
+      ],
+      "candidates": 32,
+      "width": 96,
+      "height": 96,
+      "steps": 1100,
+      "automaticallyRetained": 8,
+      "archiveCells": 13,
+      "classifications": {
+        "connected": 21,
+        "high-activity": 3,
+        "structured-dynamic": 7,
+        "fragmented": 1
+      },
+      "failures": 0
+    },
+    {
+      "id": "genesis-hybrid-lineages",
+      "strategy": "novelty",
+      "families": [
+        "hybrid"
+      ],
+      "candidates": 48,
+      "width": 96,
+      "height": 96,
+      "steps": 1000,
+      "automaticallyRetained": 8,
+      "archiveCells": 18,
+      "classifications": {
+        "structured-dynamic": 14,
+        "connected": 29,
+        "high-activity": 5
+      },
+      "failures": 0
+    }
+  ],
+  "totals": {
+    "campaigns": 6,
+    "candidates": 236,
+    "failed": 0,
+    "semanticCellTicks": 1903656960,
+    "automaticallyRetained": 56,
+    "atlas": 32,
+    "searchDerived": 24,
+    "referenceControls": 8
+  },
+  "familyCounts": {
+    "gray-scott": 48,
+    "barkley": 16,
+    "cyclic": 16,
+    "lenia": 36,
+    "physarum": 20,
+    "hybrid": 100
+  },
+  "classifications": {
+    "fragmented": 34,
+    "connected": 98,
+    "stationary": 21,
+    "extinct": 18,
+    "structured-dynamic": 35,
+    "high-activity": 30
+  },
+  "familyClassifications": {
+    "gray-scott": {
+      "fragmented": 6,
+      "connected": 9,
+      "stationary": 17,
+      "extinct": 2,
+      "structured-dynamic": 13,
+      "high-activity": 1
+    },
+    "barkley": {
+      "high-activity": 7,
+      "extinct": 9
+    },
+    "cyclic": {
+      "high-activity": 12,
+      "stationary": 4
+    },
+    "lenia": {
+      "fragmented": 26,
+      "extinct": 7,
+      "structured-dynamic": 1,
+      "high-activity": 2
+    },
+    "physarum": {
+      "connected": 19,
+      "fragmented": 1
+    },
+    "hybrid": {
+      "connected": 70,
+      "high-activity": 8,
+      "structured-dynamic": 21,
+      "fragmented": 1
+    }
+  },
+  "atlasCounts": {
+    "gray-scott": 6,
+    "hybrid": 5,
+    "physarum": 6,
+    "barkley": 3,
+    "cyclic": 2,
+    "lenia": 6,
+    "life": 4
+  },
+  "extended": {
+    "trajectories": 64,
+    "minHorizon": 1200,
+    "maxHorizon": 5400,
+    "allSampledStatesBounded": true,
+    "finalClassifications": {
+      "high-activity": 11,
+      "stationary": 2,
+      "structured-dynamic": 15,
+      "fragmented": 13,
+      "connected": 23
+    }
+  },
+  "limitations": [
+    "Semantic cell-ticks count grid locations times semantic steps; internal integration substeps and particle sensing work are additional.",
+    "All durations are finite observation windows; boundedness is not asymptotic stability.",
+    "Preliminary chemistry/ecology runs repeated after an initialization fix are excluded from totals.",
+    "Automatic retained outcomes are research candidates; only visually and temporally curated entries are counted in the 32-specimen Atlas."
+  ]
+}

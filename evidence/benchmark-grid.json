@@ -1,0 +1,540 @@
+{
+  "environment": {
+    "timestamp": "2026-12-01T01:12:04.731Z",
+    "engineVersion": "0.1.0",
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visibleLogicalCPUs": 9,
+    "totalMemoryBytes": 10451427328,
+    "scope": "Cloud CPU, single Node process. Not owner hardware or browser frame rate."
+  },
+  "results": [
+    {
+      "family": "gray-scott",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 57.02321499999999,
+      "medianCpuMs": 56.451,
+      "stepsPerSecond": 3507.3434565202965,
+      "stepsPerCpuSecond": 3542.895608580893,
+      "cellUpdatesPerSecond": 14366078.797907135,
+      "hash": "f9c5245059248ea2",
+      "samplesMs": [
+        55.513671999999985,
+        57.02321499999999,
+        69.24199100000001
+      ],
+      "cpuSamplesMs": [
+        54.741,
+        56.451,
+        62.976
+      ]
+    },
+    {
+      "family": "gray-scott",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 221.95225399999998,
+      "medianCpuMs": 222.647,
+      "stepsPerSecond": 901.0947012054224,
+      "stepsPerCpuSecond": 898.2829321751473,
+      "cellUpdatesPerSecond": 14763535.584549641,
+      "hash": "217ffd103acda403",
+      "samplesMs": [
+        220.24533899999983,
+        221.95225399999998,
+        223.827227
+      ],
+      "cpuSamplesMs": [
+        220.246,
+        222.647,
+        223.851
+      ]
+    },
+    {
+      "family": "gray-scott",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 1026.5533299999997,
+      "medianCpuMs": 1021.289,
+      "stepsPerSecond": 194.82670228150744,
+      "stepsPerCpuSecond": 195.8309548031948,
+      "cellUpdatesPerSecond": 12768162.760720871,
+      "hash": "480a50784459de73",
+      "samplesMs": [
+        918.6087729999999,
+        1026.5533299999997,
+        1158.8210100000006
+      ],
+      "cpuSamplesMs": [
+        917.888,
+        1021.289,
+        1156.195
+      ]
+    },
+    {
+      "family": "barkley",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 77.71821100000034,
+      "medianCpuMs": 74.925,
+      "stepsPerSecond": 2573.3994314408387,
+      "stepsPerCpuSecond": 2669.3360026693363,
+      "cellUpdatesPerSecond": 10540644.071181675,
+      "hash": "1d5abff6be2d35a1",
+      "samplesMs": [
+        74.34126400000059,
+        77.71821100000034,
+        105.90800000000036
+      ],
+      "cpuSamplesMs": [
+        74.238,
+        74.925,
+        105.934
+      ]
+    },
+    {
+      "family": "barkley",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 331.11578199999985,
+      "medianCpuMs": 331.118,
+      "stepsPerSecond": 604.0183249253885,
+      "stepsPerCpuSecond": 604.0142788975531,
+      "cellUpdatesPerSecond": 9896236.235577565,
+      "hash": "bbbc50c2af364625",
+      "samplesMs": [
+        314.94348100000025,
+        331.11578199999985,
+        393.1688890000005
+      ],
+      "cpuSamplesMs": [
+        307.79,
+        331.118,
+        393.054
+      ]
+    },
+    {
+      "family": "barkley",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 1405.7408429999996,
+      "medianCpuMs": 1379.417,
+      "stepsPerSecond": 142.273734875042,
+      "stepsPerCpuSecond": 144.98878874191055,
+      "cellUpdatesPerSecond": 9324051.488770753,
+      "hash": "66b5444260c8094c",
+      "samplesMs": [
+        1250.4767679999986,
+        1405.7408429999996,
+        1506.9170369999993
+      ],
+      "cpuSamplesMs": [
+        1248.029,
+        1379.417,
+        1440.059
+      ]
+    },
+    {
+      "family": "cyclic",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 26.257872000000134,
+      "medianCpuMs": 26.269,
+      "stepsPerSecond": 7616.763460496683,
+      "stepsPerCpuSecond": 7613.536868552286,
+      "cellUpdatesPerSecond": 31198263.134194415,
+      "hash": "1f0facb102f19bfc",
+      "samplesMs": [
+        26.095822999999655,
+        26.257872000000134,
+        26.318591999999626
+      ],
+      "cpuSamplesMs": [
+        26.082,
+        26.269,
+        26.327
+      ]
+    },
+    {
+      "family": "cyclic",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 138.91391599999952,
+      "medianCpuMs": 138.923,
+      "stepsPerSecond": 1439.7405656608275,
+      "stepsPerCpuSecond": 1439.6464228385507,
+      "cellUpdatesPerSecond": 23588709.427787,
+      "hash": "5342d3f307e2290c",
+      "samplesMs": [
+        138.8424899999991,
+        138.91391599999952,
+        139.49965899999916
+      ],
+      "cpuSamplesMs": [
+        138.837,
+        138.923,
+        139.483
+      ]
+    },
+    {
+      "family": "cyclic",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 573.3028410000006,
+      "medianCpuMs": 573.22,
+      "stepsPerSecond": 348.8557629526901,
+      "stepsPerCpuSecond": 348.90617912843237,
+      "cellUpdatesPerSecond": 22862611.2808675,
+      "hash": "af9acb9f94806422",
+      "samplesMs": [
+        565.424688000001,
+        573.3028410000006,
+        785.2062560000013
+      ],
+      "cpuSamplesMs": [
+        565.376,
+        573.22,
+        752.873
+      ]
+    },
+    {
+      "family": "life",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 5.9181609999996,
+      "medianCpuMs": 5.921,
+      "stepsPerSecond": 33794.28170338953,
+      "stepsPerCpuSecond": 33778.07802736024,
+      "cellUpdatesPerSecond": 138421377.85708353,
+      "hash": "a05b72468b75a781",
+      "samplesMs": [
+        5.565370999998777,
+        5.9181609999996,
+        6.429634000000078
+      ],
+      "cpuSamplesMs": [
+        5.566,
+        5.921,
+        9.965
+      ]
+    },
+    {
+      "family": "life",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 22.94308700000147,
+      "medianCpuMs": 22.953,
+      "stepsPerSecond": 8717.222752107735,
+      "stepsPerCpuSecond": 8713.457935781815,
+      "cellUpdatesPerSecond": 142822977.57053313,
+      "hash": "726c9450fb8e8b2d",
+      "samplesMs": [
+        22.747558999999455,
+        22.94308700000147,
+        45.0391980000004
+      ],
+      "cpuSamplesMs": [
+        22.754,
+        22.953,
+        45.051
+      ]
+    },
+    {
+      "family": "life",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 95.63345000000118,
+      "medianCpuMs": 95.595,
+      "stepsPerSecond": 2091.3184664988826,
+      "stepsPerCpuSecond": 2092.159631779905,
+      "cellUpdatesPerSecond": 137056647.02047077,
+      "hash": "cb0b435606432114",
+      "samplesMs": [
+        93.13951500000076,
+        95.63345000000118,
+        121.96642699999938
+      ],
+      "cpuSamplesMs": [
+        93.148,
+        95.595,
+        121.967
+      ]
+    },
+    {
+      "family": "lenia",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 95.70840099999987,
+      "medianCpuMs": 94.871,
+      "stepsPerSecond": 2089.6807167429356,
+      "stepsPerCpuSecond": 2108.125770783485,
+      "cellUpdatesPerSecond": 8559332.215779064,
+      "hash": "e9e370fed32a450b",
+      "samplesMs": [
+        87.09756200000083,
+        95.70840099999987,
+        100.04876100000001
+      ],
+      "cpuSamplesMs": [
+        87.098,
+        94.871,
+        100
+      ]
+    },
+    {
+      "family": "lenia",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 342.3579959999988,
+      "medianCpuMs": 342.221,
+      "stepsPerSecond": 584.1838144186377,
+      "stepsPerCpuSecond": 584.4176716215545,
+      "cellUpdatesPerSecond": 9571267.61543496,
+      "hash": "ad5100007acab341",
+      "samplesMs": [
+        337.73641599999974,
+        342.3579959999988,
+        539.2913680000001
+      ],
+      "cpuSamplesMs": [
+        337.729,
+        342.221,
+        516.687
+      ]
+    },
+    {
+      "family": "lenia",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 1750.1829319999997,
+      "medianCpuMs": 1725.86,
+      "stepsPerSecond": 114.27376895479863,
+      "stepsPerCpuSecond": 115.88425480629948,
+      "cellUpdatesPerSecond": 7489045.722221683,
+      "hash": "372d0a554158c0ac",
+      "samplesMs": [
+        1713.851064999999,
+        1750.1829319999997,
+        2124.7299730000013
+      ],
+      "cpuSamplesMs": [
+        1679.449,
+        1725.86,
+        2108.304
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 64,
+      "height": 64,
+      "agentCount": 5000,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 407.79139600000053,
+      "medianCpuMs": 407.796,
+      "stepsPerSecond": 490.44683620544004,
+      "stepsPerCpuSecond": 490.44129908091304,
+      "cellUpdatesPerSecond": 2008870.2410974824,
+      "hash": "22d174abaa27dc32",
+      "samplesMs": [
+        362.4504889999989,
+        407.79139600000053,
+        421.89061199999924
+      ],
+      "cpuSamplesMs": [
+        362.441,
+        407.796,
+        411.862
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 128,
+      "height": 128,
+      "agentCount": 5000,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 434.2468990000016,
+      "medianCpuMs": 433.998,
+      "stepsPerSecond": 460.56748006852035,
+      "stepsPerCpuSecond": 460.831616735561,
+      "cellUpdatesPerSecond": 7545937.5934426375,
+      "hash": "83c7c7edf85ed39f",
+      "samplesMs": [
+        375.17915399999765,
+        434.2468990000016,
+        511.07962100000077
+      ],
+      "cpuSamplesMs": [
+        375.042,
+        433.998,
+        503.995
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 256,
+      "height": 256,
+      "agentCount": 5000,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 463.56956999999966,
+      "medianCpuMs": 463.578,
+      "stepsPerSecond": 431.4347035332801,
+      "stepsPerCpuSecond": 431.4268580476209,
+      "cellUpdatesPerSecond": 28274504.730757046,
+      "hash": "54a412011b8831c8",
+      "samplesMs": [
+        418.0712850000018,
+        463.56956999999966,
+        498.8984580000033
+      ],
+      "cpuSamplesMs": [
+        418.078,
+        463.578,
+        498.887
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 64,
+      "height": 64,
+      "agentCount": 3500,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 417.3767370000023,
+      "medianCpuMs": 417.382,
+      "stepsPerSecond": 479.18339061623095,
+      "stepsPerCpuSecond": 479.1773483283898,
+      "cellUpdatesPerSecond": 1962735.167964082,
+      "hash": "59279d72ab1d3e91",
+      "samplesMs": [
+        366.1585150000028,
+        417.3767370000023,
+        588.2056499999999
+      ],
+      "cpuSamplesMs": [
+        366.156,
+        417.382,
+        588.564
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 128,
+      "height": 128,
+      "agentCount": 3500,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 632.4175860000032,
+      "medianCpuMs": 632.428,
+      "stepsPerSecond": 316.2467401720846,
+      "stepsPerCpuSecond": 316.24153263296375,
+      "cellUpdatesPerSecond": 5181386.590979435,
+      "hash": "c63ad528dd4b4a80",
+      "samplesMs": [
+        565.0014410000003,
+        632.4175860000032,
+        871.3717990000005
+      ],
+      "cpuSamplesMs": [
+        565.013,
+        632.428,
+        871.588
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 256,
+      "height": 256,
+      "agentCount": 3500,
+      "steps": 200,
+      "repeat": 3,
+      "warmupTicks": 50,
+      "medianMs": 1662.4526289999994,
+      "medianCpuMs": 1614.476,
+      "stepsPerSecond": 120.30417980709878,
+      "stepsPerCpuSecond": 123.87920291165678,
+      "cellUpdatesPerSecond": 7884254.727838025,
+      "hash": "a7f62b82bfc6504e",
+      "samplesMs": [
+        1575.0292560000016,
+        1662.4526289999994,
+        1704.5236910000021
+      ],
+      "cpuSamplesMs": [
+        1574.998,
+        1614.476,
+        1647.333
+      ]
+    }
+  ]
+}

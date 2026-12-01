@@ -1,0 +1,1403 @@
+[
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "barkley",
+    "seed": 3402403115,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-019",
+    "name": "Excitable medium · 19",
+    "description": "Barkley activation and recovery fields support pulses and spiral waves.",
+    "parameters": {
+      "a": 0.948934606,
+      "b": 0.00717641597,
+      "epsilon": 0.0801589272,
+      "diffusion": 1.19529781,
+      "dx": 0.5,
+      "dt": 0.04
+    },
+    "initialization": {
+      "kind": "spiral",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "u",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 18,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.838538090779161,
+        "novelty": 0.2510794081826475
+      }
+    },
+    "metrics": {
+      "mean": 0.37971503882891017,
+      "variance": 0.16615952519687616,
+      "min": 0.000050785103667294607,
+      "max": 0.998688817024231,
+      "occupancy": 0.5327690972222222,
+      "entropy": 0.7303317391972178,
+      "activity": 0.31287112893139835,
+      "edgeDensity": 0.0350053322068595,
+      "boundaryDensity": 0.034722222222222224,
+      "components": 1,
+      "largestComponent": 4910,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9878706242693844,
+      "symmetry": 0.5456456552901159,
+      "centroidX": 0.7447916666666666,
+      "centroidY": 0.7500000000000006,
+      "centroidConcentration": 0.04333244912850451,
+      "mass": 3499.4537978472363,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "abba06b1854dd97b",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "cyclic",
+    "seed": 3393599817,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-024",
+    "name": "Cyclic automaton · 24",
+    "description": "Discrete phases invade their predecessors through a local threshold rule.",
+    "parameters": {
+      "states": 16,
+      "threshold": 1,
+      "radius": 1
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "phase",
+      "channel": "phase",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 23,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7907052065327868,
+        "novelty": 0.21582557298479804
+      }
+    },
+    "metrics": {
+      "mean": 0.49839410708065973,
+      "variance": 0.0920585717290745,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.8824869791666666,
+      "entropy": 0.7997346266594916,
+      "activity": 0.3198640048544298,
+      "edgeDensity": 0.08498987286050881,
+      "boundaryDensity": 0.0715060763888889,
+      "components": 1,
+      "largestComponent": 8133,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.7566380941587417,
+      "symmetry": 0.6995370356307831,
+      "centroidX": 0.21183974890887058,
+      "centroidY": 0.1654491512648273,
+      "centroidConcentration": 0.026632002049637282,
+      "mass": 4593.20009085536,
+      "saturated": 0.060004340277777776,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "8a8010482b7161bc",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "cyclic",
+    "seed": 102053873,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-008",
+    "name": "Cyclic automaton · 8",
+    "description": "Discrete phases invade their predecessors through a local threshold rule.",
+    "parameters": {
+      "states": 12,
+      "threshold": 2,
+      "radius": 1
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "phase",
+      "channel": "phase",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 7,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.5776325429003166,
+        "novelty": 0.2147703279662794
+      }
+    },
+    "metrics": {
+      "mean": 0.49882615957176313,
+      "variance": 0.10021778931840086,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.8260633680555556,
+      "entropy": 0.7166348791172835,
+      "activity": 0,
+      "edgeDensity": 0.3416785058830606,
+      "boundaryDensity": 0.2616102430555556,
+      "components": 18,
+      "largestComponent": 7596,
+      "largestComponentFraction": 0.9977669775384211,
+      "componentDensity": 0.001953125,
+      "spatialCorrelation": 0.06508763019556542,
+      "symmetry": 0.6366990193750502,
+      "centroidX": 0.738058168528522,
+      "centroidY": 0.800035285918701,
+      "centroidConcentration": 0.0004174843354174739,
+      "mass": 4597.181886613369,
+      "saturated": 0.083984375,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "stationary",
+      "stateHash": "af0bd36e38fad1d9",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured stationary state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "cyclic",
+    "seed": 2512876899,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-002",
+    "name": "Cyclic automaton · 2",
+    "description": "Discrete phases invade their predecessors through a local threshold rule.",
+    "parameters": {
+      "states": 6,
+      "threshold": 2,
+      "radius": 1
+    },
+    "initialization": {
+      "kind": "stripes",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "phase",
+      "channel": "phase",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 1,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7144332113735711,
+        "novelty": 1
+      }
+    },
+    "metrics": {
+      "mean": 0.5000000074505806,
+      "variance": 0.1166666681567815,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.8333333333333334,
+      "entropy": 0.5169925001442311,
+      "activity": 0.583333340783914,
+      "edgeDensity": 0.041666666666666664,
+      "boundaryDensity": 0.041666666666666664,
+      "components": 4,
+      "largestComponent": 1920,
+      "largestComponentFraction": 0.25,
+      "componentDensity": 0.00043402777777777775,
+      "spatialCorrelation": 0.8928571442257472,
+      "symmetry": 0.3999999910593033,
+      "centroidX": 0.625015479858453,
+      "centroidY": 0.044564159063084974,
+      "centroidConcentration": 1.04001481257759e-16,
+      "mass": 4608.000068664551,
+      "saturated": 0.16666666666666666,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "3da8cdc82375435c",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "cyclic",
+    "seed": 2502758387,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-016",
+    "name": "Cyclic automaton · 16",
+    "description": "Discrete phases invade their predecessors through a local threshold rule.",
+    "parameters": {
+      "states": 14,
+      "threshold": 1,
+      "radius": 2
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "phase",
+      "channel": "phase",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 15,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7790311039676195,
+        "novelty": 0.292780272696645
+      }
+    },
+    "metrics": {
+      "mean": 0.4941322873928584,
+      "variance": 0.09564173002458878,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.8523220486111112,
+      "entropy": 0.7613556771473967,
+      "activity": 0.5384615480474572,
+      "edgeDensity": 0.33753172019836103,
+      "boundaryDensity": 0.2370876736111111,
+      "components": 11,
+      "largestComponent": 7842,
+      "largestComponentFraction": 0.9983450031826862,
+      "componentDensity": 0.001193576388888889,
+      "spatialCorrelation": 0.050233320882081836,
+      "symmetry": 0.650290462036436,
+      "centroidX": 0.9129968735529937,
+      "centroidY": 0.2595465624687765,
+      "centroidConcentration": 0.007494022579377802,
+      "mass": 4553.923160612583,
+      "saturated": 0.07020399305555555,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "e33cd538cfa38615",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "barkley",
+    "seed": 914947130,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-031",
+    "name": "Excitable medium · 31",
+    "description": "Barkley activation and recovery fields support pulses and spiral waves.",
+    "parameters": {
+      "a": 0.757911903,
+      "b": 0.0472024638,
+      "epsilon": 0.0425577286,
+      "diffusion": 1.12229279,
+      "dx": 0.5,
+      "dt": 0.04
+    },
+    "initialization": {
+      "kind": "spiral",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "u",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 30,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6975412678693091,
+        "novelty": 0.16165832479200784
+      }
+    },
+    "metrics": {
+      "mean": 0.14126086773046417,
+      "variance": 0.08718900819614071,
+      "min": 1.1002198041509814e-9,
+      "max": 0.9938812255859375,
+      "occupancy": 0.2144097222222222,
+      "entropy": 0.4080391005911689,
+      "activity": 0.25584700375400876,
+      "edgeDensity": 0.028937219959631562,
+      "boundaryDensity": 0.03146701388888889,
+      "components": 2,
+      "largestComponent": 988,
+      "largestComponentFraction": 0.5,
+      "componentDensity": 0.00021701388888888888,
+      "spatialCorrelation": 0.9687314150490797,
+      "symmetry": 0.8545396673044722,
+      "centroidX": 0.24479166666666652,
+      "centroidY": 0.25,
+      "centroidConcentration": 0.12629348825127262,
+      "mass": 1301.8601570039577,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "43dcdc91b03e31bf",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "barkley",
+    "seed": 177224377,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-027",
+    "name": "Excitable medium · 27",
+    "description": "Barkley activation and recovery fields support pulses and spiral waves.",
+    "parameters": {
+      "a": 0.874363328,
+      "b": 0.0392722132,
+      "epsilon": 0.0627872922,
+      "diffusion": 1.09804936,
+      "dx": 0.5,
+      "dt": 0.04
+    },
+    "initialization": {
+      "kind": "spiral",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "u",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 26,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6396721098132738,
+        "novelty": 0.2040251881734422
+      }
+    },
+    "metrics": {
+      "mean": 0.09862842353878888,
+      "variance": 0.06369900873528941,
+      "min": 1.6579771999758464e-9,
+      "max": 0.9720734357833862,
+      "occupancy": 0.15234375,
+      "entropy": 0.3132213714862473,
+      "activity": 0.11380922773892793,
+      "edgeDensity": 0.015114613993027734,
+      "boundaryDensity": 0.017035590277777776,
+      "components": 1,
+      "largestComponent": 1404,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9835696808901429,
+      "symmetry": 0.8063462158828196,
+      "centroidX": 0.24479166666666674,
+      "centroidY": 0.75,
+      "centroidConcentration": 0.5813761295704489,
+      "mass": 908.9595513334783,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "fdded9d44e6c9022",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "cyclic",
+    "seed": 3405446613,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-014",
+    "name": "Cyclic automaton · 14",
+    "description": "Discrete phases invade their predecessors through a local threshold rule.",
+    "parameters": {
+      "states": 9,
+      "threshold": 2,
+      "radius": 1
+    },
+    "initialization": {
+      "kind": "sectors",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "phase",
+      "channel": "phase",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 13,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.2757740129072361,
+        "novelty": 0.4168349953528437
+      }
+    },
+    "metrics": {
+      "mean": 0.5624050564236112,
+      "variance": 0.042992476879814445,
+      "min": 0,
+      "max": 0.875,
+      "occupancy": 0.9998914930555556,
+      "entropy": 0.3002737045770869,
+      "activity": 0,
+      "edgeDensity": 0.005343967013888889,
+      "boundaryDensity": 0.00021701388888888888,
+      "components": 1,
+      "largestComponent": 9215,
+      "largestComponentFraction": 1,
+      "componentDensity": 0.00010850694444444444,
+      "spatialCorrelation": 0.9766937406770809,
+      "symmetry": 0.6352267795138888,
+      "centroidX": 0.7431682178850424,
+      "centroidY": 0.7500510803253759,
+      "centroidConcentration": 0.07514235714800177,
+      "mass": 5183.125,
+      "saturated": 0,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "stationary",
+      "stateHash": "ff77fb1c475f8cbd",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured stationary state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "cyclic",
+    "seed": 1803763414,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-028",
+    "name": "Cyclic automaton · 28",
+    "description": "Discrete phases invade their predecessors through a local threshold rule.",
+    "parameters": {
+      "states": 10,
+      "threshold": 2,
+      "radius": 2
+    },
+    "initialization": {
+      "kind": "stripes",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "phase",
+      "channel": "phase",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 27,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6995633230489062,
+        "novelty": 0.13778030640407193
+      }
+    },
+    "metrics": {
+      "mean": 0.47222223070760566,
+      "variance": 0.08873456922346284,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.9166666666666666,
+      "entropy": 0.6377443751081734,
+      "activity": 0.4583333383003871,
+      "edgeDensity": 0.020833333333333332,
+      "boundaryDensity": 0.020833333333333332,
+      "components": 2,
+      "largestComponent": 4992,
+      "largestComponentFraction": 0.5909090909090909,
+      "componentDensity": 0.00021701388888888888,
+      "spatialCorrelation": 0.9347826096676621,
+      "symmetry": 0.685185182839632,
+      "centroidX": 0.7360102202959475,
+      "centroidY": 0.31111440209990215,
+      "centroidConcentration": 3.9400535205463636e-16,
+      "mass": 4352.000078201294,
+      "saturated": 0.08333333333333333,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "ca32577c4b41d817",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "cyclic",
+    "seed": 282503450,
+    "width": 96,
+    "height": 96,
+    "boundary": "wrap",
+    "id": "genesis-waves-latin-026",
+    "name": "Cyclic automaton · 26",
+    "description": "Discrete phases invade their predecessors through a local threshold rule.",
+    "parameters": {
+      "states": 13,
+      "threshold": 2,
+      "radius": 2
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "phase",
+      "channel": "phase",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 420,
+    "provenance": {
+      "campaign": "genesis-waves-latin",
+      "candidate": 25,
+      "searchSeed": 120107,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7823463643127258,
+        "novelty": 0.19089877328182106
+      }
+    },
+    "metrics": {
+      "mean": 0.5188982933961799,
+      "variance": 0.0980661884201357,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.8598090277777778,
+      "entropy": 0.7384682786493771,
+      "activity": 0.4739854591227615,
+      "edgeDensity": 0.08179615151473424,
+      "boundaryDensity": 0.0652126736111111,
+      "components": 23,
+      "largestComponent": 7895,
+      "largestComponentFraction": 0.9963402322059566,
+      "componentDensity": 0.002495659722222222,
+      "spatialCorrelation": 0.7662973878111451,
+      "symmetry": 0.6287977421614213,
+      "centroidX": 0.3867359300075641,
+      "centroidY": 0.2880281570052339,
+      "centroidConcentration": 0.023062848385021546,
+      "mass": 4782.166671939194,
+      "saturated": 0.0837673611111111,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 420,
+      "classification": "high-activity",
+      "stateHash": "4bea9177abffe01a",
+      "activityInterval": 35,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 420; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 2587533055,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-018",
+    "name": "Continuous cellular matter · 18",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 5,
+      "mu": 0.33731535,
+      "sigma": 0.0455632577,
+      "dt": 0.155493487,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 17,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7275287143948523,
+        "novelty": 0.09257162960901608
+      }
+    },
+    "metrics": {
+      "mean": 0.40994827442006,
+      "variance": 0.2319742762113663,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.433349609375,
+      "entropy": 0.3066943930683584,
+      "activity": 0.0507590093218937,
+      "edgeDensity": 0.3402412313878358,
+      "boundaryDensity": 0.331298828125,
+      "components": 96,
+      "largestComponent": 188,
+      "largestComponentFraction": 0.10591549295774648,
+      "componentDensity": 0.0234375,
+      "spatialCorrelation": 0.30537509077527397,
+      "symmetry": 0.5069912691284344,
+      "centroidX": 0.19847580603241677,
+      "centroidY": 0.14351128899872645,
+      "centroidConcentration": 0.002081697189219776,
+      "mass": 1679.1481320245657,
+      "saturated": 0.371826171875,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "fragmented",
+      "stateHash": "8c70f0bdcc4ca337",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured fragmented state at tick 320; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 2660134599,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-027",
+    "name": "Continuous cellular matter · 27",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 5,
+      "mu": 0.288262572,
+      "sigma": 0.0398816268,
+      "dt": 0.0630500981,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "ring",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 26,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7075034276081337,
+        "novelty": 0.3439593758828147
+      }
+    },
+    "metrics": {
+      "mean": 0.15763254511523428,
+      "variance": 0.1018558498761838,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.228515625,
+      "entropy": 0.3576340306034524,
+      "activity": 0.13937895644573928,
+      "edgeDensity": 0.12019481477364025,
+      "boundaryDensity": 0.119140625,
+      "components": 2,
+      "largestComponent": 544,
+      "largestComponentFraction": 0.5811965811965812,
+      "componentDensity": 0.00048828125,
+      "spatialCorrelation": 0.5927854567669639,
+      "symmetry": 0.8798051852263598,
+      "centroidX": 0,
+      "centroidY": 0,
+      "centroidConcentration": 0.38166958586737126,
+      "mass": 645.6629047919996,
+      "saturated": 0.072265625,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "high-activity",
+      "stateHash": "f65237c1c774a49b",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 320; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 3735366903,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-035",
+    "name": "Continuous cellular matter · 35",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 5,
+      "mu": 0.15594902,
+      "sigma": 0.0202301039,
+      "dt": 0.159329404,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 34,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7236097366079667,
+        "novelty": 0.12002512341865594
+      }
+    },
+    "metrics": {
+      "mean": 0.21619048555820086,
+      "variance": 0.14125284094697158,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.28173828125,
+      "entropy": 0.39568645298762783,
+      "activity": 0.11826379082374672,
+      "edgeDensity": 0.27520258547792764,
+      "boundaryDensity": 0.308837890625,
+      "components": 230,
+      "largestComponent": 27,
+      "largestComponentFraction": 0.02339688041594454,
+      "componentDensity": 0.05615234375,
+      "spatialCorrelation": 0.18857073184165463,
+      "symmetry": 0.6750698315960904,
+      "centroidX": 0.964823950263632,
+      "centroidY": 0.09321420875926911,
+      "centroidConcentration": 0.0037287452337244277,
+      "mass": 885.5162288463907,
+      "saturated": 0.123779296875,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "high-activity",
+      "stateHash": "2541920e09016aed",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured high-activity state at tick 320; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 2295485853,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-016",
+    "name": "Continuous cellular matter · 16",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 4,
+      "mu": 0.144052283,
+      "sigma": 0.0416062577,
+      "dt": 0.0775577117,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "ring",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 15,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.7178513262973886,
+        "novelty": 0.08481272214450734
+      }
+    },
+    "metrics": {
+      "mean": 0.23141338848628834,
+      "variance": 0.15226739320765598,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.289794921875,
+      "entropy": 0.36814223320107703,
+      "activity": 0.03971015048844606,
+      "edgeDensity": 0.28608115502311193,
+      "boundaryDensity": 0.32177734375,
+      "components": 327,
+      "largestComponent": 6,
+      "largestComponentFraction": 0.005054759898904802,
+      "componentDensity": 0.079833984375,
+      "spatialCorrelation": 0.20578977389472916,
+      "symmetry": 0.7139188449768881,
+      "centroidX": 2.220446049250313e-16,
+      "centroidY": 0.9999999999999999,
+      "centroidConcentration": 0.011833238313486325,
+      "mass": 947.869239239837,
+      "saturated": 0.159912109375,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "fragmented",
+      "stateHash": "a6ccc571450a5e83",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured fragmented state at tick 320; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 2283634727,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-011",
+    "name": "Continuous cellular matter · 11",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 6,
+      "mu": 0.333541303,
+      "sigma": 0.0699322601,
+      "dt": 0.119295083,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 10,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.5693415825184408,
+        "novelty": 0.0931054044177134
+      }
+    },
+    "metrics": {
+      "mean": 0.4360914477369988,
+      "variance": 0.24411726595718353,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.439208984375,
+      "entropy": 0.22206325043182817,
+      "activity": 0.0024973973723092513,
+      "edgeDensity": 0.250971673622189,
+      "boundaryDensity": 0.248779296875,
+      "components": 17,
+      "largestComponent": 290,
+      "largestComponentFraction": 0.16120066703724292,
+      "componentDensity": 0.004150390625,
+      "spatialCorrelation": 0.4931192813189393,
+      "symmetry": 0.49473807459344243,
+      "centroidX": 0.5163341496764143,
+      "centroidY": 0.6502578865729411,
+      "centroidConcentration": 0.0006275458505821694,
+      "mass": 1786.2305699307472,
+      "saturated": 0.4296875,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "structured-dynamic",
+      "stateHash": "42250467ff7a014c",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured structured-dynamic state at tick 320; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 2856182439,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-015",
+    "name": "Continuous cellular matter · 15",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 4,
+      "mu": 0.231235148,
+      "sigma": 0.0485923645,
+      "dt": 0.154325682,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 14,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6923970950634049,
+        "novelty": 0.0669713594632713
+      }
+    },
+    "metrics": {
+      "mean": 0.3207596866018321,
+      "variance": 0.20160951650332426,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.3564453125,
+      "entropy": 0.33757688952909637,
+      "activity": 0.029262741353536903,
+      "edgeDensity": 0.3455628889491891,
+      "boundaryDensity": 0.347900390625,
+      "components": 210,
+      "largestComponent": 32,
+      "largestComponentFraction": 0.021917808219178082,
+      "componentDensity": 0.05126953125,
+      "spatialCorrelation": 0.2146994609146816,
+      "symmetry": 0.5875582530998145,
+      "centroidX": 0.9669912114538896,
+      "centroidY": 0.5839994356904267,
+      "centroidConcentration": 0.0005070173887067947,
+      "mass": 1313.8316763211042,
+      "saturated": 0.262939453125,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "fragmented",
+      "stateHash": "1e8ee9e1d4a91ae0",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured fragmented state at tick 320; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 3734664176,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-017",
+    "name": "Continuous cellular matter · 17",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 4,
+      "mu": 0.304062594,
+      "sigma": 0.0611818067,
+      "dt": 0.0938801454,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "ring",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 16,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.6182654036855022,
+        "novelty": 0.07470128164544564
+      }
+    },
+    "metrics": {
+      "mean": 0.4153659470466664,
+      "variance": 0.23645755215794437,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.4306640625,
+      "entropy": 0.26843330110447106,
+      "activity": 0.010867982025956735,
+      "edgeDensity": 0.35052670651930384,
+      "boundaryDensity": 0.34765625,
+      "components": 43,
+      "largestComponent": 328,
+      "largestComponentFraction": 0.18594104308390022,
+      "componentDensity": 0.010498046875,
+      "spatialCorrelation": 0.2845706139655031,
+      "symmetry": 0.6494732934806962,
+      "centroidX": 0.5000000000000021,
+      "centroidY": 0.500000000000002,
+      "centroidConcentration": 0.0008364787343357221,
+      "mass": 1701.3389191031456,
+      "saturated": 0.388671875,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "fragmented",
+      "stateHash": "9b34bca436bb4d60",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured fragmented state at tick 320; heuristic classification, not a biological claim."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "lenia",
+    "seed": 896574407,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "genesis-continuous-latin-036",
+    "name": "Continuous cellular matter · 36",
+    "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+    "parameters": {
+      "radius": 6,
+      "mu": 0.192635934,
+      "sigma": 0.088851828,
+      "dt": 0.0846435444,
+      "kernelPeak": 0.5,
+      "kernelWidth": 0.15
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "mass",
+      "mode": "scalar",
+      "gain": 1
+    },
+    "steps": 320,
+    "provenance": {
+      "campaign": "genesis-continuous-latin",
+      "candidate": 35,
+      "searchSeed": 120108,
+      "strategy": "latin",
+      "engineVersion": "0.1.0",
+      "retention": {
+        "method": "family-balanced-farthest-descriptor",
+        "noveltyThreshold": 0.025,
+        "score": 0.5595916563328671,
+        "novelty": 0.05254573033748894
+      }
+    },
+    "metrics": {
+      "mean": 0.3290556163801739,
+      "variance": 0.21855872659643236,
+      "min": 0,
+      "max": 1,
+      "occupancy": 0.333740234375,
+      "entropy": 0.21314644762210605,
+      "activity": 0.0027786430164269404,
+      "edgeDensity": 0.22077533618403322,
+      "boundaryDensity": 0.220703125,
+      "components": 108,
+      "largestComponent": 43,
+      "largestComponentFraction": 0.03145574250182882,
+      "componentDensity": 0.0263671875,
+      "spatialCorrelation": 0.5050409494193747,
+      "symmetry": 0.5858652894603438,
+      "centroidX": 0.590418813400665,
+      "centroidY": 0.9865860347501976,
+      "centroidConcentration": 0.0037009474620088613,
+      "mass": 1347.8118046931922,
+      "saturated": 0.321533203125,
+      "negative": 0,
+      "nonFinite": 0,
+      "bounded": 1,
+      "finite": 1,
+      "agentCount": 0
+    },
+    "observation": {
+      "tick": 320,
+      "classification": "fragmented",
+      "stateHash": "4e49f129eecdc844",
+      "activityInterval": 32,
+      "qualification": "observed",
+      "description": "Measured fragmented state at tick 320; heuristic classification, not a biological claim."
+    }
+  }
+]

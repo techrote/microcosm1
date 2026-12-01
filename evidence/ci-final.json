@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "repository": "techrote/microcosm1",
+  "sourceCommit": "3df68224e907ce3d3719b766441626bd0bd0e756",
+  "sourceTree": "bc15ad1af37a588880f19d0fc25f10655b1c07d1",
+  "workflow": "Laboratory qualification",
+  "runId": 46552894972,
+  "url": "https://github.com/techrote/microcosm1/actions/runs/46552894972",
+  "passed": true,
+  "scope": "Final application and standalone package: fresh GitHub-hosted checkouts on three runtime/platform combinations. Each job runs npm ci --ignore-scripts, all 75 automated tests, npm run build, all-atlas schema validation and quick numerical qualification. Full32 same-engine reproduction is recorded separately.",
+  "artifact": {
+    "path": "distribution/MICROCOSM.html",
+    "bytes": 799449,
+    "sha256": "aa7c70680b1b8df4daa2fe7a267076602e6044e85ebe5ccb2ff0e52267c5c617"
+  },
+  "jobs": [
+    {
+      "name": "laboratory (windows-latest, 24)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-01T01:23:16Z",
+      "completedAt": "2026-12-01T01:24:00Z",
+      "url": "https://github.com/techrote/microcosm1/actions/runs/46552894972/job/142320551382",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lab -- validate atlas",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run qualify -- --quick --out output/ci-qualification.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve laboratory and numerical evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "laboratory (ubuntu-latest, 22)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-01T01:23:50Z",
+      "completedAt": "2026-12-01T01:24:03Z",
+      "url": "https://github.com/techrote/microcosm1/actions/runs/46552894972/job/142320551734",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lab -- validate atlas",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run qualify -- --quick --out output/ci-qualification.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve laboratory and numerical evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "laboratory (ubuntu-latest, 24)",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-01T01:23:51Z",
+      "completedAt": "2026-12-01T01:24:09Z",
+      "url": "https://github.com/techrote/microcosm1/actions/runs/46552894972/job/142320552350",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --ignore-scripts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lab -- validate atlas",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run qualify -- --quick --out output/ci-qualification.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve laboratory and numerical evidence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v7.1.0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v7.0.1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

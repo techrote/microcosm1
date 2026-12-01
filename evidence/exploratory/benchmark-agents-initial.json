@@ -1,0 +1,185 @@
+{
+  "environment": {
+    "timestamp": "2026-12-01T00:49:08.045Z",
+    "engineVersion": "0.1.0",
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visibleLogicalCPUs": 9,
+    "totalMemoryBytes": 10451427328,
+    "scope": "Cloud CPU, single Node process. Not owner hardware or browser frame rate."
+  },
+  "results": [
+    {
+      "family": "physarum",
+      "width": 128,
+      "height": 128,
+      "agentCount": 250,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 27.054056000000003,
+      "stepsPerSecond": 3696.303430435717,
+      "cellUpdatesPerSecond": 60560235.40425879,
+      "hash": "d8e424a57eb0c90b",
+      "samplesMs": [
+        21.369529999999997,
+        27.054056000000003,
+        33.28731499999999
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 128,
+      "height": 128,
+      "agentCount": 1000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 47.119264999999984,
+      "stepsPerSecond": 2122.27419082195,
+      "cellUpdatesPerSecond": 34771340.34242683,
+      "hash": "81ab50e3c4eca6ff",
+      "samplesMs": [
+        45.170619999999985,
+        47.119264999999984,
+        55.65278999999998
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 128,
+      "height": 128,
+      "agentCount": 5000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 280.57639299999994,
+      "stepsPerSecond": 356.40917231407997,
+      "cellUpdatesPerSecond": 5839407.879193886,
+      "hash": "02a5c12e31dce577",
+      "samplesMs": [
+        223.8459429999998,
+        280.57639299999994,
+        350.22595
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 128,
+      "height": 128,
+      "agentCount": 15000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 587.962708,
+      "stepsPerSecond": 170.0788139100822,
+      "cellUpdatesPerSecond": 2786571.287102787,
+      "hash": "cc2c112666b8b4e7",
+      "samplesMs": [
+        505.3208400000003,
+        587.962708,
+        858.121365
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 128,
+      "height": 128,
+      "agentCount": 32768,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 2935.066025,
+      "stepsPerSecond": 34.070783808006496,
+      "cellUpdatesPerSecond": 558215.7219103784,
+      "hash": "ac02e12b483e1e72",
+      "samplesMs": [
+        1795.915911,
+        2935.066025,
+        2991.178855000001
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 128,
+      "height": 128,
+      "agentCount": 250,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 173.68332499999997,
+      "stepsPerSecond": 575.7605112638189,
+      "cellUpdatesPerSecond": 9433260.216546409,
+      "hash": "8719dd56f791dfa5",
+      "samplesMs": [
+        158.7489569999998,
+        173.68332499999997,
+        192.83904999999868
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 128,
+      "height": 128,
+      "agentCount": 1000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 270.70808300000135,
+      "stepsPerSecond": 369.40160371938174,
+      "cellUpdatesPerSecond": 6052275.87533835,
+      "hash": "034fbb7ac1c6b79e",
+      "samplesMs": [
+        232.71349399999963,
+        270.70808300000135,
+        285.6166859999994
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 128,
+      "height": 128,
+      "agentCount": 5000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 550.9337749999995,
+      "stepsPerSecond": 181.51001905809838,
+      "cellUpdatesPerSecond": 2973860.152247884,
+      "hash": "0ceabdd558c65ec3",
+      "samplesMs": [
+        343.9417680000006,
+        550.9337749999995,
+        740.0577580000008
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 128,
+      "height": 128,
+      "agentCount": 15000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 1291.1489110000002,
+      "stepsPerSecond": 77.45040029701111,
+      "cellUpdatesPerSecond": 1268947.35846623,
+      "hash": "ad154862e6e51352",
+      "samplesMs": [
+        737.711378,
+        1291.1489110000002,
+        1480.6623219999983
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 128,
+      "height": 128,
+      "agentCount": 32768,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 3482.4321549999986,
+      "stepsPerSecond": 28.71556301719252,
+      "cellUpdatesPerSecond": 470475.78447368223,
+      "hash": "efedb49f7c351cd2",
+      "samplesMs": [
+        2292.6756870000027,
+        3482.4321549999986,
+        4160.698364999997
+      ]
+    }
+  ]
+}

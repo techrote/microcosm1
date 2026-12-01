@@ -1,0 +1,12 @@
+{
+  "id": "small-survey",
+  "seed": 704,
+  "families": ["gray-scott", "cyclic", "physarum", "hybrid"],
+  "strategy": "novelty",
+  "candidates": 24,
+  "steps": 600,
+  "width": 64,
+  "height": 64,
+  "retain": 8,
+  "sampleEvery": 50
+}

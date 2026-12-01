@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "0.1.0",
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "sourceFilesSHA256": {
+    "tools/lab.mjs": "eb925e745ee4ceafc48aa0e9e2eb69426ab8be1cf965de9208aaa3d1f7cb7ba8",
+    "src/engine/agents.mjs": "9e7d86135804d189841196afb8700e1b9b346291cbb052570325d631a4b9439e",
+    "src/engine/cellular.mjs": "9a5dc29f6c014e507578fcaf895e2d179b0677c334a59a74e8353a10c84d2e78",
+    "src/engine/chemistry.mjs": "5764ecfcc8b42bf3f987f3907326f972a191a1c3bf156d4b1a07fd71591d28f4",
+    "src/engine/index.mjs": "e617815a67afa89ff9af274b4c6ed1dd10b8c3294315f2a30d3d74ad1dd1f4d1",
+    "src/engine/initialize.mjs": "efdb2e4ab16e3bebf5d62afbc4b68b5ab130b8d5b32909c604cee075f9223975",
+    "src/engine/metadata.mjs": "933af8717879d3b4551cb5111080c4c988dfa24d27414cd8c5137e4a6acd3b80",
+    "src/engine/rng.mjs": "1e88d51b699ae76feb414195e25a9b9a8c40c532c59dd0f4f9b20b98ee2a8be6",
+    "src/engine/schema.mjs": "1e1df7d6413c5d46438547dc3ad888fa676cb97b850d12c1d88920ea57cc8b34",
+    "src/engine/world.mjs": "85d31867e24e011a9482d649ce08541ade0e4b4331dd426458db284c99a39a6c"
+  },
+  "commands": [
+    "node tools/lab.mjs benchmark --sizes 64,128,256 --steps 200 --repeat 3 --out output/benchmark-grid-final.json",
+    "node tools/lab.mjs benchmark --sizes 128 --families physarum,hybrid --counts 250,1000,5000,15000,32768 --steps 150 --repeat 3 --out output/benchmark-agents-final.json"
+  ],
+  "seed": 429,
+  "warmupTicks": 50,
+  "clock": "performance.now() wall time; process.cpuUsage() user+system CPU time",
+  "aggregation": "Median of three samples per configuration; wall and CPU medians computed independently",
+  "timedScope": "world.step(steps) only; construction, 50 warmup ticks, metrics, fingerprints and rendering excluded",
+  "execution": "One Node process per command; configurations and repetitions sequential. Shared host; not an exclusive CPU reservation.",
+  "interpretation": "Semantic tick costs differ by family. Cell-updates/s is domain area times semantic ticks/s, not arithmetic operations/s. No owner hardware or browser-frame-rate claim.",
+  "retainedReports": [
+    "evidence/benchmark-grid.json",
+    "evidence/benchmark-agents.json"
+  ],
+  "notes": [
+    "Values are measured finite runs with fixed initialization and do not establish worst-case throughput.",
+    "Both raw timing arrays and final state fingerprints are retained.",
+    "Initial measurements are retained separately under evidence/exploratory; final runs add CPU-time accounting and 50 warmup ticks."
+  ],
+  "defaultDefinitions": {
+    "gray-scott": {
+      "schemaVersion": 1,
+      "engineVersion": "0.1.0",
+      "family": "gray-scott",
+      "seed": 429,
+      "width": 128,
+      "height": 128,
+      "boundary": "wrap",
+      "id": "gray-scott-429",
+      "name": "Gray–Scott",
+      "description": "Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.",
+      "parameters": {
+        "feed": 0.035,
+        "kill": 0.062,
+        "diffusionU": 1,
+        "diffusionV": 0.5,
+        "dt": 1,
+        "anisotropy": 0,
+        "feedGradient": 0
+      },
+      "initialization": {
+        "kind": "spots",
+        "density": 0.28
+      },
+      "render": {
+        "palette": "lagoon",
+        "channel": "v",
+        "mode": "scalar",
+        "gain": 2.4
+      },
+      "steps": 1400,
+      "provenance": {}
+    },
+    "barkley": {
+      "schemaVersion": 1,
+      "engineVersion": "0.1.0",
+      "family": "barkley",
+      "seed": 429,
+      "width": 128,
+      "height": 128,
+      "boundary": "wrap",
+      "id": "barkley-429",
+      "name": "Excitable medium",
+      "description": "Barkley activation and recovery fields support pulses and spiral waves.",
+      "parameters": {
+        "a": 0.75,
+        "b": 0.02,
+        "epsilon": 0.04,
+        "diffusion": 1,
+        "dx": 0.5,
+        "dt": 0.04
+      },
+      "initialization": {
+        "kind": "spiral",
+        "density": 0.28
+      },
+      "render": {
+        "palette": "ember",
+        "channel": "u",
+        "mode": "scalar",
+        "gain": 1
+      },
+      "steps": 400,
+      "provenance": {}
+    },
+    "cyclic": {
+      "schemaVersion": 1,
+      "engineVersion": "0.1.0",
+      "family": "cyclic",
+      "seed": 429,
+      "width": 128,
+      "height": 128,
+      "boundary": "wrap",
+      "id": "cyclic-429",
+      "name": "Cyclic automaton",
+      "description": "Discrete phases invade their predecessors through a local threshold rule.",
+      "parameters": {
+        "states": 12,
+        "threshold": 1,
+        "radius": 1
+      },
+      "initialization": {
+        "kind": "noise",
+        "density": 0.28
+      },
+      "render": {
+        "palette": "phase",
+        "channel": "phase",
+        "mode": "scalar",
+        "gain": 1
+      },
+      "steps": 260,
+      "provenance": {}
+    },
+    "life": {
+      "schemaVersion": 1,
+      "engineVersion": "0.1.0",
+      "family": "life",
+      "seed": 429,
+      "width": 128,
+      "height": 128,
+      "boundary": "wrap",
+      "id": "life-429",
+      "name": "Outer-totalistic life",
+      "description": "Binary cellular matter with editable birth and survival bitmasks.",
+      "parameters": {
+        "birthMask": 8,
+        "survivalMask": 12
+      },
+      "initialization": {
+        "kind": "noise",
+        "density": 0.28
+      },
+      "render": {
+        "palette": "ember",
+        "channel": "cells",
+        "mode": "scalar",
+        "gain": 1
+      },
+      "steps": 180,
+      "provenance": {}
+    },
+    "lenia": {
+      "schemaVersion": 1,
+      "engineVersion": "0.1.0",
+      "family": "lenia",
+      "seed": 429,
+      "width": 128,
+      "height": 128,
+      "boundary": "wrap",
+      "id": "lenia-429",
+      "name": "Continuous cellular matter",
+      "description": "A normalized radial convolution and smooth growth law evolve continuous cell mass.",
+      "parameters": {
+        "radius": 5,
+        "mu": 0.2,
+        "sigma": 0.04,
+        "dt": 0.1,
+        "kernelPeak": 0.5,
+        "kernelWidth": 0.15
+      },
+      "initialization": {
+        "kind": "noise",
+        "density": 0.28
+      },
+      "render": {
+        "palette": "ember",
+        "channel": "mass",
+        "mode": "scalar",
+        "gain": 1
+      },
+      "steps": 220,
+      "provenance": {}
+    },
+    "physarum": {
+      "schemaVersion": 1,
+      "engineVersion": "0.1.0",
+      "family": "physarum",
+      "seed": 429,
+      "width": 128,
+      "height": 128,
+      "boundary": "wrap",
+      "id": "physarum-429",
+      "name": "Trail collective",
+      "description": "Mobile sensing agents reinforce a diffusing, evaporating trail field.",
+      "parameters": {
+        "agentCount": 5000,
+        "sensorDistance": 9,
+        "sensorAngle": 0.65,
+        "turnAngle": 0.4,
+        "speed": 1.2,
+        "deposit": 0.12,
+        "decay": 0.035,
+        "trailDiffusion": 0.7,
+        "wander": 0.015
+      },
+      "initialization": {
+        "kind": "noise",
+        "density": 0.28
+      },
+      "render": {
+        "palette": "ember",
+        "channel": "trail",
+        "mode": "scalar",
+        "gain": 1
+      },
+      "steps": 450,
+      "provenance": {}
+    },
+    "hybrid": {
+      "schemaVersion": 1,
+      "engineVersion": "0.1.0",
+      "family": "hybrid",
+      "seed": 429,
+      "width": 128,
+      "height": 128,
+      "boundary": "wrap",
+      "id": "hybrid-429",
+      "name": "Chemical gardeners",
+      "description": "Two-way coupling: agents sense activator, leave chemical seeds, and alter their future environment.",
+      "parameters": {
+        "feed": 0.035,
+        "kill": 0.062,
+        "diffusionU": 1,
+        "diffusionV": 0.5,
+        "dt": 1,
+        "anisotropy": 0,
+        "feedGradient": 0,
+        "agentCount": 3500,
+        "sensorDistance": 9,
+        "sensorAngle": 0.65,
+        "turnAngle": 0.4,
+        "speed": 1.2,
+        "deposit": 0.12,
+        "decay": 0.035,
+        "trailDiffusion": 0.7,
+        "wander": 0.015,
+        "chemistrySense": 1.2,
+        "chemicalDeposit": 0.018,
+        "trailFeed": 0.008
+      },
+      "initialization": {
+        "kind": "spots",
+        "density": 0.28
+      },
+      "render": {
+        "palette": "ember",
+        "channel": "v",
+        "mode": "scalar",
+        "gain": 2.4
+      },
+      "steps": 900,
+      "provenance": {}
+    }
+  }
+}

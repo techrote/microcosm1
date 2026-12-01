@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "mission": "MICROCOSM-GENESIS-001",
+  "kind": "numerical-source-parity-audit",
+  "timestamp": "2026-12-01T01:18:10.333811+00:00",
+  "reference": {
+    "repository": "https://github.com/techrote/microcosm1",
+    "commit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+    "tree": "719ff2e3a475b1333ac383f3fd75604e4b83822e",
+    "gitObjectFormat": "sha1",
+    "qualification": "Clean-checkout full 32-specimen qualification recorded by the linked evidence."
+  },
+  "current": {
+    "headCommitAtAudit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+    "branchAtAudit": "genesis/microcosm-genesis-001",
+    "basis": "Raw current working-tree bytes, including uncommitted files; not merely index or HEAD blobs."
+  },
+  "scope": {
+    "included": [
+      "src/engine",
+      "src/discovery",
+      "atlas/index.json"
+    ],
+    "directoryRule": "All files recursively under src/engine and src/discovery, plus the single complete atlas/index.json definition catalogue. Compare the union of reference and current paths to detect additions and removals.",
+    "excluded": [
+      "src/ui",
+      "src/render",
+      "tools",
+      "tests",
+      "docs",
+      "build and packaging outputs",
+      "Atlas thumbnails and separately exported specimen files",
+      "other repository paths"
+    ],
+    "claim": "Source and definition content parity only. Equality preserves the applicability of the recorded numerical and 32-Atlas qualification to these unchanged blobs under its recorded backend and finite test conditions. It does not establish UI, rendering, packaging, tool, dependency, runtime or whole-application parity; no new numerical run was performed."
+  },
+  "method": {
+    "referenceListing": [
+      "git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "--full-tree",
+      "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+      "--",
+      "src/engine",
+      "src/discovery",
+      "atlas/index.json"
+    ],
+    "referenceContent": "git cat-file blob <reference gitBlob>",
+    "currentGitBlob": "git hash-object --no-filters --stdin with the current raw bytes; objects are not written.",
+    "comparisons": [
+      "direct byte equality",
+      "Git blob object ID equality",
+      "SHA256 of raw file contents",
+      "Git file mode equality"
+    ],
+    "write": "Report written atomically after reading and comparing all scoped files."
+  },
+  "qualificationEvidence": [
+    {
+      "path": "evidence/clean-checkout.json",
+      "sha256": "e846c5427436869de0403a01792bf7fc7521bc10541edb69992780d9759dd9b7",
+      "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+      "pass": true,
+      "atlasCount": 32,
+      "recordedHashesMatched": 32
+    },
+    {
+      "path": "evidence/qualification.json",
+      "sha256": "88ea0e9c0ba9c572f20b1ba17a5b56a0b40d526239d0ee229da7fe7fed76ecda",
+      "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+      "mode": "full",
+      "pass": true,
+      "atlasCount": 32,
+      "engineVersion": "0.1.0"
+    }
+  ],
+  "summary": {
+    "referenceFileCount": 14,
+    "currentFileCount": 14,
+    "comparedFileCount": 14,
+    "identicalFileCount": 14,
+    "differentFileCount": 0,
+    "addedFileCount": 0,
+    "missingFileCount": 0,
+    "referenceBytes": 182212,
+    "currentBytes": 182212,
+    "qualificationEvidenceConsistent": true
+  },
+  "pass": true,
+  "files": [
+    {
+      "path": "atlas/index.json",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "5cad0161f7ecd0b2b12a8c311a4b6f44bda6d288",
+        "sha256": "8cfdc4dc0e6dcf469b4e0ea3b864bfa3a4f6ded8ab6863247310c46381b48f91",
+        "bytes": 122668
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "5cad0161f7ecd0b2b12a8c311a4b6f44bda6d288",
+        "sha256": "8cfdc4dc0e6dcf469b4e0ea3b864bfa3a4f6ded8ab6863247310c46381b48f91",
+        "bytes": 122668
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/discovery/index.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "1b51b5e553048e7c93c6c32dfb692859e9af0d8d",
+        "sha256": "32202aeda3767b8f1021260ec2fff04e6c2bafd07460330d3d3bf4e4c6016db8",
+        "bytes": 239
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "1b51b5e553048e7c93c6c32dfb692859e9af0d8d",
+        "sha256": "32202aeda3767b8f1021260ec2fff04e6c2bafd07460330d3d3bf4e4c6016db8",
+        "bytes": 239
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/discovery/metrics.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "cabd036fb80e9081488af9f527db452436394f3d",
+        "sha256": "a19c435ebf2ff38b4c107b7f0da2a4df4d85949bbe8fb69dbcacd76ef11bfd6e",
+        "bytes": 7242
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "cabd036fb80e9081488af9f527db452436394f3d",
+        "sha256": "a19c435ebf2ff38b4c107b7f0da2a4df4d85949bbe8fb69dbcacd76ef11bfd6e",
+        "bytes": 7242
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/discovery/random.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "6140d3b633588b085f3f1d39d99b4318a2141ac2",
+        "sha256": "fde26024e9e50fd655848e984e4e045b983b3441935e07eeb7775316843240bd",
+        "bytes": 598
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "6140d3b633588b085f3f1d39d99b4318a2141ac2",
+        "sha256": "fde26024e9e50fd655848e984e4e045b983b3441935e07eeb7775316843240bd",
+        "bytes": 598
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/discovery/search.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "57225b063f57adccbffe08edd0b4c12183141898",
+        "sha256": "7f27ad66235bbee517678a7c272ee1c1b09c1fa55f36829dcc9f2d69ca5eaa9b",
+        "bytes": 17313
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "57225b063f57adccbffe08edd0b4c12183141898",
+        "sha256": "7f27ad66235bbee517678a7c272ee1c1b09c1fa55f36829dcc9f2d69ca5eaa9b",
+        "bytes": 17313
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/agents.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "75abca7d36be279a140e1e1f9c5d46a9985a67ac",
+        "sha256": "9e7d86135804d189841196afb8700e1b9b346291cbb052570325d631a4b9439e",
+        "bytes": 2774
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "75abca7d36be279a140e1e1f9c5d46a9985a67ac",
+        "sha256": "9e7d86135804d189841196afb8700e1b9b346291cbb052570325d631a4b9439e",
+        "bytes": 2774
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/cellular.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "8d6ed466f7a16084f20a74be736c3910b9c9e8c6",
+        "sha256": "9a5dc29f6c014e507578fcaf895e2d179b0677c334a59a74e8353a10c84d2e78",
+        "bytes": 3273
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "8d6ed466f7a16084f20a74be736c3910b9c9e8c6",
+        "sha256": "9a5dc29f6c014e507578fcaf895e2d179b0677c334a59a74e8353a10c84d2e78",
+        "bytes": 3273
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/chemistry.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "407ceaa0fce673a4899373a766d163cbd044cc91",
+        "sha256": "5764ecfcc8b42bf3f987f3907326f972a191a1c3bf156d4b1a07fd71591d28f4",
+        "bytes": 2493
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "407ceaa0fce673a4899373a766d163cbd044cc91",
+        "sha256": "5764ecfcc8b42bf3f987f3907326f972a191a1c3bf156d4b1a07fd71591d28f4",
+        "bytes": 2493
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/index.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "3b41d5e39ed66729d6711707b63ab1338232273a",
+        "sha256": "e617815a67afa89ff9af274b4c6ed1dd10b8c3294315f2a30d3d74ad1dd1f4d1",
+        "bytes": 224
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "3b41d5e39ed66729d6711707b63ab1338232273a",
+        "sha256": "e617815a67afa89ff9af274b4c6ed1dd10b8c3294315f2a30d3d74ad1dd1f4d1",
+        "bytes": 224
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/initialize.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "e8ddb222c94fe564989d52afbf768efec815e6ac",
+        "sha256": "efdb2e4ab16e3bebf5d62afbc4b68b5ab130b8d5b32909c604cee075f9223975",
+        "bytes": 4854
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "e8ddb222c94fe564989d52afbf768efec815e6ac",
+        "sha256": "efdb2e4ab16e3bebf5d62afbc4b68b5ab130b8d5b32909c604cee075f9223975",
+        "bytes": 4854
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/metadata.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "a5d73aafcbde3ff7eec7bede423d08b98cda9b98",
+        "sha256": "933af8717879d3b4551cb5111080c4c988dfa24d27414cd8c5137e4a6acd3b80",
+        "bytes": 4615
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "a5d73aafcbde3ff7eec7bede423d08b98cda9b98",
+        "sha256": "933af8717879d3b4551cb5111080c4c988dfa24d27414cd8c5137e4a6acd3b80",
+        "bytes": 4615
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/rng.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "d67ee0b7974d466d4c566a7bbb9040ce7fc1aadb",
+        "sha256": "1e88d51b699ae76feb414195e25a9b9a8c40c532c59dd0f4f9b20b98ee2a8be6",
+        "bytes": 548
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "d67ee0b7974d466d4c566a7bbb9040ce7fc1aadb",
+        "sha256": "1e88d51b699ae76feb414195e25a9b9a8c40c532c59dd0f4f9b20b98ee2a8be6",
+        "bytes": 548
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/schema.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "747e2918ec5b96f1dad888d8011fd4d115cd8692",
+        "sha256": "1e1df7d6413c5d46438547dc3ad888fa676cb97b850d12c1d88920ea57cc8b34",
+        "bytes": 5666
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "747e2918ec5b96f1dad888d8011fd4d115cd8692",
+        "sha256": "1e1df7d6413c5d46438547dc3ad888fa676cb97b850d12c1d88920ea57cc8b34",
+        "bytes": 5666
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    },
+    {
+      "path": "src/engine/world.mjs",
+      "status": "identical",
+      "reference": {
+        "gitMode": "100644",
+        "gitBlob": "494bbcad7d6cd56df178011e76d97f5bbcead1e8",
+        "sha256": "85d31867e24e011a9482d649ce08541ade0e4b4331dd426458db284c99a39a6c",
+        "bytes": 9705
+      },
+      "current": {
+        "gitMode": "100644",
+        "gitBlob": "494bbcad7d6cd56df178011e76d97f5bbcead1e8",
+        "sha256": "85d31867e24e011a9482d649ce08541ade0e4b4331dd426458db284c99a39a6c",
+        "bytes": 9705
+      },
+      "byteIdentical": true,
+      "gitBlobMatches": true,
+      "sha256Matches": true,
+      "gitModeMatches": true
+    }
+  ]
+}

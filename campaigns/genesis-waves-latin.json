@@ -1,0 +1,15 @@
+{
+  "id": "genesis-waves-latin",
+  "seed": 120107,
+  "families": [
+    "barkley",
+    "cyclic"
+  ],
+  "strategy": "latin",
+  "candidates": 32,
+  "steps": 420,
+  "width": 96,
+  "height": 96,
+  "retain": 10,
+  "sampleEvery": 35
+}

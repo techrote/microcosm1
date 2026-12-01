@@ -1,0 +1,372 @@
+{
+  "environment": {
+    "timestamp": "2026-12-01T00:48:38.171Z",
+    "engineVersion": "0.1.0",
+    "node": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visibleLogicalCPUs": 9,
+    "totalMemoryBytes": 10451427328,
+    "scope": "Cloud CPU, single Node process. Not owner hardware or browser frame rate."
+  },
+  "results": [
+    {
+      "family": "gray-scott",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 64.36343700000009,
+      "stepsPerSecond": 1553.6771288332513,
+      "cellUpdatesPerSecond": 6363861.5197009975,
+      "hash": "be959f620606ec4f",
+      "samplesMs": [
+        60.077980000000025,
+        64.36343700000009,
+        109.66629499999999
+      ]
+    },
+    {
+      "family": "gray-scott",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 407.520705,
+      "stepsPerSecond": 245.3863049731424,
+      "cellUpdatesPerSecond": 4020409.220679965,
+      "hash": "40e9b62cb5a574d1",
+      "samplesMs": [
+        392.82520999999997,
+        407.520705,
+        442.43989399999987
+      ]
+    },
+    {
+      "family": "gray-scott",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 2115.0848750000005,
+      "stepsPerSecond": 47.27942655256328,
+      "cellUpdatesPerSecond": 3098504.498548787,
+      "hash": "a6e74ebe6a06fe60",
+      "samplesMs": [
+        2017.0256330000002,
+        2115.0848750000005,
+        6372.417245000001
+      ]
+    },
+    {
+      "family": "barkley",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 796.7330260000017,
+      "stepsPerSecond": 125.51255782887527,
+      "cellUpdatesPerSecond": 514099.4368670731,
+      "hash": "e86c42cd3344aea3",
+      "samplesMs": [
+        666.9800450000002,
+        796.7330260000017,
+        4905.332966000002
+      ]
+    },
+    {
+      "family": "barkley",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 231.16456900000048,
+      "stepsPerSecond": 432.59224557029665,
+      "cellUpdatesPerSecond": 7087591.35142374,
+      "hash": "568c2b3d0920da21",
+      "samplesMs": [
+        213.6369190000005,
+        231.16456900000048,
+        2105.491958999999
+      ]
+    },
+    {
+      "family": "barkley",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 2789.671258000002,
+      "stepsPerSecond": 35.84651765444684,
+      "cellUpdatesPerSecond": 2349237.3810018282,
+      "hash": "0186eae1a42ec81d",
+      "samplesMs": [
+        1978.9092790000032,
+        2789.671258000002,
+        3187.0625569999975
+      ]
+    },
+    {
+      "family": "cyclic",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 97.12568299999839,
+      "stepsPerSecond": 1029.5937893173082,
+      "cellUpdatesPerSecond": 4217216.161043694,
+      "hash": "31eb8f1e00ab5a47",
+      "samplesMs": [
+        92.7528550000061,
+        97.12568299999839,
+        104.31346000000485
+      ]
+    },
+    {
+      "family": "cyclic",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 261.6344600000011,
+      "stepsPerSecond": 382.2126488995355,
+      "cellUpdatesPerSecond": 6262172.03956999,
+      "hash": "2ea03925f7271330",
+      "samplesMs": [
+        258.752035000005,
+        261.6344600000011,
+        333.36100799999986
+      ]
+    },
+    {
+      "family": "cyclic",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 1059.5080339999986,
+      "stepsPerSecond": 94.38342777115754,
+      "cellUpdatesPerSecond": 6185512.322410581,
+      "hash": "4ef52b5aed5c85d1",
+      "samplesMs": [
+        1016.5404129999952,
+        1059.5080339999986,
+        1696.0715880000062
+      ]
+    },
+    {
+      "family": "life",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 27.961256000002322,
+      "stepsPerSecond": 3576.3772557281295,
+      "cellUpdatesPerSecond": 14648841.239462418,
+      "hash": "5fb33747214ae480",
+      "samplesMs": [
+        13.172921999997925,
+        27.961256000002322,
+        30.71600799999578
+      ]
+    },
+    {
+      "family": "life",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 57.1525660000043,
+      "stepsPerSecond": 1749.7027167597773,
+      "cellUpdatesPerSecond": 28667129.31139219,
+      "hash": "007c153582b24e9e",
+      "samplesMs": [
+        48.25962399999844,
+        57.1525660000043,
+        77.22899699999834
+      ]
+    },
+    {
+      "family": "life",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 137.47964000000502,
+      "stepsPerSecond": 727.3804324771024,
+      "cellUpdatesPerSecond": 47669604.022819385,
+      "hash": "051735afeadd2643",
+      "samplesMs": [
+        126.24014899999747,
+        137.47964000000502,
+        211.75614399999904
+      ]
+    },
+    {
+      "family": "lenia",
+      "width": 64,
+      "height": 64,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 150.03765600000042,
+      "stepsPerSecond": 666.4993486701746,
+      "cellUpdatesPerSecond": 2729981.3321530353,
+      "hash": "c4f86ec6869b4015",
+      "samplesMs": [
+        102.70300500000303,
+        150.03765600000042,
+        186.51319499999954
+      ]
+    },
+    {
+      "family": "lenia",
+      "width": 128,
+      "height": 128,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 471.25309500000003,
+      "stepsPerSecond": 212.20019785758646,
+      "cellUpdatesPerSecond": 3476688.0416986966,
+      "hash": "3f931aeb24305ee5",
+      "samplesMs": [
+        398.4944830000022,
+        471.25309500000003,
+        576.7521269999997
+      ]
+    },
+    {
+      "family": "lenia",
+      "width": 256,
+      "height": 256,
+      "agentCount": 0,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 2049.3144239999965,
+      "stepsPerSecond": 48.79680679005467,
+      "cellUpdatesPerSecond": 3197947.5297930227,
+      "hash": "8ae92b2f3995e726",
+      "samplesMs": [
+        1827.1637530000007,
+        2049.3144239999965,
+        2381.357836000003
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 64,
+      "height": 64,
+      "agentCount": 5000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 454.32280300000275,
+      "stepsPerSecond": 220.10781615995487,
+      "cellUpdatesPerSecond": 901561.6149911751,
+      "hash": "ad76df857792383b",
+      "samplesMs": [
+        352.79056400000263,
+        454.32280300000275,
+        483.1227260000014
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 128,
+      "height": 128,
+      "agentCount": 5000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 644.1499630000035,
+      "stepsPerSecond": 155.24335285881165,
+      "cellUpdatesPerSecond": 2543507.09323877,
+      "hash": "02a5c12e31dce577",
+      "samplesMs": [
+        394.7992400000003,
+        644.1499630000035,
+        669.763463999996
+      ]
+    },
+    {
+      "family": "physarum",
+      "width": 256,
+      "height": 256,
+      "agentCount": 5000,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 276.21478399999614,
+      "stepsPerSecond": 362.0371022573556,
+      "cellUpdatesPerSecond": 23726463.53353806,
+      "hash": "c5bae31ca811aed6",
+      "samplesMs": [
+        229.33685699999478,
+        276.21478399999614,
+        298.43457099999796
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 64,
+      "height": 64,
+      "agentCount": 3500,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 203.65068800000154,
+      "stepsPerSecond": 491.0368876337862,
+      "cellUpdatesPerSecond": 2011287.0917479882,
+      "hash": "9cbe07f5eed7711a",
+      "samplesMs": [
+        177.48849699999846,
+        203.65068800000154,
+        353.25661600000603
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 128,
+      "height": 128,
+      "agentCount": 3500,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 414.1825349999999,
+      "stepsPerSecond": 241.43944167032544,
+      "cellUpdatesPerSecond": 3955743.812326612,
+      "hash": "1db87411a7c0697f",
+      "samplesMs": [
+        393.8378970000049,
+        414.1825349999999,
+        501.92980899999384
+      ]
+    },
+    {
+      "family": "hybrid",
+      "width": 256,
+      "height": 256,
+      "agentCount": 3500,
+      "steps": 100,
+      "repeat": 3,
+      "medianMs": 936.1105269999971,
+      "stepsPerSecond": 106.82499247228347,
+      "cellUpdatesPerSecond": 7000882.706663569,
+      "hash": "b1e394c6a1813ae9",
+      "samplesMs": [
+        852.4754810000013,
+        936.1105269999971,
+        1446.401546000001
+      ]
+    }
+  ]
+}

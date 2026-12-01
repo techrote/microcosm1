@@ -1,0 +1,258 @@
+[
+  {
+    "id": "lacuna-reef",
+    "name": "Lacuna Reef",
+    "family": "gray-scott",
+    "tick": 1800,
+    "hash": "71e5efdeb2ca0150",
+    "file": "lacuna-reef.png"
+  },
+  {
+    "id": "repellent-tide",
+    "name": "Repellent Tide",
+    "family": "hybrid",
+    "tick": 1100,
+    "hash": "efea7167958d7364",
+    "file": "repellent-tide.png"
+  },
+  {
+    "id": "avoidance-orchard",
+    "name": "Avoidance Orchard",
+    "family": "hybrid",
+    "tick": 1100,
+    "hash": "24accb92c39686e6",
+    "file": "avoidance-orchard.png"
+  },
+  {
+    "id": "chemical-confluence",
+    "name": "Chemical Confluence",
+    "family": "hybrid",
+    "tick": 1100,
+    "hash": "52d19d17003b1f80",
+    "file": "chemical-confluence.png"
+  },
+  {
+    "id": "flowing-weft",
+    "name": "Flowing Weft",
+    "family": "hybrid",
+    "tick": 1000,
+    "hash": "bc60e982c96ddfbd",
+    "file": "flowing-weft.png"
+  },
+  {
+    "id": "aligned-shoals",
+    "name": "Aligned Shoals",
+    "family": "gray-scott",
+    "tick": 1600,
+    "hash": "a0c0ae78977addeb",
+    "file": "aligned-shoals.png"
+  },
+  {
+    "id": "tidal-veil",
+    "name": "Tidal Veil",
+    "family": "gray-scott",
+    "tick": 1600,
+    "hash": "0598aa7ae5bdb14c",
+    "file": "tidal-veil.png"
+  },
+  {
+    "id": "lagoon-passages",
+    "name": "Lagoon Passages",
+    "family": "gray-scott",
+    "tick": 1600,
+    "hash": "39b77e7b22418d0e",
+    "file": "lagoon-passages.png"
+  },
+  {
+    "id": "pearl-field",
+    "name": "Pearl Field",
+    "family": "gray-scott",
+    "tick": 1600,
+    "hash": "a26c3c11a89e5e48",
+    "file": "pearl-field.png"
+  },
+  {
+    "id": "held-aperture",
+    "name": "Held Aperture",
+    "family": "gray-scott",
+    "tick": 1600,
+    "hash": "fe4feb43a5d697d7",
+    "file": "held-aperture.png"
+  },
+  {
+    "id": "ember-reticulum",
+    "name": "Ember Reticulum",
+    "family": "physarum",
+    "tick": 700,
+    "hash": "de3a00347e67b1b9",
+    "file": "ember-reticulum.png"
+  },
+  {
+    "id": "gardeners-maze",
+    "name": "Gardeners’ Maze",
+    "family": "hybrid",
+    "tick": 700,
+    "hash": "6d5e49322aff2608",
+    "file": "gardeners-maze.png"
+  },
+  {
+    "id": "angular-memory",
+    "name": "Angular Memory",
+    "family": "physarum",
+    "tick": 700,
+    "hash": "7d31c912c1195da3",
+    "file": "angular-memory.png"
+  },
+  {
+    "id": "restless-tributaries",
+    "name": "Restless Tributaries",
+    "family": "physarum",
+    "tick": 700,
+    "hash": "f01de1e91e3537b2",
+    "file": "restless-tributaries.png"
+  },
+  {
+    "id": "junction-field",
+    "name": "Junction Field",
+    "family": "physarum",
+    "tick": 700,
+    "hash": "cc1a84bdddfef309",
+    "file": "junction-field.png"
+  },
+  {
+    "id": "ember-estuary",
+    "name": "Ember Estuary",
+    "family": "barkley",
+    "tick": 420,
+    "hash": "abba06b1854dd97b",
+    "file": "ember-estuary.png"
+  },
+  {
+    "id": "crescent-relay",
+    "name": "Crescent Relay",
+    "family": "barkley",
+    "tick": 420,
+    "hash": "43dcdc91b03e31bf",
+    "file": "crescent-relay.png"
+  },
+  {
+    "id": "chromatic-faults",
+    "name": "Chromatic Faults",
+    "family": "cyclic",
+    "tick": 420,
+    "hash": "8a8010482b7161bc",
+    "file": "chromatic-faults.png"
+  },
+  {
+    "id": "prism-vortices",
+    "name": "Prism Vortices",
+    "family": "cyclic",
+    "tick": 420,
+    "hash": "4bea9177abffe01a",
+    "file": "prism-vortices.png"
+  },
+  {
+    "id": "ivory-labyrinth",
+    "name": "Ivory Labyrinth",
+    "family": "lenia",
+    "tick": 320,
+    "hash": "8c70f0bdcc4ca337",
+    "file": "ivory-labyrinth.png"
+  },
+  {
+    "id": "expanding-diadem",
+    "name": "Expanding Diadem",
+    "family": "lenia",
+    "tick": 320,
+    "hash": "f65237c1c774a49b",
+    "file": "expanding-diadem.png"
+  },
+  {
+    "id": "restless-filaments",
+    "name": "Restless Filaments",
+    "family": "lenia",
+    "tick": 320,
+    "hash": "2541920e09016aed",
+    "file": "restless-filaments.png"
+  },
+  {
+    "id": "slow-meander",
+    "name": "Slow Meander",
+    "family": "lenia",
+    "tick": 320,
+    "hash": "42250467ff7a014c",
+    "file": "slow-meander.png"
+  },
+  {
+    "id": "radial-brocade",
+    "name": "Radial Brocade",
+    "family": "lenia",
+    "tick": 320,
+    "hash": "9b34bca436bb4d60",
+    "file": "radial-brocade.png"
+  },
+  {
+    "id": "island-census",
+    "name": "Island Census",
+    "family": "lenia",
+    "tick": 320,
+    "hash": "4e49f129eecdc844",
+    "file": "island-census.png"
+  },
+  {
+    "id": "glider-convoy",
+    "name": "Glider Convoy",
+    "family": "life",
+    "tick": 64,
+    "hash": "3c6bebc74c2b7358",
+    "file": "glider-convoy.png"
+  },
+  {
+    "id": "acorn-ledger",
+    "name": "Acorn Ledger",
+    "family": "life",
+    "tick": 256,
+    "hash": "98753d5a3961b705",
+    "file": "acorn-ledger.png"
+  },
+  {
+    "id": "coral-rule",
+    "name": "Coral Rule",
+    "family": "life",
+    "tick": 180,
+    "hash": "637b6e65dfd0285e",
+    "file": "coral-rule.png"
+  },
+  {
+    "id": "seeds-field",
+    "name": "Seeds Field",
+    "family": "life",
+    "tick": 160,
+    "hash": "b337f65ba71f56d3",
+    "file": "seeds-field.png"
+  },
+  {
+    "id": "split-horizon",
+    "name": "Split Horizon",
+    "family": "barkley",
+    "tick": 600,
+    "hash": "0f7cad7f6117a51b",
+    "file": "split-horizon.png"
+  },
+  {
+    "id": "radial-memory",
+    "name": "Radial Memory",
+    "family": "physarum",
+    "tick": 700,
+    "hash": "fb7124bb7369fef2",
+    "file": "radial-memory.png"
+  },
+  {
+    "id": "eightfold-landing",
+    "name": "Eightfold Landing",
+    "family": "physarum",
+    "tick": 700,
+    "hash": "5c5f79a91b542bb4",
+    "file": "eightfold-landing.png"
+  }
+]

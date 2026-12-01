@@ -1,0 +1,34 @@
+{
+  "id": "genesis-continuous-latin",
+  "seed": 120108,
+  "families": [
+    "lenia"
+  ],
+  "strategy": "latin",
+  "candidates": 36,
+  "steps": 320,
+  "width": 64,
+  "height": 64,
+  "retain": 8,
+  "sampleEvery": 32,
+  "ranges": {
+    "lenia": {
+      "radius": [
+        4,
+        6
+      ],
+      "mu": [
+        0.12,
+        0.35
+      ],
+      "sigma": [
+        0.018,
+        0.09
+      ],
+      "dt": [
+        0.06,
+        0.16
+      ]
+    }
+  }
+}

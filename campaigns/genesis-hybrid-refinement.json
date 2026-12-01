@@ -1,0 +1,50 @@
+{
+  "id": "genesis-hybrid-refinement",
+  "seed": 120114,
+  "families": [
+    "hybrid"
+  ],
+  "strategy": "latin",
+  "candidates": 32,
+  "steps": 1100,
+  "width": 96,
+  "height": 96,
+  "retain": 8,
+  "sampleEvery": 100,
+  "ranges": {
+    "hybrid": {
+      "feed": [
+        0.025,
+        0.05
+      ],
+      "kill": [
+        0.054,
+        0.067
+      ],
+      "agentCount": [
+        550,
+        1700
+      ],
+      "chemicalDeposit": [
+        0.001,
+        0.022
+      ],
+      "chemistrySense": [
+        -2.2,
+        2.8
+      ],
+      "trailFeed": [
+        -0.02,
+        0.012
+      ],
+      "sensorDistance": [
+        3,
+        15
+      ],
+      "sensorAngle": [
+        0.3,
+        1.2
+      ]
+    }
+  }
+}

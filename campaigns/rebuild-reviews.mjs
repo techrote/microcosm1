@@ -1,0 +1,5 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const read=async name=>JSON.parse(await readFile(name,'utf8'));
+const waves=await read('campaigns/results/genesis-waves-latin.json'),continuous=await read('campaigns/results/genesis-continuous-latin.json'),chemistry=await read('campaigns/results/genesis-chemistry-latin.json'),ecologies=await read('campaigns/results/genesis-ecologies-novelty.json'),hybrids=await read('campaigns/results/genesis-hybrid-refinement.json'),lineages=await read('campaigns/results/genesis-hybrid-lineages.json'),references=await read('atlas/reference-controls.json');
+for(const[name,entries]of Object.entries({'candidate-review':[...waves.retained,...continuous.retained],'candidate-review-second':[...chemistry.retained,...ecologies.retained,...references],'candidate-review-hybrids':hybrids.retained,'candidate-review-lineages':lineages.retained}))await writeFile(`atlas/${name}.json`,JSON.stringify(entries,null,2)+'\n');
+console.log('Rebuilt four research review sets from measured campaign reports.');

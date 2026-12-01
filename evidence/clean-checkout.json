@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "mission": "MICROCOSM-GENESIS-001",
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "startedAt": "2026-12-01T01:07:23.554250+00:00",
+  "checkoutMethod": "Isolated local git clone, detached at the specified published commit. No working-tree source files copied.",
+  "isolatedDirectory": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+  "commands": [
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/workspace/scratch/4ce76c28547e/microcosm1",
+        "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1",
+      "exitCode": 0,
+      "elapsedSeconds": 2.557331202000114,
+      "log": "evidence/clean-checkout-logs/clone.log",
+      "logSHA256": "79caee2d650bed1427ac901dbff9fd752a59e71c1144f32251a18f41ca8da670"
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "6efcfa57afad19ae82604fd0e0d84adf73c596c4"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2277876789999027,
+      "log": "evidence/clean-checkout-logs/checkout.log",
+      "logSHA256": "185f1fd72d724b38ede5f585d4ff61a8eed3d4ba2bca73605bdb99453fd05422"
+    },
+    {
+      "name": "head",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.0026770449999276025,
+      "log": "evidence/clean-checkout-logs/head.log",
+      "logSHA256": "418bc7fe61253ec264ea5f05340b8625fe56c94bef477d6f1cd6cb54bf71d93d"
+    },
+    {
+      "name": "initial-status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.3774068640000223,
+      "log": "evidence/clean-checkout-logs/initial-status.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "source-tree",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.012939496999933908,
+      "log": "evidence/clean-checkout-logs/source-tree.log",
+      "logSHA256": "cb93f671656cccb294d31e46e4646b703cf3e9b817f287a0a390d2b392728998"
+    },
+    {
+      "name": "runtime-environment",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import os from 'node:os'; console.log(JSON.stringify({node:process.version,platform:os.platform(),architecture:os.arch(),cpu:os.cpus()[0]?.model,visibleLogicalCPUs:os.cpus().length,totalMemoryBytes:os.totalmem()}));"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.1878993119998995,
+      "log": "evidence/clean-checkout-logs/runtime-environment.log",
+      "logSHA256": "cb7a4a099064a4629e600fc1796899bb1c8aa8073b64bf2b9b367bf9b741c6dd"
+    },
+    {
+      "name": "npm-version",
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.2453236989999823,
+      "log": "evidence/clean-checkout-logs/npm-version.log",
+      "logSHA256": "acb90e420303a6e949fec90f74faf64cc372894b3964e310a261689b898f41b0"
+    },
+    {
+      "name": "install",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.6962595740001234,
+      "log": "evidence/clean-checkout-logs/install.log",
+      "logSHA256": "f0e45a6577a08c22de92da52557298a4d1b1b52dcaf6ef03aa09540631a4515c"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 5.82597166000005,
+      "log": "evidence/clean-checkout-logs/tests.log",
+      "logSHA256": "e8f74fd0fe5b5633dc703339eb00503019a6a95cc11e5296b9eda0cb6a138dd4"
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.6931161269999393,
+      "log": "evidence/clean-checkout-logs/build.log",
+      "logSHA256": "860bdace066cba91980dda795a1201a3652edbd412c144400a3fab675522d387"
+    },
+    {
+      "name": "validate-atlas",
+      "command": [
+        "node",
+        "tools/lab.mjs",
+        "validate",
+        "atlas"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.18102132099966184,
+      "log": "evidence/clean-checkout-logs/validate-atlas.log",
+      "logSHA256": "d50a2a95de316f400bdb1a15629a122373039357fb45576bbb952734701f4a13"
+    },
+    {
+      "name": "full-qualification",
+      "command": [
+        "node",
+        "tools/qualify.mjs",
+        "--out",
+        "/workspace/scratch/4ce76c28547e/microcosm1/evidence/qualification.json"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 56.57679006900025,
+      "log": "evidence/clean-checkout-logs/full-qualification.log",
+      "logSHA256": "df154f90ec4068eb76ee637f5c750a854a8ee79a29310914f0a84aa176f5504b"
+    },
+    {
+      "name": "final-status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/workspace/scratch/4ce76c28547e/microcosm1/output/clean-6efcfa57-umw3gygr",
+      "exitCode": 0,
+      "elapsedSeconds": 0.05598104399996373,
+      "log": "evidence/clean-checkout-logs/final-status.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "pass": true,
+  "scope": "Clean published source: dependency installation, complete Node test suite, static build, all Atlas validation and full deterministic qualification. Owner hardware performance remains unverified.",
+  "environment": {
+    "platform": "linux",
+    "python": "3.12.14",
+    "diskFreeBytesBefore": 1584762880,
+    "node": "v24.22.3",
+    "architecture": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "visibleLogicalCPUs": 9,
+    "totalMemoryBytes": 10451427328,
+    "npm": "11.19.1",
+    "diskFreeBytesAfter": 1610321920
+  },
+  "verifiedSourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "cleanBeforeGeneratedOutputs": true,
+  "sourceTree": "719ff2e3a475b1333ac383f3fd75604e4b83822e",
+  "cleanAfterGeneratedOutputs": true,
+  "qualification": {
+    "path": "evidence/qualification.json",
+    "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+    "mode": "full",
+    "pass": true,
+    "atlasCount": 32,
+    "reproduced": 32,
+    "recordedHashesMatched": 32,
+    "familyCount": 7,
+    "checkpointContinuationTicks": [
+      17
+    ],
+    "campaignDeterministic": true,
+    "failures": []
+  },
+  "finishedAt": "2026-12-01T01:08:31.210978+00:00",
+  "testSummary": {
+    "tests": 71,
+    "suites": 0,
+    "pass": 71,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}
