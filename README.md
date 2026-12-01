@@ -141,7 +141,7 @@ A candidate's score is a search heuristic. It is not a measure of biological lif
 
 ## Qualification
 
-The final integrated suite passes **75 tests**. Full qualification reproduces all **32 Atlas specimens**, and browser evidence records **25 successful interaction/delivery checks** across explicitly retained sessions. [Final source CI](evidence/ci-final.json) passed on Linux with Node 22 and 24 and on Windows with Node 24. The [mission report](docs/GENESIS-001-REPORT.md#qualification-and-evidence) explains the exact scope and source commits.
+The final integrated suite passes **78 tests**. Full qualification reproduces all **32 Atlas specimens**, and browser evidence records **25 successful interaction/delivery checks** across explicitly retained sessions. [Packaged-application CI](evidence/ci-final.json) passed on Linux with Node 22 and 24 and on Windows with Node 24. The [mission report](docs/GENESIS-001-REPORT.md#qualification-and-evidence) explains the exact scope and source commits.
 
 ```sh
 npm test

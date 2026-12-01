@@ -238,5 +238,15 @@
     ],
     "readmeScreenshotExists": true,
     "qualification": "25 successful checks aggregated across two retained sessions: sixteen served Chromium workflows, one Firefox served startup/step, four Chromium standalone checks and four isolated Firefox standalone checks. The earlier interrupted session remains marked failed; no uninterrupted full-run claim. Exact browser-process crash causes remain unproven."
+  },
+  "laterContainmentReview": {
+    "reviewedAt": "2026-12-01T01:39:04.827469+00:00",
+    "evidence": "evidence/headless-containment.json",
+    "tests": 78,
+    "allPassed": true,
+    "numericalAndDiscoverySourcesUnchanged": true,
+    "qualifiedStandaloneArtifactUnchanged": true,
+    "historicalBenchmarkHashesPreserved": true,
+    "note": "The later CLI-only preflight changes tools/lab.mjs and adds a provenance note to PERFORMANCE.md. Earlier source/doc hashes in this audit remain timestamped historical observations, not claims about the later edited files."
   }
 }

@@ -4,14 +4,20 @@
     "npm",
     "test"
   ],
-  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "sourceCommit": "f10c8d67a6bbd244e20e1f2465dbb73e1fcb1d44",
   "sourceDirty": true,
   "exitCode": 0,
-  "elapsedSeconds": 5.733425756000088,
+  "elapsedSeconds": 4.547465290999753,
   "log": "evidence/final-tests.txt",
-  "logSHA256": "8ef3890e9c8bfbb049ad1617a97d079db96dc4b767189f42ec39157486134b78",
-  "tests": 75,
-  "pass": 75,
+  "logSHA256": "4d7cc1b369fd165e5bcd6235fa6c82a47e5c7eda91bc36fd585c000e09639d8a",
+  "containmentSourcesSHA256": {
+    "tools/lab.mjs": "eca6aff921d8d93bb3e481ecc67ab02420fdfaab4c6e885187437ca865406bbf",
+    "tools/discover.mjs": "56a4d07d61932a47eba380e03fbc0d862c283caa449bccb703a900b598664f97",
+    "tools/campaign-budget.mjs": "5fbd04e866382edafaa46acc5629d73aa7343ffae556f76a8159b55e6e36f8b9",
+    "tests/campaign-budget.test.mjs": "3e84ac4302f20d590ce460dda1eb17c780c2d9c929bca89ccad33132ec81acbc"
+  },
+  "tests": 78,
+  "pass": 78,
   "fail": 0,
   "skipped": 0
 }

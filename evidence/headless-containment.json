@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "maximumHeadlessRecords": 32768,
+  "formula": "candidates * (1 + ceil(steps / sampleEvery))",
+  "guardedEntryPoints": [
+    "node tools/lab.mjs search",
+    "node tools/discover.mjs"
+  ],
+  "tests": "tests/campaign-budget.test.mjs",
+  "scope": "Record-count preflight; not a universal heap, serialized byte-size or elapsed-time bound. Direct library callers manage their own sampling budget.",
+  "campaigns": [
+    {
+      "id": "genesis-chemistry-latin",
+      "candidates": 48,
+      "steps": 1600,
+      "sampleEvery": 100,
+      "maximumRecords": 816,
+      "accepted": true,
+      "normalizedConfigurationUnchanged": true
+    },
+    {
+      "id": "genesis-waves-latin",
+      "candidates": 32,
+      "steps": 420,
+      "sampleEvery": 35,
+      "maximumRecords": 416,
+      "accepted": true,
+      "normalizedConfigurationUnchanged": true
+    },
+    {
+      "id": "genesis-continuous-latin",
+      "candidates": 36,
+      "steps": 320,
+      "sampleEvery": 32,
+      "maximumRecords": 396,
+      "accepted": true,
+      "normalizedConfigurationUnchanged": true
+    },
+    {
+      "id": "genesis-ecologies-novelty",
+      "candidates": 40,
+      "steps": 700,
+      "sampleEvery": 50,
+      "maximumRecords": 600,
+      "accepted": true,
+      "normalizedConfigurationUnchanged": true
+    },
+    {
+      "id": "genesis-hybrid-refinement",
+      "candidates": 32,
+      "steps": 1100,
+      "sampleEvery": 100,
+      "maximumRecords": 384,
+      "accepted": true,
+      "normalizedConfigurationUnchanged": true
+    },
+    {
+      "id": "genesis-hybrid-lineages",
+      "candidates": 48,
+      "steps": 1000,
+      "sampleEvery": 100,
+      "maximumRecords": 528,
+      "accepted": true,
+      "normalizedConfigurationUnchanged": true
+    }
+  ],
+  "totalRecordedCampaignMaximum": 3140,
+  "browser": {
+    "normalControlsMaximumRecords": 672,
+    "domModifiedValidControlsMaximumRecords": 1152,
+    "rawWorkerProtocolMaximumRecords": 57648,
+    "qualifiedArtifactUnchanged": true,
+    "artifactSHA256": "aa7c70680b1b8df4daa2fe7a267076602e6044e85ebe5ccb2ff0e52267c5c617"
+  },
+  "unchangedNumericalPaths": [
+    "src/engine/",
+    "src/discovery/",
+    "atlas/index.json"
+  ],
+  "originalRisk": {
+    "candidates": 512,
+    "steps": 20000,
+    "width": 16,
+    "height": 16,
+    "sampleEvery": 1,
+    "plannedRecords": 10240512,
+    "cellTicks": 2621440000,
+    "executed": false
+  },
+  "notes": [
+    "The dense configuration is rejected by preflight without simulating it.",
+    "Accepted normalized configurations and complete small campaign reports are compared for exact equality.",
+    "The existing default output filename in tools/discover.mjs is preserved.",
+    "Historical benchmark hashes remain the hashes measured before this CLI-only patch."
+  ]
+}

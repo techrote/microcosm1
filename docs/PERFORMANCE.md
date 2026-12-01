@@ -64,6 +64,8 @@ Direct radial convolution is intentionally simple and inspectable. FFT or WebAss
 
 ## Reproduce the measurements
 
+The recorded runner hash describes the code used for these measurements. A later headless-search preflight added a metric-history budget to `tools/lab.mjs`; it does not change its benchmark path, any numerical kernel or these historical timing records. The original measured hash is deliberately preserved.
+
 ```sh
 node tools/lab.mjs benchmark --sizes 64,128,256 --steps 200 --repeat 3 --out output/benchmark-grid.json
 node tools/lab.mjs benchmark --sizes 128 --families physarum,hybrid --counts 250,1000,5000,15000,32768 --steps 150 --repeat 3 --out output/benchmark-agents.json

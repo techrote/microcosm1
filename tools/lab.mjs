@@ -8,6 +8,7 @@ import { ENGINE_VERSION, FAMILIES, createExperiment, validateExperiment, createW
 import { measureWorld, runCampaign } from '../src/discovery/index.mjs';
 import { colorize } from '../src/render/color.mjs';
 import { encodePNG } from './png.mjs';
+import { validateHeadlessCampaign } from './campaign-budget.mjs';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const argv = process.argv.slice(2), command = argv.shift() || 'help';
 const opts = {}, positional = [];
@@ -80,6 +81,7 @@ async function benchmark() {
 async function search() {
   let config=positional[0] ? await json(resolve(positional[0])) : {};
   config={...config,id:config.id||'owner-discovery',seed:number('seed',config.seed??731,0,0xffffffff),families:opts.families?String(opts.families).split(','):config.families||['gray-scott','cyclic','physarum','hybrid'],candidates:number('candidates',config.candidates??24,1,4096),steps:number('steps',config.steps??400,1,100000),width:number('size',config.width??64,16,256),height:number('size',config.height??64,16,256),strategy:opts.strategy||config.strategy||'novelty',retain:number('retain',config.retain??8,1,256)};
+  config=validateHeadlessCampaign(config);
   const report=await runCampaign(config,{onProgress:p=>console.error(`${p.completed}/${p.total} candidates`)});
   const out=await directory(resolve(opts.out||`output/${config.id}`));await save(join(out,'campaign.json'),report);
   const retained=report.retained||[];await save(join(out,'retained.json'),retained);

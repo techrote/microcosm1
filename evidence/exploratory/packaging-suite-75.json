@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "command": [
+    "npm",
+    "test"
+  ],
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "sourceDirty": true,
+  "exitCode": 0,
+  "elapsedSeconds": 5.733425756000088,
+  "log": "evidence/exploratory/packaging-suite-75.txt",
+  "logSHA256": "8ef3890e9c8bfbb049ad1617a97d079db96dc4b767189f42ec39157486134b78",
+  "tests": 75,
+  "pass": 75,
+  "fail": 0,
+  "skipped": 0
+}
