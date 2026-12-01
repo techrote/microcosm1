@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "scope": "Archive provenance consistency after workspace recovery; no expensive campaign rerun.",
+  "engineVersion": "0.1.0",
+  "atlas": 32,
+  "sourceDefinitionsMatched": 32,
+  "canonicalObservationHashesMatched": 32,
+  "longHorizonHashesMatched": 32,
+  "parameterSeedDimensionInitializationMatches": 32,
+  "thumbnailManifestHashesMatched": 32,
+  "atlasDocumentationRowsMatched": 32,
+  "sourceCampaigns": 6,
+  "candidateEvaluations": 236,
+  "automaticSelections": 56,
+  "extendedTrajectories": 64,
+  "issues": [],
+  "summaryTotals": {
+    "campaigns": 6,
+    "candidates": 236,
+    "failed": 0,
+    "semanticCellTicks": 1903656960,
+    "automaticallyRetained": 56,
+    "atlas": 32,
+    "searchDerived": 24,
+    "referenceControls": 8
+  }
+}

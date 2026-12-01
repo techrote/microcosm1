@@ -12,7 +12,9 @@ The evolving field is the centre of the laboratory. Its Atlas contains reproduci
 
 ## Start the laboratory
 
-Install **Node.js 22 or newer** and Git, then run:
+**Open the ready-to-run [MICROCOSM.html](distribution/MICROCOSM.html) from the downloaded repository.** Save the HTML file to your computer and double-click it. The standalone instrument includes its engine, all 32 Atlas specimens, real thumbnails and discovery worker. It runs locally without Node.js, an account or a network connection. Chromium and Firefox are the qualified browsers.
+
+For the source checkout and headless research tools, install **Node.js 22 or newer** and Git, then run:
 
 ```sh
 git clone --branch genesis/microcosm-genesis-001 https://github.com/techrote/microcosm1.git
@@ -29,7 +31,7 @@ If port 4173 is already in use:
 npm start -- --port 4180
 ```
 
-Opening `index.html` directly as a file will not work reliably because ES modules and the Atlas use normal HTTP loading. Use the supplied local server.
+The source `index.html` uses normal HTTP module loading and should be opened through the supplied server. The built `MICROCOSM.html` is a separate self-contained file designed for direct opening.
 
 ### A portable evaluation folder
 
@@ -37,14 +39,16 @@ Opening `index.html` directly as a file will not work reliably because ES module
 npm run build
 ```
 
-The build copies the static laboratory into `dist/`, including its Atlas and a local launcher. On Windows, open `dist/Start-MICROCOSM.cmd`. On other systems:
+The build creates **`dist/MICROCOSM.html`**, a single portable file. Double-click it, or copy it to another computer and open it in Chromium or Firefox. Its full application and discovery search work offline.
+
+The same folder also retains the readable multi-file application and a local server launcher. If you prefer HTTP serving, open `dist/Start-MICROCOSM.cmd` on Windows or run:
 
 ```sh
 cd dist
 node launch.mjs
 ```
 
-Node.js is still required, but the built folder needs no package installation. It can be copied to another computer. The source checkout provides the headless research tools as well.
+Only the optional server launcher requires Node.js; the standalone HTML does not. The source checkout provides the headless research tools as well. [Offline package details](docs/OFFLINE-PACKAGE.md) explain how source integrity and worker equivalence are checked.
 
 ## Your first five minutes
 
@@ -148,7 +152,7 @@ Browser interaction qualification is optional and requires a separately installe
 node tools/browser-qualify.mjs
 ```
 
-The script starts its own local server, checks real GUI workflows and writes `evidence/browser-ui.json` plus screenshots. `MICROCOSM_PLAYWRIGHT_MODULE`, `MICROCOSM_CHROMIUM_EXECUTABLE` and `MICROCOSM_FIREFOX_EXECUTABLE` can select an existing installation. `--chromium-only` explicitly skips Firefox. These are test dependencies; the delivered laboratory itself has none.
+Run `npm run build` first. The script starts its own local server, checks real GUI workflows, then opens the standalone file with networking disabled in both browsers. It writes `evidence/browser-ui.json` plus screenshots. `MICROCOSM_PLAYWRIGHT_MODULE`, `MICROCOSM_CHROMIUM_EXECUTABLE` and `MICROCOSM_FIREFOX_EXECUTABLE` can select an existing installation. `--chromium-only` explicitly skips Firefox; `--skip-offline` explicitly skips the standalone artifact. `MICROCOSM_OFFLINE_FILE` selects a different generated HTML path. These are test dependencies; the delivered laboratory itself has none.
 
 ## Scope and practical limits
 

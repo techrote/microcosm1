@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-01T01:15:49.491Z",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "sourceDirty": true,
+  "chromiumArguments": [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu"
+  ],
+  "status": "fail",
+  "checks": [
+    {
+      "name": "Atlas and real simulation rendering",
+      "passed": true
+    },
+    {
+      "name": "Paused single step advances exactly one tick",
+      "passed": true
+    },
+    {
+      "name": "Exact checkpoint export captures the displayed tick",
+      "passed": true
+    },
+    {
+      "name": "Live rule change and field painting alter evolving state",
+      "passed": true
+    },
+    {
+      "name": "Checkpoint import exactly restores complete state fingerprint",
+      "passed": true
+    },
+    {
+      "name": "Rejected malformed import preserves existing world",
+      "passed": true
+    },
+    {
+      "name": "Failed numerical update blocks continuation until reset or checkpoint restoration",
+      "passed": true
+    },
+    {
+      "name": "In-memory checkpoint restores state after temporal branching",
+      "passed": true
+    },
+    {
+      "name": "Pinned comparison and point probe",
+      "passed": true
+    },
+    {
+      "name": "Measurement CSV exports numerical rows and explicit activity lag",
+      "passed": true
+    },
+    {
+      "name": "PNG download preserves native field dimensions",
+      "passed": true
+    },
+    {
+      "name": "New-world creation and Life birth/survival rule editing",
+      "passed": true
+    },
+    {
+      "name": "Worker search evaluates candidates and renders retained worlds",
+      "passed": true
+    },
+    {
+      "name": "Campaign export preserves evaluated and retained candidates",
+      "passed": true
+    },
+    {
+      "name": "Campaign cancellation preserves exportable partial report",
+      "passed": true
+    },
+    {
+      "name": "390px responsive layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Firefox startup, CPU rendering and exact single step",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone file opens offline and decodes every embedded Atlas image",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone checkpoint export/import restores exact fingerprint",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone worker completes a real discovery campaign",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone uses no HTTP requests and emits no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "expectedErrors": [
+    "Error: Unsupported schema version. This laboratory reads version 1.\n    at parseImport (http://127.0.0.1:4284/src/ui/helpers.mjs:7:399)\n    at http://127.0.0.1:4284/src/ui/app.mjs:780:17",
+    "Error: Qualification: simulated numerical update failure Restart from seed or restore a checkpoint before continuing.\n    at haltSimulation (http://127.0.0.1:4284/src/ui/app.mjs:69:10)\n    at advanceWorld (http://127.0.0.1:4284/src/ui/app.mjs:73:42)\n    at http://127.0.0.1:4284/src/ui/app.mjs:699:5\n    at HTMLButtonElement.<anonymous> (http://127.0.0.1:4284/src/ui/app.mjs:50:20)"
+  ],
+  "skipped": [],
+  "browsers": {
+    "chromium": "141.0.7390.37",
+    "firefox": "142.0.1"
+  },
+  "atlasCount": 32,
+  "discoveryCards": 6,
+  "offline": [
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.37",
+      "file": "MICROCOSM.html",
+      "httpRequests": [],
+      "errors": [],
+      "atlasImages": 32,
+      "retained": 6,
+      "status": "pass"
+    },
+    {
+      "browser": "firefox",
+      "version": "142.0.1",
+      "file": "MICROCOSM.html",
+      "httpRequests": [],
+      "errors": []
+    }
+  ],
+  "failure": "page.waitForFunction: Target crashed \n    at qualifyOffline (/workspace/scratch/4ce76c28547e/microcosm1/tools/browser-qualify.mjs:225:16)\n    at async file:///workspace/scratch/4ce76c28547e/microcosm1/tools/browser-qualify.mjs:195:95",
+  "finishedAt": "2026-12-01T01:16:21.335Z"
+}

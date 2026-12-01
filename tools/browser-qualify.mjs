@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, isAbsolute } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const output = resolve(process.env.MICROCOSM_BROWSER_OUTPUT || resolve(root, 'evidence'));
@@ -11,28 +12,36 @@ const moduleName = process.env.MICROCOSM_PLAYWRIGHT_MODULE || 'playwright';
 const { chromium, firefox } = await import(isAbsolute(moduleName) ? pathToFileURL(moduleName).href : moduleName)
   .catch(() => { throw new Error('Optional browser qualification requires Playwright. Install it separately or set MICROCOSM_PLAYWRIGHT_MODULE to its index.mjs.'); });
 const port = Number(process.env.MICROCOSM_BROWSER_PORT || 4282);
+const offlineOnly=process.argv.includes('--offline-only'),firefoxOnly=process.argv.includes('--firefox-only');
+if(firefoxOnly&&!offlineOnly)throw new Error('--firefox-only requires --offline-only.');
+if(firefoxOnly&&process.argv.includes('--chromium-only'))throw new Error('Choose one browser filter.');
+if(offlineOnly&&process.argv.includes('--skip-offline'))throw new Error('--offline-only conflicts with --skip-offline.');
 const report = {
-  schemaVersion: 1,
+  schemaVersion: 1, mode: offlineOnly?'standalone-only':'served-and-standalone',
   startedAt: new Date().toISOString(),
   node: process.version,
   platform: process.platform,
   architecture: process.arch,
   sourceCommit: (() => { try { return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(); } catch { return null; } })(),
   sourceDirty: (() => { try { return execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim().length > 0; } catch { return null; } })(),
+  chromiumArguments: ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'],
   status: 'running', checks: [], errors: [], expectedErrors: [], skipped: [], browsers: {},
 };
 await mkdir(output, { recursive: true });
-const server = spawn(process.execPath, ['tools/serve.mjs', '--port', String(port)], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+const server = offlineOnly?null:spawn(process.execPath, ['tools/serve.mjs', '--port', String(port)], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+if(firefoxOnly)report.skipped.push('Chromium explicitly omitted by --firefox-only; separate browser session.');
+if(offlineOnly)report.atlasCount=JSON.parse(await readFile(resolve(root,'atlas/index.json'),'utf8')).length;
 let browser, expectedError = false;
 const check = name => report.checks.push({ name, passed: true });
 try {
+  if(!offlineOnly){
   await new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error('Local server startup timed out.')), 10000);
     server.stdout.once('data', () => { clearTimeout(timeout); resolve(); });
     server.once('error', error => { clearTimeout(timeout); reject(error); });
     server.once('exit', code => { if (code) { clearTimeout(timeout); reject(new Error(`Local server exited ${code}; check MICROCOSM_BROWSER_PORT.`)); } });
   });
-  browser = await chromium.launch({ headless: true, executablePath: process.env.MICROCOSM_CHROMIUM_EXECUTABLE || undefined, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.MICROCOSM_CHROMIUM_EXECUTABLE || undefined, args: ['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'] });
   report.browsers.chromium = browser.version();
   const page = await browser.newPage({ viewport: { width: 1600, height: 1050 }, acceptDownloads: true });
   page.on('pageerror', error => report.errors.push(error.message));
@@ -79,6 +88,29 @@ try {
   await page.locator('#hash-world').click();
   assert.equal(await page.locator('#world-hash').textContent(), fingerprint);
   check('Rejected malformed import preserves existing world');
+  expectedError = true;
+  await page.evaluate(async () => {
+    const { World } = await import('/src/engine/world.mjs');
+    const original = World.prototype.step;
+    World.prototype.step = function () {
+      World.prototype.step = original;
+      throw new Error('Qualification: simulated numerical update failure');
+    };
+  });
+  await page.locator('#step-world').click();
+  await page.waitForFunction(() => document.getElementById('run-state').textContent === 'HALTED');
+  assert.equal(await page.locator('#play-toggle').isDisabled(), true);
+  assert.equal(await page.locator('#step-world').isDisabled(), true);
+  assert.match(await page.locator('#health-status').textContent(), /restart or restore/);
+  expectedError = false;
+  await page.locator('#reset-world').click();
+  await page.waitForFunction(() => document.getElementById('run-state').textContent === 'PAUSED');
+  assert.equal(await page.locator('#step-world').isEnabled(), true);
+  await page.locator('#import-file').setInputFiles({ name: 'qualified.checkpoint.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(checkpoint)) });
+  await page.waitForFunction(() => document.getElementById('run-state').textContent === 'PAUSED');
+  await page.locator('#hash-world').click();
+  assert.equal(await page.locator('#world-hash').textContent(), fingerprint);
+  check('Failed numerical update blocks continuation until reset or checkpoint restoration');
   await page.locator('#capture-checkpoint').click();
   assert.equal(await page.locator('.checkpoint-row').count(), 1);
   await page.locator('#step-world').click();
@@ -166,7 +198,12 @@ try {
     assert.equal(Number(await page.locator('#tick-counter').textContent()), tick + 1);
     check('Firefox startup, CPU rendering and exact single step');
   }
+  await browser?.close(); browser=null;
+  }
+  if(process.argv.includes('--skip-offline'))report.skipped.push('Standalone qualification explicitly skipped by --skip-offline');
+  else{if(!firefoxOnly)await qualifyOffline(chromium,'chromium');if(!process.argv.includes('--chromium-only'))await qualifyOffline(firefox,'firefox');}
   assert.deepEqual(report.errors, []);
+  assert.ok(report.checks.length>0,'Qualification must execute at least one check.');
   report.status = 'pass';
 } catch (error) {
   report.status = 'fail';
@@ -174,8 +211,58 @@ try {
   process.exitCode = 1;
 } finally {
   await browser?.close();
-  server.kill();
+  server?.kill();
   report.finishedAt = new Date().toISOString();
   await writeFile(resolve(output, 'browser-ui.json'), JSON.stringify(report, null, 2) + '\n');
 }
 console.log(JSON.stringify({ status: report.status, checks: report.checks.length, errors: report.errors, failure: report.failure, output }, null, 2));
+
+async function qualifyOffline(type, name) {
+  const file=resolve(process.env.MICROCOSM_OFFLINE_FILE||resolve(root,'dist/MICROCOSM.html'));
+  const bytes=await readFile(file); // Missing artifacts fail, never implicitly skip.
+  const packageSha256=createHash('sha256').update(bytes).digest('hex');
+  const launch={headless:true,executablePath:process.env[name==='chromium'?'MICROCOSM_CHROMIUM_EXECUTABLE':'MICROCOSM_FIREFOX_EXECUTABLE']||undefined};
+  if(name==='chromium')launch.args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'];
+  const offlineBrowser=await type.launch(launch);
+  const offline={browser:name,version:offlineBrowser.version(),file:'MICROCOSM.html',packageSha256,httpRequests:[],errors:[]};
+  report.offline??=[];report.offline.push(offline);
+  try{
+    const page=await offlineBrowser.newPage({viewport:name==='firefox'?null:{width:1440,height:1000},acceptDownloads:true});
+    await page.context().setOffline(true);
+    page.on('request',request=>{if(/^https?:/.test(request.url()))offline.httpRequests.push(request.url());});
+    page.on('pageerror',error=>offline.errors.push(error.message));
+    page.on('console',message=>{if(message.type()==='error')offline.errors.push(message.text());});
+    await page.goto(pathToFileURL(file).href);
+    await page.waitForFunction(()=>document.documentElement.dataset.ready==='true',null,{timeout:60000});
+    if(await page.locator('#run-state').textContent()==='EVOLVING')await page.locator('#play-toggle').click();
+    const images=await page.evaluate(async()=>{
+      const images=[...document.querySelectorAll('.atlas-card img')];
+      for(const image of images)image.loading='eager';
+      await Promise.all(images.map(image=>image.decode()));
+      return images.map(image=>({embedded:image.src.startsWith('data:image/png;base64,'),width:image.naturalWidth}));
+    });
+    assert.equal(images.length,report.atlasCount);
+    assert.ok(images.every(image=>image.embedded&&image.width>0));
+    offline.atlasImages=images.length;
+    check(`${name} standalone file opens offline and decodes every embedded Atlas image`);
+    await page.locator('#tab-record').click();await page.locator('#hash-world').click();
+    const fingerprint=await page.locator('#world-hash').textContent();
+    const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#save-checkpoint').click()]);
+    const checkpoint=await readFile(await download.path());
+    await page.locator('#step-world').click();
+    await page.locator('#import-file').setInputFiles({name:'offline.checkpoint.json',mimeType:'application/json',buffer:checkpoint});
+    await page.waitForFunction(()=>document.getElementById('run-state').textContent==='PAUSED');
+    await page.locator('#hash-world').click();
+    assert.equal(await page.locator('#world-hash').textContent(),fingerprint);
+    check(`${name} standalone checkpoint export/import restores exact fingerprint`);
+    await page.locator('#open-discovery').click();await page.locator('#discovery-family').selectOption('gray-scott');
+    await page.locator('#discovery-candidates').selectOption('6');await page.locator('#discovery-steps').selectOption('100');
+    await page.locator('#run-discovery').click();
+    await page.waitForFunction(()=>document.getElementById('discovery-status').textContent.startsWith('Campaign complete'),null,{timeout:60000});
+    offline.retained=await page.locator('.discovery-card').count();assert.ok(offline.retained>0);
+    check(`${name} standalone worker completes a real discovery campaign`);
+    assert.deepEqual(offline.httpRequests,[]);assert.deepEqual(offline.errors,[]);
+    check(`${name} standalone uses no HTTP requests and emits no browser errors`);
+    offline.status='pass';
+  }finally{await offlineBrowser.close();}
+}

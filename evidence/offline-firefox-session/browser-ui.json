@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "mode": "standalone-only",
+  "startedAt": "2026-12-01T01:18:06.002Z",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "sourceDirty": true,
+  "chromiumArguments": [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu"
+  ],
+  "status": "pass",
+  "checks": [
+    {
+      "name": "firefox standalone file opens offline and decodes every embedded Atlas image",
+      "passed": true
+    },
+    {
+      "name": "firefox standalone checkpoint export/import restores exact fingerprint",
+      "passed": true
+    },
+    {
+      "name": "firefox standalone worker completes a real discovery campaign",
+      "passed": true
+    },
+    {
+      "name": "firefox standalone uses no HTTP requests and emits no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "expectedErrors": [],
+  "skipped": [],
+  "browsers": {},
+  "atlasCount": 32,
+  "offline": [
+    {
+      "browser": "firefox",
+      "version": "142.0.1",
+      "file": "MICROCOSM.html",
+      "httpRequests": [],
+      "errors": [],
+      "atlasImages": 32,
+      "retained": 6,
+      "status": "pass"
+    }
+  ],
+  "finishedAt": "2026-12-01T01:18:17.780Z"
+}

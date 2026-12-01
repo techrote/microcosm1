@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "auditedAt": "2026-12-01T01:21:16.936133+00:00",
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "scope": "Read-only documentation, source and distribution integrity review; no benchmarks or simulations rerun. Only this audit file was written. Browser outcomes are read from retained qualification reports, not freshly executed by this audit.",
+  "status": "pass",
+  "performance": {
+    "workloads": 31,
+    "gridWorkloads": 21,
+    "populationWorkloads": 10,
+    "timedRepetitions": 93,
+    "allNumericFieldsFinite": true,
+    "positiveTimingSamples": true,
+    "independentWallAndCpuMediansVerified": true,
+    "tableValuesChecked": 31,
+    "tableRoundingMatches": true,
+    "cpuRateProseValuesChecked": 7,
+    "environmentMatchesRawReports": true,
+    "defaultDefinitions": [
+      {
+        "family": "gray-scott",
+        "match": true
+      },
+      {
+        "family": "barkley",
+        "match": true
+      },
+      {
+        "family": "cyclic",
+        "match": true
+      },
+      {
+        "family": "life",
+        "match": true
+      },
+      {
+        "family": "lenia",
+        "match": true
+      },
+      {
+        "family": "physarum",
+        "match": true
+      },
+      {
+        "family": "hybrid",
+        "match": true
+      }
+    ],
+    "sourceFileHashes": [
+      {
+        "path": "tools/lab.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/agents.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/cellular.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/chemistry.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/index.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/initialize.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/metadata.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/rng.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/schema.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      },
+      {
+        "path": "src/engine/world.mjs",
+        "workingTreeMatch": true,
+        "publishedCommitMatch": true
+      }
+    ],
+    "measurementLimitsExplicit": [
+      "wall-clock rates distinguished from independently computed process CPU-time rates",
+      "50 untimed warmup ticks, timed batch scope and shared-host limits stated",
+      "small-population nonmonotonicity retained and explanation explicitly limited by execution history/shared-host variation",
+      "no owner-hardware, GPU, browser-frame-rate, worst-case or steady-state-JIT claim"
+    ],
+    "issues": []
+  },
+  "inventory": {
+    "atlasSpecimens": 32,
+    "recordedCampaigns": 6,
+    "campaignTotals": {
+      "campaigns": 6,
+      "candidates": 236,
+      "failed": 0,
+      "semanticCellTicks": 1903656960,
+      "automaticallyRetained": 56,
+      "atlas": 32,
+      "searchDerived": 24,
+      "referenceControls": 8
+    },
+    "trackedPaths": 149,
+    "zeroByteTrackedFiles": [],
+    "markdownFiles": 15,
+    "expectedEmptyEvidenceLogs": [
+      {
+        "path": "evidence/clean-checkout-logs/initial-status.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Successful git status --porcelain output from a clean checkout is intentionally empty."
+      },
+      {
+        "path": "evidence/clean-checkout-logs/final-status.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reason": "Successful git status --porcelain output from a clean checkout is intentionally empty."
+      }
+    ]
+  },
+  "internalLinks": {
+    "checked": 68,
+    "missing": [],
+    "brokenMarkdownAnchors": [],
+    "method": "Inline and reference Markdown file links, excluding fenced code and external URLs; Markdown heading anchors checked; output/dist/node_modules/.git excluded."
+  },
+  "auditedFileSHA256": {
+    "docs/PERFORMANCE.md": "7c634952396df7bc95b9e56a2b4867955738eaa3aec0ba946461afacef93a5bd",
+    "evidence/benchmark-protocol.json": "c78f507b3a66d6469511df1863f8a893abad9758de5b2aee385df7e8b9de4756",
+    "evidence/benchmark-grid.json": "1c3905402536573faa5d24bb45d4d2251e55b062ec5abd1598bf0873e226b59e",
+    "evidence/benchmark-agents.json": "3532e2dffd51cef88326a21afa280ee2ef3df802a9d8fbd681aeb08094a35be7",
+    "docs/GENESIS-001-REPORT.md": "c8d52953a20a7fdd21e486d211bf3e610487a12397bd46ce4c2e4ec3874311f8",
+    "distribution/MICROCOSM.html": "aa7c70680b1b8df4daa2fe7a267076602e6044e85ebe5ccb2ff0e52267c5c617",
+    "distribution/offline-manifest.json": "da9a86600ed366242d2aebccb5499c3239ab2bf69d110598cbd53c25aaf63540",
+    "evidence/browser-ui.json": "8a02b7b9b210fa5d49e0ed508c8868e63ecd9137c38f403f454a49a62347dc48"
+  },
+  "history": [
+    {
+      "auditedAt": "2026-12-01T01:17:16.894282+00:00",
+      "status": "passed-with-pending-deliverables",
+      "missingLinks": [
+        {
+          "source": "README.md",
+          "target": "distribution/MICROCOSM.html"
+        },
+        {
+          "source": "docs/OWNER-EVALUATION.md",
+          "target": "../distribution/MICROCOSM.html"
+        }
+      ],
+      "browserStatus": "fail",
+      "browserCompletedChecks": 21
+    }
+  ],
+  "distribution": {
+    "file": "distribution/MICROCOSM.html",
+    "manifest": "distribution/offline-manifest.json",
+    "bytes": 799449,
+    "sha256": "aa7c70680b1b8df4daa2fe7a267076602e6044e85ebe5ccb2ff0e52267c5c617",
+    "manifestMatches": true,
+    "sourceAndEmbeddedModuleCount": 20,
+    "allModuleSourceBytesAndHashesMatch": true,
+    "moduleDependencyGraphMatches": true,
+    "classicWorkerSourceMatchesCompilerOutput": true,
+    "embeddedAtlasDefinitions": 32,
+    "embeddedAtlasMatches": true,
+    "embeddedThumbnails": 32,
+    "allThumbnailBytesMatch": true,
+    "embeddedCssMatches": true,
+    "issues": []
+  },
+  "browser": {
+    "status": "pass",
+    "qualificationMode": "aggregate-of-separate-browser-sessions",
+    "checks": 25,
+    "sessions": [
+      {
+        "report": "exploratory/browser-ui-partial-21checks.json",
+        "recordedStatus": "fail",
+        "completedChecks": 21,
+        "matchesAggregate": true
+      },
+      {
+        "report": "offline-firefox-session/browser-ui.json",
+        "recordedStatus": "pass",
+        "completedChecks": 4,
+        "matchesAggregate": true
+      }
+    ],
+    "standaloneBrowsers": [
+      {
+        "browser": "chromium",
+        "status": "pass",
+        "atlasImages": 32,
+        "retained": 6,
+        "packageMatches": true,
+        "httpRequests": 0,
+        "errors": 0
+      },
+      {
+        "browser": "firefox",
+        "status": "pass",
+        "atlasImages": 32,
+        "retained": 6,
+        "packageMatches": true,
+        "httpRequests": 0,
+        "errors": 0
+      }
+    ],
+    "retainedFailureReports": [
+      {
+        "report": "exploratory/browser-ui-infrastructure-failure.json",
+        "exists": true
+      },
+      {
+        "report": "exploratory/browser-ui-retry-infrastructure-failure.json",
+        "exists": true
+      }
+    ],
+    "readmeScreenshotExists": true,
+    "qualification": "25 successful checks aggregated across two retained sessions: sixteen served Chromium workflows, one Firefox served startup/step, four Chromium standalone checks and four isolated Firefox standalone checks. The earlier interrupted session remains marked failed; no uninterrupted full-run claim. Exact browser-process crash causes remain unproven."
+  }
+}

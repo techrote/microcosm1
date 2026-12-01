@@ -29,7 +29,7 @@ from './charts.mjs';
 document.getElementById('app').innerHTML=shell();
 const $=id=>document.getElementById(id);
 const state={
-  world:null,atlas:[],playing:false,loading:false,loadToken:0,skipWarm:false,dirty:false,tool:'paint',render:{
+  world:null,atlas:[],playing:false,loading:false,failed:false,loadToken:0,skipWarm:false,dirty:false,tool:'paint',render:{
     palette:'lagoon',channel:'v',mode:'scalar',gain:1
   },rgba:null,metrics:null,previous:null,previousTick:null,trace:[],sampleEvery:32,nextSample:32,probes:[],checkpoints:[],pinned:null,zoom:1,panX:0,panY:0,needsRender:true,pointer:null,worker:null,campaign:null,discoveryRunning:false
 };
@@ -59,11 +59,24 @@ function reportError(error){
   console.error(error);
   toast(error.message||String(error),true);
 }
+function haltSimulation(error){
+  state.failed=true;
+  state.needsRender=false;
+  setPlaying(false);
+  $('play-toggle').disabled=true;
+  $('step-world').disabled=true;
+  $('health-status').textContent='Halted · restart or restore a checkpoint';
+  return new Error((error.message||String(error))+' Restart from seed or restore a checkpoint before continuing.',{cause:error});
+}
+function advanceWorld(world,count){
+  try{world.step(count);}
+  catch(error){throw world===state.world?haltSimulation(error):error;}
+}
 function setPlaying(value){
-  state.playing=!!value;
+  state.playing=!!value&&!state.failed;
   $('play-toggle').innerHTML=icon(state.playing?'pause':'play');
   $('play-toggle').setAttribute('aria-label',state.playing?'Pause simulation':'Play simulation');
-  $('run-state').textContent=state.loading?'PREPARING':state.playing?'EVOLVING':'PAUSED';
+  $('run-state').textContent=state.failed?'HALTED':state.loading?'PREPARING':state.playing?'EVOLVING':'PAUSED';
   $('run-dot').classList.toggle('paused',!state.playing);
 }
 function setEditing(enabled){
@@ -109,6 +122,9 @@ async function loadWorld(definition,{
   const candidate=checkpoint?restoreWorld(checkpoint):createWorld(validateExperiment(definition));
   const token=++state.loadToken;
   state.world=candidate;
+  state.failed=false;
+  $('play-toggle').disabled=false;
+  $('step-world').disabled=false;
   state.loading=true;
   state.skipWarm=false;
   state.dirty=!!checkpoint;
@@ -143,7 +159,7 @@ async function loadWorld(definition,{
     while(candidate.tick<target&&token===state.loadToken&&!state.skipWarm){
       const began=performance.now();
       do{
-        candidate.step(1);
+        advanceWorld(candidate,1);
         if(candidate.tick>=state.nextSample){
           sample('interval');
           state.nextSample=candidate.tick+state.sampleEvery;
@@ -163,7 +179,7 @@ async function loadWorld(definition,{
       $('loading-overlay').hidden=true;
       setEditing(true);
       setPlaying(false);
-      $('health-status').textContent='Simulation halted: '+error.message;
+      if(!state.failed)error=haltSimulation(error);
     }
     throw error;
   }
@@ -381,7 +397,7 @@ function frame(now){
     if(state.world&&state.playing&&!state.loading&&!document.hidden){
       const start=performance.now(),limit=Number($('speed-select').value);
       for(let i=0;i<limit;i++){
-        state.world.step(1);
+        advanceWorld(state.world,1);
         throughputTicks++;
         if(state.world.tick>=state.nextSample){
           sample();
@@ -399,9 +415,7 @@ function frame(now){
     }
   }
   catch(error){
-    setPlaying(false);
-    $('health-status').textContent='Simulation halted';
-    reportError(error);
+    reportError(state.failed?error:haltSimulation(error));
   }
   requestAnimationFrame(frame);
 }
@@ -423,7 +437,8 @@ function renderAtlas(){
       card.className='atlas-card';
       card.dataset.id=d.id;
       card.setAttribute('aria-label',`Load ${d.name}, ${meta.name}`);
-      card.innerHTML=`<img src="atlas/thumbnails/${encodeURIComponent(d.id)}.png" alt="" loading="lazy"><span class="atlas-card-copy"><span class="atlas-card-name">${esc(d.name)}</span><span class="atlas-card-meta">${d.width} × ${d.height} · ${Number(d.steps||0).toLocaleString()} ticks</span><span class="atlas-card-tag">${esc((d.tags||[]).slice(0,2).join(' / '))}</span></span>`;
+      const thumbnail=globalThis.__MICROCOSM_OFFLINE__?.thumbnails?.[d.id]||`atlas/thumbnails/${encodeURIComponent(d.id)}.png`;
+      card.innerHTML=`<img src="${esc(thumbnail)}" alt="" loading="lazy"><span class="atlas-card-copy"><span class="atlas-card-name">${esc(d.name)}</span><span class="atlas-card-meta">${d.width} × ${d.height} · ${Number(d.steps||0).toLocaleString()} ticks</span><span class="atlas-card-tag">${esc((d.tags||[]).slice(0,2).join(' / '))}</span></span>`;
       card.querySelector('img').addEventListener('error',event=>{
         const fallback=document.createElement('span');
         fallback.className='atlas-thumbnail-fallback';
@@ -601,8 +616,9 @@ function startDiscovery(event){
   if(state.discoveryRunning)return;
   if(!('Worker'in window))throw new Error('This browser cannot run module workers. Use the headless discovery command instead.');
   state.worker?.terminate();
-  state.worker=new Worker(new URL('./discovery-worker.mjs',import.meta.url),{
-    type:'module'
+  const workerURL=globalThis.__MICROCOSM_OFFLINE__?.workerURL||new URL('./discovery-worker.mjs',import.meta.url);
+  state.worker=new Worker(workerURL,{
+    type:globalThis.__MICROCOSM_OFFLINE__?.workerType||'module'
   });
   const family=$('discovery-family').value,size=Number($('discovery-size').value),seed=Number($('discovery-seed').value);
   const config={
@@ -678,9 +694,9 @@ function bind(){
     if(!state.loading)setPlaying(!state.playing);
   });
   $('step-world').addEventListener('click',safe(()=>{
-    if(state.loading)return;
+    if(state.loading||state.failed)return;
     setPlaying(false);
-    state.world.step(1);
+    advanceWorld(state.world,1);
     state.needsRender=true;
     sample('single-step');
     state.nextSample=state.world.tick+state.sampleEvery;
@@ -913,9 +929,12 @@ async function init(){
   bind();
   requestAnimationFrame(frame);
   try{
-    const response=await fetch(new URL('../../atlas/index.json',import.meta.url));
-    if(!response.ok)throw new Error(`Atlas request returned ${response.status}`);
-    const atlas=await response.json();
+    let atlas=globalThis.__MICROCOSM_OFFLINE__?.atlas;
+    if(!atlas){
+      const response=await fetch(new URL('../../atlas/index.json',import.meta.url));
+      if(!response.ok)throw new Error(`Atlas request returned ${response.status}`);
+      atlas=await response.json();
+    }
     if(!Array.isArray(atlas))throw new Error('Atlas index must be an array.');
     state.atlas=atlas.map(validateExperiment);
   }

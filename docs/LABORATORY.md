@@ -1,12 +1,12 @@
 # Using the MICROCOSM laboratory
 
-The browser instrument and the command-line laboratory run the same CPU engine. Start with `npm start`, then open the printed local URL. No graphics API, account, remote service or runtime package download is required.
+The browser instrument and the command-line laboratory run the same CPU engine. Open the built `MICROCOSM.html` directly, or start the source checkout with `npm start` and open the printed local URL. GPU compute support, an account, a remote service and runtime package downloads are unnecessary. The standalone file also includes the complete Atlas and discovery worker.
 
 ## Observe a specimen
 
 The Atlas opens each specimen by constructing its saved definition and advancing to its recorded observation tick. The progress overlay is the actual computation, not a video download. **Start observing now** interrupts that advance at the current tick. The Atlas images are generated from the same saved definitions and observation times.
 
-Pause freezes semantic time. **Single step** advances exactly one tick. Speed requests 1–32 ticks per animation frame; an adaptive time budget reduces the number performed per frame when necessary without changing any numerical time step. A hidden browser tab stops interactive advancement. None of these display choices changes a seeded trajectory at a given tick.
+Pause freezes semantic time. **Single step** advances exactly one tick. Speed requests 1–32 ticks per animation frame; an adaptive time budget reduces the number performed per frame when necessary without changing any numerical time step. A hidden browser tab stops interactive advancement. None of these display choices changes a seeded trajectory at a given tick. Where a family exposes `dt`, editing it changes future integration increments. The interface reports integer semantic ticks and throughput, not an accumulated model clock; it does not preserve a complete parameter-edit history. Exact checkpoints preserve the resulting state.
 
 **Restart from seed** returns to tick zero using the loaded source definition and its original parameters. The Atlas card instead reproduces the source's curated observation tick. A changed live parameter does not silently rewrite the original definition.
 
@@ -18,7 +18,7 @@ The upper-right expansion button enters observation mode. Escape restores the su
 
 **Paint** sets the selected field locally to a specified value, with a radius in cells. **Erase** sets it to zero. Some kernels maintain their own invariants: Gray–Scott activator painting adjusts substrate, Barkley activation resets recovery, and Lenia's potential is derived and read-only. Paint mass instead of potential. **Mutate 10%** begins a new seeded experiment with bounded rule mutations and parent provenance. **Restore values** restores original parameters while retaining the current field.
 
-**New world** selects family, rectangular dimensions, initialization, boundary and explicit seed. Small domains make exploration more responsive. A large Lenia radius costs substantially more per tick than a local cellular rule; the interface cannot preempt a single expensive tick.
+**New world** selects family, rectangular dimensions, initialization, boundary and explicit seed. Small domains make exploration more responsive. A large Lenia radius costs substantially more per tick than a local cellular rule; the interface cannot preempt a single expensive tick. If an update fails, Play and Step are disabled with a persistent halt notice. Restart from seed, load another specimen, or restore a checkpoint before continuing: an interrupted numerical tick may have partially changed state.
 
 ## Measure, compare and retain
 

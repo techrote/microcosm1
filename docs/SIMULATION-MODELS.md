@@ -22,7 +22,7 @@ Each world has an integer width and height, a boundary mode, a uint32 seed, type
 
 The seed initializes Mulberry32. Its uint32 state advances explicitly and is saved with checkpoints. Two runs on the same implementation and JavaScript backend with identical inputs and the same sequence of steps and interventions must give identical evolving fields, agent arrays, RNG states and fingerprints. Batching `step(30)` is equivalent to thirty calls to `step()`.
 
-A semantic tick is one cellular generation or one agent movement / field update. Gray–Scott, Barkley and continuous cellular matter additionally have an explicit `dt` parameter: model time advances by `dt` per tick. Chemistry and Barkley subdivide this interval using parameter-derived internal steps; subdivision does not depend on machine speed. In the hybrid model, one tick is one agent update followed by one chemical interval, so changing chemical `dt` changes the relative timescales of agents and chemistry.
+A semantic tick is one cellular generation or one agent movement / field update. Gray–Scott, Barkley and continuous cellular matter additionally have an explicit `dt` parameter: model time advances by `dt` per tick. Chemistry and Barkley subdivide this interval using parameter-derived internal steps; subdivision does not depend on machine speed. In the hybrid model, one tick is one agent update followed by one chemical interval, so changing chemical `dt` changes the relative timescales of agents and chemistry. The saved state records the semantic tick and current parameters, not a cumulative integral of past time-step values. Multiplying `tick` by the current `dt` reconstructs elapsed model time only when `dt` has remained constant. Exact continuation after a time-step edit is supported; reconstruction of the earlier edit history is not.
 
 ### Boundaries
 
@@ -32,9 +32,11 @@ Changing dimensions changes the domain and the number of lattice sites. It does 
 
 ### Bounds and failure behaviour
 
-Definitions allow 16–512 cells per dimension, at most 32,768 agents, and kernel radii of 3–12 cells. A single `step(count)` accepts at most 1,000,000 ticks; interactive and search callers apply smaller scheduling budgets. Definitions and metadata are limited to 1 MB. Parameters must be finite, typed numbers within the ranges in `FAMILIES`; integer-valued rules, populations and neighbourhood radii are checked as integers. Unknown family identifiers, parameter names, schema versions, engine versions, channels and initialization names are rejected.
+Definitions allow 16–512 cells per dimension, at most 32,768 agents, and kernel radii of 3–12 cells. A single `step(count)` accepts at most 1,000,000 ticks; interactive and search callers apply smaller scheduling budgets. Serialized definitions and their metadata are limited to 1,000,000 JavaScript string code units. The guard checks `JSON.stringify(...).length`, not UTF-8 byte length; checkpoint field arrays have separate dimensional and population bounds. Parameters must be finite, typed numbers within the ranges in `FAMILIES`; integer-valued rules, populations and neighbourhood radii are checked as integers. Unknown family identifiers, parameter names, schema versions, engine versions, channels and initialization names are rejected.
 
 Chemical states outside `[0,4]`, or nonfinite updates, fail the world with a descriptive error. Negative chemical values within `1e-6` of zero are rounded to zero only as a numerical tolerance. Barkley similarly guards its invariant unit square. Trail fields and continuous cellular mass have model-specific unit bounds. Search owns candidate isolation: an individual failure must be recorded and must not invalidate a whole campaign. Resource bounds and numerical checks contain computation; they do not prove all dynamical systems are stable for arbitrary time.
+
+The Gray–Scott subdivision rule depends on parameters rather than the evolving maximum concentration and is not a general stability certificate for every imported state in `[0,4]`. A bounded, structurally valid checkpoint can still fail its next numerical step. A failed tick is not transactional: earlier internal substeps, agent moves or field updates can already have occurred before a guard throws, even though the semantic tick has not incremented. Discard that failed candidate or restore a previously valid checkpoint rather than interpreting its partially advanced state as a completed tick.
 
 ## Gray–Scott chemistry
 
@@ -91,7 +93,7 @@ This implementation uses simultaneous explicit Euler updates, not Barkley's fast
 h_{\max}=\min\left(\frac{0.2}{4D/dx^2},\frac{0.2\epsilon}{1+(1+b)/a}\right).
 \]
 
-The actual step is `dt/ceil(dt/hmax)`. This deliberately conservative bound resolves the fast reaction and limits diffusion stiffness within the supported parameter range. Values are guarded against leaving the unit square, with only floating-point-sized boundary corrections. The code does not suppress small positive excitation values.
+The actual step is `dt/ceil(dt/hmax)`. This deliberately conservative rule limits internal steps relative to the fast reaction timescale and diffusion coefficient. It does not estimate truncation error or establish that a wave front is spatially resolved at the selected `dx`; convergence requires a separate mesh/time-refinement study. Values are guarded against leaving the unit square, with only floating-point-sized boundary corrections. The code does not suppress small positive excitation values.
 
 The default `spiral` initialization intersects an excited half-plane with a refractory half-plane. It seeds broken wave fronts rather than prescribing the later spirals. Wave, ring, scattered excitation and random excitation/recovery initializations are also available. The observations are computational excitable waves; no cardiac or chemical experimental calibration is implied.
 
@@ -128,7 +130,18 @@ U=K*A,\qquad G(U)=2\exp\left[-\frac{(U-\mu)^2}{2\sigma^2}\right]-1,
 \qquad A_{t+dt}=\operatorname{clip}_{[0,1]}(A_t+dtG(U_t)).
 \]
 
-Clipping is part of this cellular rule, unlike emergency numeric clipping. `mu` selects the preferred local potential, and `sigma` sets its tolerance. The `potential` channel records the convolution used for the most recent update, so after stepping it describes the field that produced the current mass. It is recalculated immediately after painting mass or changing the kernel. Potential is an explanatory derived channel and is not paintable.
+Clipping is part of this cellular rule, unlike emergency numeric clipping. `mu` selects the preferred local potential, and `sigma` sets its tolerance. The `potential` channel has precise operation-dependent timing:
+
+| Most recent operation | Mass channel | Stored potential channel |
+|---|---|---|
+| Fresh initialization | Initial mass `A0` | `K * A0` |
+| An ordinary step from tick `n` to `n+1` | Updated mass `A[n+1]` | `K * A[n]`, the convolution that caused that update |
+| Paint mass at the current tick | Intervened current mass | Convolution recomputed from that intervened mass |
+| Edit `radius`, `kernelPeak` or `kernelWidth` | Unchanged current mass | Current mass convolved with the newly rebuilt kernel |
+| Edit only `mu`, `sigma` or `dt` | Unchanged current mass | Previously stored potential, without recomputation |
+| Restore a checkpoint | Saved mass | Exactly the saved potential, without recomputation |
+
+Consequently, after an ordinary step, displaying potential beside mass compares the cause of the last growth update with its result. It is generally not the convolution of the currently displayed mass. Potential is an explanatory derived channel and is not paintable. It is saved and hashed so checkpoint continuation preserves the observable diagnostic state as well as the autonomous variables. Import checks its shape, range and finite values, not mathematical consistency with the current mass. A changed or refreshed potential alone cannot alter future mass: the next ordinary step recomputes the potential before evaluating growth.
 
 The default noise seed can produce separated cellular morphology. Droplet, central blob, ring and lattice seeds explore localized matter. MICROCOSM does not import a canonical Orbium template, and its single-ring implementation is not the full multi-kernel / multi-channel Lenia system. Persistent islands or changing cellular shapes are not automatically locomoting organisms. The current evidence does not establish self-replication or biological life.
 
@@ -138,7 +151,7 @@ Direct convolution costs `O(width*height*radius²)`. Kernel radius therefore has
 
 The design is inspired by [Jones, *Characteristics of Pattern Formation and Evolution in Approximations of Physarum Transport Networks* (2010)](https://doi.org/10.1162/artl.2010.16.2.16202) and [Jones, *The Emergence and Dynamical Evolution of Complex Transport Networks from Simple Low-Level Behaviours*](https://arxiv.org/abs/1503.06579). It is a simplified computational agent/field model, with explicit differences from the biological organism and the original occupancy-exclusion implementation.
 
-Agents have continuous `(x,y)` positions and heading `theta`. Each samples the old trail at three nearest lattice sites: forward and at `±sensorAngle`, all at `sensorDistance`. If forward is weaker than both side sensors, a seeded random choice turns left or right. Otherwise the stronger side wins when it exceeds forward. If forward is maximal, heading is retained. Seeded angular wander is then added, and the agent moves by `speed` cells. Multiple agents may occupy the same cell; there is no collision/exclusion rule, birth, death or variable population ecology.
+Agents have continuous `(x,y)` positions and heading `theta`. Each samples the old trail in three containing lattice cells: forward and at `±sensorAngle`, all at `sensorDistance`. Projected continuous sensor coordinates are converted with `floor` and then mapped through the boundary rule; there is no bilinear interpolation or rounding to the nearest integer lattice coordinate. If forward is weaker than both side sensors, a seeded random choice turns left or right. Otherwise the stronger side wins when it exceeds forward. If forward is maximal, heading is retained. Seeded angular wander is then added, and the agent moves by `speed` cells. Multiple agents may occupy the same cell; there is no collision/exclusion rule, birth, death or variable population ecology.
 
 All agents sense the same old field. They accumulate an integer deposit count `C` by destination, so later agents cannot see earlier agents' deposits in the same tick. The old trail first diffuses with the isotropic nine-point stencil and evaporates:
 
@@ -196,7 +209,7 @@ Three coefficients isolate the mechanisms. Setting `chemicalDeposit=0` and `trai
 
 ## Checkpoints and fingerprints
 
-An experiment definition is a reproducible recipe for tick zero. A checkpoint is a versioned state for continuing a particular experiment after arbitrary evolution and intervention. It contains the source definition, current parameters, semantic tick, RNG state, every scalar field and all agent arrays. Scratch buffers and lookup tables are reconstructed; they do not contain independent evolving state. Cyclic integer states are reconstructed exactly from their validated normalized phase values. No external random state or rendering state is required.
+An experiment definition is a reproducible recipe for tick zero. A checkpoint is a versioned state for continuing a particular experiment after arbitrary evolution and intervention. It contains the source definition, current parameters, semantic tick, RNG state, every scalar field and all agent arrays. The source definition remains the tick-zero recipe; current parameter values are stored separately. A checkpoint preserves the result of interactions and the state needed for exact continuation, but not a timestamped event log that can reconstruct every earlier brush stroke or parameter edit. Scratch buffers and lookup tables are reconstructed; they do not contain independent evolving state. Cyclic integer states are reconstructed exactly from their validated normalized phase values. No external random state or rendering state is required.
 
 Checkpoint import validates channel sets, exact array lengths, finite values, state ranges, integer phases, agent coordinate ranges and population consistency before continuation. JSON number roundtrips retain Float32 values exactly. Engine versions are checked strictly: incompatible numerical changes should receive a new engine version or an explicit migration, not silently replay an old file with different equations.
 

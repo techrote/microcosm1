@@ -4,7 +4,9 @@ This guide starts with the delivered laboratory and progressively tests interact
 
 ## Launch
 
-From the source checkout, install Node.js 22 or newer and run:
+**Ready-to-run instrument:** open [distribution/MICROCOSM.html](../distribution/MICROCOSM.html) from your downloaded repository in Chromium or Firefox. If browsing GitHub, save the raw HTML file first. It contains the complete instrument, 32 Atlas specimens and offline discovery worker. No terminal, Node.js installation or network connection is required. Export files you want to keep before closing the page.
+
+**Source checkout:** install Node.js 22 or newer and run:
 
 ```sh
 npm ci --ignore-scripts
@@ -13,7 +15,7 @@ npm start
 
 Open **http://127.0.0.1:4173** in Firefox or Chromium. Keep the terminal open. A browser tab does not require a GPU compute API. An ordinary Canvas display presents the CPU simulation fields.
 
-For the built evaluation folder, run `node launch.mjs` or use `Start-MICROCOSM.cmd` on Windows. The launch message prints the address. If port 4173 is occupied, start the source server with `npm start -- --port 4180`.
+For optional HTTP serving of the built evaluation folder, run `node launch.mjs` or use `Start-MICROCOSM.cmd` on Windows; this route requires Node.js. The launch message prints the address. If port 4173 is occupied, start the source server with `npm start -- --port 4180`.
 
 ## Five-minute tour: different kinds of matter
 

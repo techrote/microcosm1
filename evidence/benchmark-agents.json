@@ -1,6 +1,6 @@
 {
   "environment": {
-    "timestamp": "2026-12-01T00:49:08.045Z",
+    "timestamp": "2026-12-01T01:12:57.288Z",
     "engineVersion": "0.1.0",
     "node": "v24.22.3",
     "platform": "linux",
@@ -16,16 +16,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 250,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 27.054056000000003,
-      "stepsPerSecond": 3696.303430435717,
-      "cellUpdatesPerSecond": 60560235.40425879,
-      "hash": "d8e424a57eb0c90b",
+      "warmupTicks": 50,
+      "medianMs": 74.531766,
+      "medianCpuMs": 71.744,
+      "stepsPerSecond": 2012.5646828226234,
+      "stepsPerCpuSecond": 2090.7671721677075,
+      "cellUpdatesPerSecond": 32973859.76336586,
+      "hash": "927160a712ec59f1",
       "samplesMs": [
-        21.369529999999997,
-        27.054056000000003,
-        33.28731499999999
+        46.43212,
+        74.531766,
+        79.65587599999998
+      ],
+      "cpuSamplesMs": [
+        47.778,
+        71.744,
+        76.395
       ]
     },
     {
@@ -33,16 +41,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 1000,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 47.119264999999984,
-      "stepsPerSecond": 2122.27419082195,
-      "cellUpdatesPerSecond": 34771340.34242683,
-      "hash": "81ab50e3c4eca6ff",
+      "warmupTicks": 50,
+      "medianMs": 69.08232599999997,
+      "medianCpuMs": 69.005,
+      "stepsPerSecond": 2171.322372671703,
+      "stepsPerCpuSecond": 2173.7555249619595,
+      "cellUpdatesPerSecond": 35574945.75385318,
+      "hash": "4b856a467a558552",
       "samplesMs": [
-        45.170619999999985,
-        47.119264999999984,
-        55.65278999999998
+        67.56932600000005,
+        69.08232599999997,
+        70.56771400000002
+      ],
+      "cpuSamplesMs": [
+        67.577,
+        69.005,
+        70.52
       ]
     },
     {
@@ -50,16 +66,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 5000,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 280.57639299999994,
-      "stepsPerSecond": 356.40917231407997,
-      "cellUpdatesPerSecond": 5839407.879193886,
-      "hash": "02a5c12e31dce577",
+      "warmupTicks": 50,
+      "medianMs": 253.638146,
+      "medianCpuMs": 253.024,
+      "stepsPerSecond": 591.3936935968615,
+      "stepsPerCpuSecond": 592.8291387378273,
+      "cellUpdatesPerSecond": 9689394.275890978,
+      "hash": "81de9d0f231184ec",
       "samplesMs": [
-        223.8459429999998,
-        280.57639299999994,
-        350.22595
+        252.954293,
+        253.638146,
+        332.35764300000005
+      ],
+      "cpuSamplesMs": [
+        252.619,
+        253.024,
+        332.047
       ]
     },
     {
@@ -67,16 +91,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 15000,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 587.962708,
-      "stepsPerSecond": 170.0788139100822,
-      "cellUpdatesPerSecond": 2786571.287102787,
-      "hash": "cc2c112666b8b4e7",
+      "warmupTicks": 50,
+      "medianMs": 784.9538109999999,
+      "medianCpuMs": 780.17,
+      "stepsPerSecond": 191.09404642408956,
+      "stepsPerCpuSecond": 192.26578822564315,
+      "cellUpdatesPerSecond": 3130884.8566122833,
+      "hash": "d065f71655959928",
       "samplesMs": [
-        505.3208400000003,
-        587.962708,
-        858.121365
+        773.187422,
+        784.9538109999999,
+        893.1830609999997
+      ],
+      "cpuSamplesMs": [
+        757.855,
+        780.17,
+        888.006
       ]
     },
     {
@@ -84,16 +116,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 32768,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 2935.066025,
-      "stepsPerSecond": 34.070783808006496,
-      "cellUpdatesPerSecond": 558215.7219103784,
-      "hash": "ac02e12b483e1e72",
+      "warmupTicks": 50,
+      "medianMs": 1672.6287279999997,
+      "medianCpuMs": 1658.393,
+      "stepsPerSecond": 89.6791962788768,
+      "stepsPerCpuSecond": 90.44900696035258,
+      "cellUpdatesPerSecond": 1469303.9518331175,
+      "hash": "63fc31196e39feea",
       "samplesMs": [
-        1795.915911,
-        2935.066025,
-        2991.178855000001
+        1543.0352670000002,
+        1672.6287279999997,
+        1735.668189
+      ],
+      "cpuSamplesMs": [
+        1539.359,
+        1658.393,
+        1727.618
       ]
     },
     {
@@ -101,16 +141,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 250,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 173.68332499999997,
-      "stepsPerSecond": 575.7605112638189,
-      "cellUpdatesPerSecond": 9433260.216546409,
-      "hash": "8719dd56f791dfa5",
+      "warmupTicks": 50,
+      "medianMs": 248.83019100000092,
+      "medianCpuMs": 245.633,
+      "stepsPerSecond": 602.8207405105413,
+      "stepsPerCpuSecond": 610.6671334877642,
+      "cellUpdatesPerSecond": 9876615.01252471,
+      "hash": "bb806862595afe33",
       "samplesMs": [
-        158.7489569999998,
-        173.68332499999997,
-        192.83904999999868
+        240.99925199999961,
+        248.83019100000092,
+        268.42949600000065
+      ],
+      "cpuSamplesMs": [
+        241.535,
+        245.633,
+        268.23
       ]
     },
     {
@@ -118,16 +166,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 1000,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 270.70808300000135,
-      "stepsPerSecond": 369.40160371938174,
-      "cellUpdatesPerSecond": 6052275.87533835,
-      "hash": "034fbb7ac1c6b79e",
+      "warmupTicks": 50,
+      "medianMs": 371.116023999999,
+      "medianCpuMs": 370.907,
+      "stepsPerSecond": 404.18626601798366,
+      "stepsPerCpuSecond": 404.4140444909371,
+      "cellUpdatesPerSecond": 6622187.782438644,
+      "hash": "ca4b810f4f962df0",
       "samplesMs": [
-        232.71349399999963,
-        270.70808300000135,
-        285.6166859999994
+        347.98591900000065,
+        371.116023999999,
+        382.6151719999998
+      ],
+      "cpuSamplesMs": [
+        347.791,
+        370.907,
+        382.382
       ]
     },
     {
@@ -135,16 +191,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 5000,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 550.9337749999995,
-      "stepsPerSecond": 181.51001905809838,
-      "cellUpdatesPerSecond": 2973860.152247884,
-      "hash": "0ceabdd558c65ec3",
+      "warmupTicks": 50,
+      "medianMs": 577.6664209999999,
+      "medianCpuMs": 577.195,
+      "stepsPerSecond": 259.66543068287507,
+      "stepsPerCpuSecond": 259.87751106645067,
+      "cellUpdatesPerSecond": 4254358.416308225,
+      "hash": "0e6e35d9701de0bb",
       "samplesMs": [
-        343.9417680000006,
-        550.9337749999995,
-        740.0577580000008
+        504.12238100000104,
+        577.6664209999999,
+        716.7337160000006
+      ],
+      "cpuSamplesMs": [
+        503.773,
+        577.195,
+        716.178
       ]
     },
     {
@@ -152,16 +216,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 15000,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 1291.1489110000002,
-      "stepsPerSecond": 77.45040029701111,
-      "cellUpdatesPerSecond": 1268947.35846623,
-      "hash": "ad154862e6e51352",
+      "warmupTicks": 50,
+      "medianMs": 1068.2017210000013,
+      "medianCpuMs": 1067.319,
+      "stepsPerSecond": 140.4229154953775,
+      "stepsPerCpuSecond": 140.5390515862643,
+      "cellUpdatesPerSecond": 2300689.047476265,
+      "hash": "30fa52e05cca3d02",
       "samplesMs": [
-        737.711378,
-        1291.1489110000002,
-        1480.6623219999983
+        1025.7323529999994,
+        1068.2017210000013,
+        1201.409263999998
+      ],
+      "cpuSamplesMs": [
+        1024.951,
+        1067.319,
+        1200.202
       ]
     },
     {
@@ -169,16 +241,24 @@
       "width": 128,
       "height": 128,
       "agentCount": 32768,
-      "steps": 100,
+      "steps": 150,
       "repeat": 3,
-      "medianMs": 3482.4321549999986,
-      "stepsPerSecond": 28.71556301719252,
-      "cellUpdatesPerSecond": 470475.78447368223,
-      "hash": "efedb49f7c351cd2",
+      "warmupTicks": 50,
+      "medianMs": 2341.452255,
+      "medianCpuMs": 2340.475,
+      "stepsPerSecond": 64.06280532933609,
+      "stepsPerCpuSecond": 64.08955447078051,
+      "cellUpdatesPerSecond": 1049605.0025158424,
+      "hash": "f70651e1d2814636",
       "samplesMs": [
-        2292.6756870000027,
-        3482.4321549999986,
-        4160.698364999997
+        2162.0102899999983,
+        2341.452255,
+        2366.7237819999973
+      ],
+      "cpuSamplesMs": [
+        2161.33,
+        2340.475,
+        2366.235
       ]
     }
   ]

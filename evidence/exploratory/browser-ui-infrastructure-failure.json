@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-01T01:15:08.459Z",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "sourceDirty": true,
+  "status": "fail",
+  "checks": [],
+  "errors": [],
+  "expectedErrors": [],
+  "skipped": [],
+  "browsers": {
+    "chromium": "141.0.7390.37"
+  },
+  "failure": "page.waitForFunction: Target crashed \n    at /workspace/scratch/4ce76c28547e/microcosm1/tools/browser-qualify.mjs:43:14",
+  "finishedAt": "2026-12-01T01:15:09.154Z"
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "node": "v24.22.3",
+  "platform": "linux",
+  "architecture": "x64",
+  "sourceCommit": "6efcfa57afad19ae82604fd0e0d84adf73c596c4",
+  "sourceDirty": true,
+  "chromiumArguments": [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu"
+  ],
+  "browsers": {
+    "chromium": "141.0.7390.37",
+    "firefox": "142.0.1"
+  },
+  "atlasCount": 32,
+  "discoveryCards": 6,
+  "status": "pass",
+  "qualificationMode": "aggregate-of-separate-browser-sessions",
+  "startedAt": "2026-12-01T01:15:49.491Z",
+  "finishedAt": "2026-12-01T01:18:17.780Z",
+  "checks": [
+    {
+      "name": "Atlas and real simulation rendering",
+      "passed": true
+    },
+    {
+      "name": "Paused single step advances exactly one tick",
+      "passed": true
+    },
+    {
+      "name": "Exact checkpoint export captures the displayed tick",
+      "passed": true
+    },
+    {
+      "name": "Live rule change and field painting alter evolving state",
+      "passed": true
+    },
+    {
+      "name": "Checkpoint import exactly restores complete state fingerprint",
+      "passed": true
+    },
+    {
+      "name": "Rejected malformed import preserves existing world",
+      "passed": true
+    },
+    {
+      "name": "Failed numerical update blocks continuation until reset or checkpoint restoration",
+      "passed": true
+    },
+    {
+      "name": "In-memory checkpoint restores state after temporal branching",
+      "passed": true
+    },
+    {
+      "name": "Pinned comparison and point probe",
+      "passed": true
+    },
+    {
+      "name": "Measurement CSV exports numerical rows and explicit activity lag",
+      "passed": true
+    },
+    {
+      "name": "PNG download preserves native field dimensions",
+      "passed": true
+    },
+    {
+      "name": "New-world creation and Life birth/survival rule editing",
+      "passed": true
+    },
+    {
+      "name": "Worker search evaluates candidates and renders retained worlds",
+      "passed": true
+    },
+    {
+      "name": "Campaign export preserves evaluated and retained candidates",
+      "passed": true
+    },
+    {
+      "name": "Campaign cancellation preserves exportable partial report",
+      "passed": true
+    },
+    {
+      "name": "390px responsive layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Firefox startup, CPU rendering and exact single step",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone file opens offline and decodes every embedded Atlas image",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone checkpoint export/import restores exact fingerprint",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone worker completes a real discovery campaign",
+      "passed": true
+    },
+    {
+      "name": "chromium standalone uses no HTTP requests and emits no browser errors",
+      "passed": true
+    },
+    {
+      "name": "firefox standalone file opens offline and decodes every embedded Atlas image",
+      "passed": true
+    },
+    {
+      "name": "firefox standalone checkpoint export/import restores exact fingerprint",
+      "passed": true
+    },
+    {
+      "name": "firefox standalone worker completes a real discovery campaign",
+      "passed": true
+    },
+    {
+      "name": "firefox standalone uses no HTTP requests and emits no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "expectedErrors": [
+    "Error: Unsupported schema version. This laboratory reads version 1.\n    at parseImport (http://127.0.0.1:4284/src/ui/helpers.mjs:7:399)\n    at http://127.0.0.1:4284/src/ui/app.mjs:780:17",
+    "Error: Qualification: simulated numerical update failure Restart from seed or restore a checkpoint before continuing.\n    at haltSimulation (http://127.0.0.1:4284/src/ui/app.mjs:69:10)\n    at advanceWorld (http://127.0.0.1:4284/src/ui/app.mjs:73:42)\n    at http://127.0.0.1:4284/src/ui/app.mjs:699:5\n    at HTMLButtonElement.<anonymous> (http://127.0.0.1:4284/src/ui/app.mjs:50:20)"
+  ],
+  "skipped": [],
+  "note": "All 25 listed checks passed across the two recorded sessions. The first session completed 17 served-application checks and four Chromium standalone checks, then reported Target crashed during Firefox standalone startup. The identical standalone artifact subsequently passed all four checks in an isolated Firefox process with networking disabled. Intermittent browser-process failures occurred in the shared cloud environment; their exact cause is unproven. Raw failed reports are retained. This report does not claim one uninterrupted full run.",
+  "sessions": [
+    {
+      "report": "exploratory/browser-ui-partial-21checks.json",
+      "recordedStatus": "fail",
+      "completedChecks": 21,
+      "remainingStage": "Firefox standalone startup",
+      "failure": "page.waitForFunction: Target crashed \n    at qualifyOffline (/workspace/scratch/4ce76c28547e/microcosm1/tools/browser-qualify.mjs:225:16)\n    at async file:///workspace/scratch/4ce76c28547e/microcosm1/tools/browser-qualify.mjs:195:95"
+    },
+    {
+      "report": "offline-firefox-session/browser-ui.json",
+      "recordedStatus": "pass",
+      "completedChecks": 4
+    }
+  ],
+  "infrastructureFailureReports": [
+    "exploratory/browser-ui-infrastructure-failure.json",
+    "exploratory/browser-ui-retry-infrastructure-failure.json"
+  ],
+  "standaloneArtifact": {
+    "file": "distribution/MICROCOSM.html",
+    "bytes": 799449,
+    "sha256": "aa7c70680b1b8df4daa2fe7a267076602e6044e85ebe5ccb2ff0e52267c5c617",
+    "sameBytesAsChromiumStagingArtifact": true
+  },
+  "testedModuleSha256": {
+    "src/discovery/index.mjs": "32202aeda3767b8f1021260ec2fff04e6c2bafd07460330d3d3bf4e4c6016db8",
+    "src/discovery/metrics.mjs": "a19c435ebf2ff38b4c107b7f0da2a4df4d85949bbe8fb69dbcacd76ef11bfd6e",
+    "src/discovery/random.mjs": "fde26024e9e50fd655848e984e4e045b983b3441935e07eeb7775316843240bd",
+    "src/discovery/search.mjs": "7f27ad66235bbee517678a7c272ee1c1b09c1fa55f36829dcc9f2d69ca5eaa9b",
+    "src/engine/agents.mjs": "9e7d86135804d189841196afb8700e1b9b346291cbb052570325d631a4b9439e",
+    "src/engine/cellular.mjs": "9a5dc29f6c014e507578fcaf895e2d179b0677c334a59a74e8353a10c84d2e78",
+    "src/engine/chemistry.mjs": "5764ecfcc8b42bf3f987f3907326f972a191a1c3bf156d4b1a07fd71591d28f4",
+    "src/engine/index.mjs": "e617815a67afa89ff9af274b4c6ed1dd10b8c3294315f2a30d3d74ad1dd1f4d1",
+    "src/engine/initialize.mjs": "efdb2e4ab16e3bebf5d62afbc4b68b5ab130b8d5b32909c604cee075f9223975",
+    "src/engine/metadata.mjs": "933af8717879d3b4551cb5111080c4c988dfa24d27414cd8c5137e4a6acd3b80",
+    "src/engine/rng.mjs": "1e88d51b699ae76feb414195e25a9b9a8c40c532c59dd0f4f9b20b98ee2a8be6",
+    "src/engine/schema.mjs": "1e1df7d6413c5d46438547dc3ad888fa676cb97b850d12c1d88920ea57cc8b34",
+    "src/engine/world.mjs": "85d31867e24e011a9482d649ce08541ade0e4b4331dd426458db284c99a39a6c",
+    "src/render/color.mjs": "d4766c5bce8082b6e37a36478696bf239f15cd04104f71354caf6bf98c8ca07d",
+    "src/ui/app.mjs": "e5de9024da760242adc87c4a1f16d17bf1cb82e93a22e6b114cd0d45570e6cc9",
+    "src/ui/charts.mjs": "5382d1a5f4efde5f46be3808a68cd70c9744857819f5011c1339c90307155641",
+    "src/ui/discovery-worker.mjs": "504370d7f9cbebf4314a2fc0906f52c9bab18b7a28dffeef2344b8611fff949f",
+    "src/ui/helpers.mjs": "b8cb149753a4723e0f2968e6ff562ca4e3ecac0b25e34818e9361800d9df8d8d",
+    "src/ui/icons.mjs": "7edffc58209e0ddd35cdc9dbf46e3c58530330ceff2a07c57ce8c1068ccf9c6c",
+    "src/ui/shell.mjs": "59f5e5e02091bc719acb0a8e7814f9fa662973a312eba78e65a7e7c5dc5ef0de"
+  },
+  "offline": [
+    {
+      "browser": "chromium",
+      "version": "141.0.7390.37",
+      "file": "MICROCOSM.html",
+      "httpRequests": [],
+      "errors": [],
+      "atlasImages": 32,
+      "retained": 6,
+      "status": "pass",
+      "packageSha256": "aa7c70680b1b8df4daa2fe7a267076602e6044e85ebe5ccb2ff0e52267c5c617"
+    },
+    {
+      "browser": "firefox",
+      "version": "142.0.1",
+      "file": "MICROCOSM.html",
+      "httpRequests": [],
+      "errors": [],
+      "atlasImages": 32,
+      "retained": 6,
+      "status": "pass",
+      "packageSha256": "aa7c70680b1b8df4daa2fe7a267076602e6044e85ebe5ccb2ff0e52267c5c617"
+    }
+  ]
+}

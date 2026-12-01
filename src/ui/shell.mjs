@@ -406,7 +406,7 @@ export function shell(){return `
 </article>`).join('')}</div>
 <div class="shortcut-grid">${[['Space','Play / pause'],['S','Single tick'],['R','Restart seed'],['B','Paint'],['E','Erase'],['I','Probe'],['H','Pan'],['?','This guide']].map(([k,a])=>`<span>
 <kbd>${k}</kbd>${a}</span>`).join('')}</div>
-<p class="control-note">Mouse wheel zooms. Drag with Pan or middle/right button. Double-click to fit. Traces sample at fixed tick intervals; display timing never changes equations.</p>
+<p class="control-note">Mouse wheel zooms. Drag with Pan or middle/right button. Double-click to fit. Regular traces sample every 32 ticks; manual steps and interventions record their actual intervals. Editing dt changes future increments; the instrument stores ticks, not accumulated model time.</p>
 <div class="modal-footer">
 <span class="control-note">Small worlds reward patient attention.</span>
 <button class="button primary" data-close="help-dialog">Begin observing${icon('arrow')}</button>
