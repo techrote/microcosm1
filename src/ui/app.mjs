@@ -2,7 +2,7 @@ import {
   ENGINE_VERSION,FAMILIES,createExperiment,validateExperiment,createWorld,restoreWorld,parseLifeRule,formatLifeRule
 }
 from '../engine/index.mjs';
-import { createSession, restoreSession, replaySession } from '../engine/continuity.mjs';
+import { createSession, restoreSession, replaySessionAsync } from '../engine/continuity.mjs';
 import { measureRenaissance } from '../engine/renaissance-metrics.mjs';
 import {
   PALETTES,colorize
@@ -73,8 +73,11 @@ function haltSimulation(error){
 function advanceWorld(world,count){
   try{
     if(world===state.world&&state.session){
-      state.session.step(count);
-      if(state.pinned?.sync&&!state.loading){try{state.pinned.session.step(count);}catch(error){state.pinned.sync=false;$('comparison-sync').checked=false;toast('Reference stopped: '+error.message,true);}}
+      const beforeTick=world.tick;
+      try{state.session.step(count);}finally{
+        const advanced=world.tick-beforeTick;
+        if(advanced>0&&state.pinned?.sync&&!state.loading){try{state.pinned.session.step(advanced);}catch(error){state.pinned.sync=false;$('comparison-sync').checked=false;toast('Reference stopped: '+error.message,true);}}
+      }
     }else world.step(count);
   }catch(error){
     if(world!==state.world)throw error;
@@ -132,6 +135,7 @@ async function loadWorld(definition,{
 }){
   const session=checkpoint?.kind==='session'?restoreSession(checkpoint):createSession(checkpoint?restoreWorld(checkpoint):createWorld(validateExperiment(definition)));
   const candidate=session.world;
+  if(state.replayJob)state.replayJob.stop=true;
   const token=++state.loadToken;
   state.world=candidate;
   state.session=session;
@@ -565,18 +569,20 @@ function updateComparison(){
     state.pinned.metrics=measureWorld(reference);
     const c=$('comparison-canvas');c.width=reference.width;c.height=reference.height;
     c.getContext('2d').putImageData(new ImageData(colorize(reference,state.pinned.render),c.width,c.height),0,0);
-    $('comparison-label').textContent=`Reference tick ${reference.tick} · synchronized unedited continuation`;
+    $('comparison-label').textContent=`Reference tick ${reference.tick} · model time ${number(state.pinned.session.elapsedTime,3)} · synchronized continuation`;
   }
-  const a=state.world.field,b=state.pinned.session.world.field;
-  let delta=0;if(a.length===b.length){for(let i=0;i<a.length;i++)delta+=Math.abs(a[i]-b[i]);delta/=a.length;}
-  $('comparison-delta').textContent=a.length===b.length?'Mean absolute field difference '+number(delta,6):'Different grid sizes';
+  const reference=state.pinned.session.world,channel=state.render.channel,a=state.world.fields[channel],b=reference.fields[channel];
+  const comparable=state.world.definition.family===reference.definition.family&&state.world.width===reference.width&&state.world.height===reference.height&&a&&b;
+  let delta=0;if(comparable){for(let i=0;i<a.length;i++)delta+=Math.abs(a[i]-b[i]);delta/=a.length;}
+  $('comparison-delta').textContent=comparable?`Mean absolute ${channel} difference ${number(delta,6)}`:'Field difference requires matching family and grid dimensions';
   const keys=['occupancy','entropy','activity','edgeDensity','components'];
   $('comparison-metrics').innerHTML='<table class="comparison-table"><thead><tr><th>Descriptor</th><th>Reference</th><th>Current</th></tr></thead><tbody>'+keys.map(k=>`<tr><td>${esc(k)}</td><td>${number(state.pinned.metrics[k],k==='components'?0:3)}</td><td>${number(state.metrics[k],k==='components'?0:3)}</td></tr>`).join('')+'</tbody></table>';
 }
 function pinWorld(){
-  const snapshot=currentSnapshot();
+  const document=state.session.document(),snapshot=currentSnapshot();
+  document.checkpoint.definition=snapshot.definition;
   state.pinned={
-    snapshot,session:createSession(restoreWorld(snapshot)),sync:false,render:{...state.render},metrics:{
+    snapshot,session:restoreSession(document),sync:false,render:{...state.render},metrics:{
       ...state.metrics
     },name:$('experiment-name').value,tick:state.world.tick
   };
@@ -586,7 +592,7 @@ function pinWorld(){
   c.width=state.world.width;
   c.height=state.world.height;
   c.getContext('2d').putImageData(new ImageData(colorize(state.world,state.render),c.width,c.height),0,0);
-  $('comparison-label').textContent=`${state.pinned.name} · tick ${state.pinned.tick.toLocaleString()} · fixed reference`;
+  $('comparison-label').textContent=`${state.pinned.name} · tick ${state.pinned.tick.toLocaleString()} · model time ${number(state.pinned.session.elapsedTime,3)} · fixed reference`;
   updateComparison();
   toast('Reference state pinned. It stays fixed while your world evolves.');
 }
@@ -626,6 +632,7 @@ function discoveryDone(){
   $('stop-discovery').hidden=true;
   $('stop-discovery').disabled=false;
   document.querySelectorAll('#discovery-form select,#discovery-form input').forEach(el=>el.disabled=false);
+  $('discovery-objective').disabled=$('discovery-strategy').value!=='map-elites';
 }
 function renderDiscoveryReport(report){
   const retained=report.retained.slice(0,8),results=report.results||[];
@@ -752,6 +759,13 @@ function bind(){
   $('cancel-loading').addEventListener('click',()=>state.skipWarm=true);
   $('new-experiment').addEventListener('click',()=>$('new-dialog').showModal());
   $('open-discovery').addEventListener('click',()=>$('discovery-dialog').showModal());
+  $('discovery-objective').addEventListener('change',()=>{
+    if($('discovery-objective').value==='resource-network'){$('discovery-family').value='foraging-garden';$('discovery-strategy').value='map-elites';}
+  });
+  $('discovery-family').addEventListener('change',()=>{
+    if($('discovery-family').value!=='foraging-garden'&&$('discovery-objective').value==='resource-network')$('discovery-objective').value='dynamic-structure';
+  });
+  $('discovery-strategy').addEventListener('change',()=>{$('discovery-objective').disabled=$('discovery-strategy').value!=='map-elites';});
   $('open-help').addEventListener('click',()=>$('help-dialog').showModal());
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
   document.querySelectorAll('[data-panel]').forEach(tab=>{
@@ -852,15 +866,22 @@ function bind(){
     download(text,slug($('experiment-name').value)+'.session.json');
   }));
   $('rebase-history').addEventListener('click',safe(()=>{state.session.rebaseHistory();updateSessionReadout();toast('New recording begins at the current checkpoint. Model time is preserved.');}));
-  $('verify-history').addEventListener('click',safe(()=>{
-    setPlaying(false);const result=replaySession(state.session.document());toast('Interventions replayed exactly: '+result.hash);
+  $('verify-history').addEventListener('click',safe(async()=>{
+    if(state.replayJob){state.replayJob.stop=true;return;}
+    setPlaying(false);const job={stop:false},document=state.session.document();state.replayJob=job;
+    $('verify-history').textContent='Stop verification';
+    try{
+      const result=await replaySessionAsync(document,{shouldStop:()=>job.stop,onProgress:p=>{$('replay-status').textContent=`Verifying ${p.completed} / ${p.total} ticks · ${p.events} / ${p.totalEvents} interventions`;}});
+      $('replay-status').textContent=result.cancelled?'Verification stopped. Current world and recording are unchanged.':'Exact replay verified: '+result.hash;
+      if(!result.cancelled)toast('Interventions and model time replayed exactly: '+result.hash);
+    }finally{if(state.replayJob===job)state.replayJob=null;$('verify-history').textContent='Verify replay';}
   }));
   $('close-comparison').addEventListener('click',()=>{
     state.pinned=null;
     $('comparison-panel').hidden=true;
   });
   $('restore-comparison').addEventListener('click',safe(()=>loadWorld(null,{
-    checkpoint:state.pinned.snapshot,play:false
+    checkpoint:state.pinned.session.document(),play:false
   })));
   $('clear-probes').addEventListener('click',()=>{
     state.probes=[];

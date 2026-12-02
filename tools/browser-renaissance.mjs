@@ -12,11 +12,11 @@ const out=resolve(process.env.MICROCOSM_RENAISSANCE_OUTPUT||`.browser-renaissanc
 const driver=process.env.MICROCOSM_PLAYWRIGHT_MODULE||'playwright';const playwright=await import(driver.startsWith('/')?pathToFileURL(driver):driver);
 const artifact=resolve(process.env.MICROCOSM_ARTIFACT||'dist/MICROCOSM.html'),bytes=await readFile(artifact);
 const report={schema:'microcosm/browser-renaissance',version:1,browser:name,sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),artifactSHA256:createHash('sha256').update(bytes).digest('hex'),checks:[],errors:[],network:[],status:'running'};
-let browser;const check=(name,data={})=>report.checks.push({name,...data});
+let browser,page;const check=(name,data={})=>report.checks.push({name,...data});
 try{
  const executablePath=process.env[name==='chromium'?'MICROCOSM_CHROMIUM_EXECUTABLE':'MICROCOSM_FIREFOX_EXECUTABLE'];
  browser=await playwright[name].launch({headless:true,...(executablePath?{executablePath}:{}),args:name==='chromium'?['--no-sandbox','--disable-dev-shm-usage']:[]});report.browserVersion=browser.version();
- const context=await browser.newContext({viewport:{width:1440,height:1000},offline:true,acceptDownloads:true});const page=await context.newPage();
+ const context=await browser.newContext({viewport:{width:1440,height:1000},offline:true,acceptDownloads:true});page=await context.newPage();
  page.on('pageerror',e=>report.errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))report.network.push(r.url());});
  await page.goto(pathToFileURL(artifact).href);
  await page.waitForFunction(()=>{if(document.documentElement.dataset.ready==='true'){microcosmLab.setPlaying(false);return true;}},null,{timeout:120000});check('standalone-launch');
@@ -30,12 +30,12 @@ try{
   const continued=await page.evaluate(async checkpoint=>{await microcosmLab.loadWorld(null,{checkpoint,play:false});microcosmLab.step(12);return microcosmLab.world.hash();},result.checkpoint);
   assert.equal(continued,result.future,`${family} exact browser continuation`);check('browser-headless-and-continuation',{family,maxAbs,exactAt64:restoreWorld(result.checkpoint).hash()===expected.hash()});
  }
- await page.click('#new-experiment');await page.selectOption('#new-family','phase-ocean');await page.fill('#new-width','64');await page.fill('#new-height','64');await page.click('#new-form button[type="submit"]');
+ await page.click('#new-experiment');await page.selectOption('#new-family','phase-ocean');await page.selectOption('#new-width','64');await page.selectOption('#new-height','64');await page.click('#new-form button[type="submit"]');
  await page.waitForFunction(()=>microcosmLab.world.definition.family==='phase-ocean'&&!document.querySelector('#loading-overlay:not([hidden])'));
  await page.evaluate(()=>microcosmLab.setPlaying(false));await page.selectOption('#paint-channel','intrinsic');
  const box=await page.locator('#world-canvas').boundingBox();await page.mouse.click(box.x+box.width*.4,box.y+box.height*.45);
  await page.fill('#value-coupling','0.7');await page.locator('#value-coupling').dispatchEvent('change');
- await page.click('#pin-world');await page.check('#comparison-sync');await page.mouse.click(box.x+box.width*.6,box.y+box.height*.5);
+ await page.click('#pin-world');await page.check('#comparison-sync');const pairedBox=await page.locator('#world-canvas').boundingBox();await page.mouse.click(pairedBox.x+pairedBox.width*.6,pairedBox.y+pairedBox.height*.5);
  for(let i=0;i<4;i++)await page.click('#step-world');assert.ok((await page.evaluate(()=>microcosmLab.session.events.length))>=3);
  await page.click('#tab-record');const downloading=page.waitForEvent('download');await page.click('#save-session');const saved=resolve(out,'edited-session.json');await(await downloading).saveAs(saved);
  const sessionDoc=JSON.parse(await readFile(saved,'utf8'));assert.equal(replaySession(sessionDoc).hash,sessionDoc.finalHash);check('real-field-parameter-session-and-comparison',{events:sessionDoc.events.length,clock:sessionDoc.elapsedTime});
@@ -49,5 +49,5 @@ try{
  await page.screenshot({path:resolve(out,'discovery.png'),fullPage:true});await page.click('[data-close="discovery-dialog"]');
  await page.setViewportSize({width:900,height:900});await page.screenshot({path:resolve(out,'compact-layout.png'),fullPage:true});
  assert.equal(report.network.length,0);assert.equal(report.errors.length,0);check('offline-zero-network-and-no-page-errors');report.status='passed';
-}catch(error){report.status='failed';report.failure={message:error.message,stack:error.stack};throw error;}
+}catch(error){report.status='failed';report.failure={message:error.message,stack:error.stack};if(page)try{await page.screenshot({path:resolve(out,'failure.png'),fullPage:true});await writeFile(resolve(out,'failure-dom.html'),await page.content());}catch{}throw error;}
 finally{await browser?.close();await writeFile(resolve(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({status:report.status,browser:name,checks:report.checks.length,output:out}));}

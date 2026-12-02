@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createExperiment, createWorld} from '../src/engine/index.mjs';
-import {createSession, restoreSession, replaySession, SESSION_LIMITS} from '../src/engine/continuity.mjs';
+import {createSession, restoreSession, replaySession, replaySessionAsync, SESSION_LIMITS} from '../src/engine/continuity.mjs';
 const definition = family => createExperiment(family,{width:32,height:32,seed:2718});
 test('guarded sessions preserve every historical trajectory',()=>{
  for(const family of ['gray-scott','barkley','life','cyclic','lenia','physarum','hybrid']){
@@ -43,4 +43,31 @@ test('tampered history time, values and final identity fail verification',()=>{
  let d=s.document();d.events[0].time+=.01;assert.throws(()=>replaySession(d),/model time/);
  d=s.document();d.events[0].value=.1;assert.throws(()=>replaySession(d),/does not reproduce/);
  d=s.document();d.finalHash='incorrect';assert.throws(()=>restoreSession(d),/fingerprint/);
+});
+test('batched painted paths retain every intervention and replay exact derived fields',()=>{
+ const s=createSession(definition('symbiotic-matter'));s.step(3);
+ const points=[{x:4,y:5},{x:6,y:5},{x:8,y:5},{x:10,y:6}];s.paintStroke(points,2,.7,'a');s.step(8);
+ assert.equal(s.events.length,points.length);assert.equal(replaySession(s.document()).hash,s.world.hash());
+ const hash=s.world.hash(),history=s.events.length;
+ assert.throws(()=>s.paintStroke([{x:8,y:8},{x:NaN,y:9}],2,.5,'a'));
+ assert.equal(s.world.hash(),hash);assert.equal(s.events.length,history);
+ s.world.paintBatch=function(){this.fields.a[0]=NaN;throw new Error('partial stroke');};
+ assert.throws(()=>s.paintStroke(points,2,.9,'a'),/partial stroke/);
+ assert.equal(s.world.hash(),hash);assert.equal(s.events.length,history);assert.equal(s.status,'ready');s.step();
+});
+test('bounded async replay matches edited time and is cancellable without changing the source',async()=>{
+ const s=createSession(definition('phase-ocean'));s.step(12);s.setParameter('dt',.12);s.paintStroke([[4,4],[6,5],[8,6]],2,.75,'intrinsic');s.step(21);
+ const doc=s.document(),text=JSON.stringify(doc),progress=[];
+ const result=await replaySessionAsync(doc,{batchTicks:3,yieldControl:async()=>{},onProgress:p=>progress.push(p)});
+ assert.equal(result.hash,replaySession(doc).hash);assert.equal(result.session.elapsedTime,s.elapsedTime);assert.equal(result.cancelled,false);assert.ok(progress.length>10);
+ let stop=false;const partial=await replaySessionAsync(doc,{batchTicks:2,yieldControl:async()=>{},shouldStop:()=>stop,onProgress:p=>{if(p.completed>=8)stop=true;}});
+ assert.equal(partial.cancelled,true);assert.equal(partial.verified,false);assert.ok(partial.session.world.tick<doc.checkpoint.tick);assert.equal(JSON.stringify(doc),text);assert.equal(s.world.hash(),doc.finalHash);
+ await assert.rejects(replaySessionAsync(doc,{batchTicks:0}),/Replay batch ticks/);
+});
+test('discrete state violations are contained instead of accepted as finite fields',()=>{
+ for(const family of ['life','cyclic']){
+  const s=createSession(definition(family)),hash=s.world.hash();
+  s.world.step=function(){this.field[3]=.123456;this.tick++;};
+  assert.throws(()=>s.step(),/restored/);assert.equal(s.world.hash(),hash);assert.equal(s.status,'recovered');
+ }
 });

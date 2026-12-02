@@ -1,15 +1,17 @@
 import fs from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runQualityDiversity, archiveDefinitions } from '../src/discovery/quality-diversity.mjs';
 
 const usage = `MICROCOSM family-stratified quality-diversity search
-  node tools/qd-discover.mjs CONFIG.json OUTPUT.json [--max-evaluations N]
+  node tools/qd-discover.mjs CONFIG.json OUTPUT.json [--max-evaluations N] [--stop-file PATH]
   node tools/qd-discover.mjs --resume CHECKPOINT.json [OUTPUT.json]
   node tools/qd-discover.mjs --export CHECKPOINT.json ATLAS.json
 
 SIGINT/SIGTERM request a bounded stop and save the in-progress candidate.
-Completed candidate boundaries are saved atomically throughout the campaign.
+The optional stop file requests the same bounded stop on any platform.
+Every sixteenth completed candidate is saved atomically during the campaign.
 Both the search RNG and numerical continuations are versioned and reproducible.
 `;
 
@@ -34,13 +36,15 @@ export async function main(args = process.argv.slice(2)) {
   if (!source || !destination) throw new Error('A configuration and output path are required.');
   const maxIndex = args.indexOf('--max-evaluations');
   const maxEvaluations = maxIndex < 0 ? undefined : Number(args[maxIndex + 1]);
+  const stopIndex = args.indexOf('--stop-file'), stopFile = stopIndex < 0 ? null : args[stopIndex + 1];
+  if (stopIndex >= 0 && (!stopFile || stopFile.startsWith('--'))) throw new Error('--stop-file requires a path.');
   const input = JSON.parse(await fs.readFile(source, 'utf8'));
   if (resume && input.schema !== 'microcosm/quality-diversity') throw new Error('Resume needs a quality-diversity checkpoint.');
   let stop = false;
   const requestStop = () => { stop = true; process.stderr.write('Stopping after the current bounded numerical batch…\n'); };
   process.on('SIGINT', requestStop); process.on('SIGTERM', requestStop);
   try {
-    const result = await runQualityDiversity(input, { maxEvaluations, shouldStop: () => stop,
+    const result = await runQualityDiversity(input, { maxEvaluations, checkpointEvery: 16, shouldStop: () => stop || Boolean(stopFile && existsSync(stopFile)),
       onCheckpoint: state => atomicJSON(destination, state),
       onProgress: progress => { if (progress.candidate) process.stderr.write(`${progress.completed}/${progress.total} ${progress.candidate.definition.family} ${progress.candidate.status} ${progress.archiveCells} occupied cells\n`); } });
     await atomicJSON(destination, result);

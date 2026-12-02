@@ -22,10 +22,11 @@ export function discoveryIdentity(value) {
 }
 
 /** Thresholded source connectivity, explicitly a field-graph descriptor. */
-export function measureForagingNetwork(world) {
+export function measureForagingNetwork(world, { wrapEdges = world.definition.boundary === 'wrap' } = {}) {
   if (world.definition.family !== 'foraging-garden') throw new RangeError('A foraging-garden world is required.');
+  if (typeof wrapEdges !== 'boolean') throw new TypeError('wrapEdges must be boolean.');
   const { supply, trail, barrier, activity } = world.fields, width = world.width, height = world.height, count = width * height;
-  const wrap = world.definition.boundary === 'wrap';
+  const wrap = wrapEdges;
   const neighbors = index => {
     const x = index % width, y = Math.floor(index / width), result = [];
     for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
@@ -371,6 +372,7 @@ export function validateQualityDiversityCheckpoint(input) {
 export async function runQualityDiversity(input = {}, hooks = {}) {
   const state = input.schema === SCHEMA ? validateQualityDiversityCheckpoint(input) : createQualityDiversity(input);
   const limit = integer(hooks.maxEvaluations, state.config.candidates, 0, state.config.candidates, 'maxEvaluations');
+  const checkpointEvery = integer(hooks.checkpointEvery, 1, 1, 4096, 'checkpointEvery');
   const startingIndex = state.nextIndex;
   state.status = 'running'; delete state.summary;
   let world = state.pending ? restoreWorld(state.pending.world) : null;
@@ -421,13 +423,31 @@ export async function runQualityDiversity(input = {}, hooks = {}) {
     }
     await hooks.onProgress?.({ completed: state.nextIndex, total: state.config.candidates, pendingTick: state.pending ? world.tick : null,
       stage: state.pending?.stage ?? 'complete-candidate', candidate: result ?? null, archiveCells: Object.keys(state.archive).length });
-    if (result) { world = null; control = null; changed = null; await hooks.onCheckpoint?.(clone({ ...state, summary: summarize(state) })); }
+    if (result) {
+      world = null; control = null; changed = null;
+      if (state.nextIndex % checkpointEvery === 0 || state.nextIndex === state.config.candidates) await hooks.onCheckpoint?.(clone({ ...state, summary: summarize(state) }));
+    }
     await pause();
   }
   savePending();
   state.status = state.nextIndex === state.config.candidates ? 'complete' : 'paused';
   state.summary = summarize(state);
   return state;
+}
+
+/** Evaluate one exact definition without sampling or mutating its parameters. */
+export async function evaluateQualityCandidate(input, options = {}, hooks = {}) {
+  const definition = validateExperiment(input), world = createWorld(definition);
+  const state = createQualityDiversity({ ...options, id: 'candidate-replay', families: [definition.family],
+    candidates: 1, width: definition.width, height: definition.height, steps: options.steps ?? definition.steps,
+    bases: [], ranges: {} });
+  state.pending = { index: 0, id: definition.id, definition, identity: candidateKey(definition),
+    parent: definition.provenance?.parent ?? null, operations: definition.provenance?.operations ?? [], stage: 'evolve',
+    world: world.snapshot(), previousField: Array.from(world.field), previousTick: 0,
+    samples: [{ tick: 0, activityInterval: 0, ...measureWorld(world), model: measureRenaissance(world) }] };
+  const result = await runQualityDiversity(state, hooks);
+  if (result.status !== 'complete') return { status: 'paused', continuation: result };
+  return result.results[0];
 }
 
 export function archiveDefinitions(input) {

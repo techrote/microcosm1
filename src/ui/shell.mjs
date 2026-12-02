@@ -243,7 +243,7 @@ export function shell(){return `
 <strong>Checkpoint:</strong> exact evolving state, including paint and random stream, for continuation.</p>
 </section>
 <section class="inspector-section">
-<p class="eyebrow">SESSION TIMELINE</p><label class="checkbox-row"><input id="guarded-stepping" type="checkbox" checked>Restore valid state on failed steps</label><p id="session-status" class="control-note"></p><div class="button-row"><button id="verify-history" class="button quiet small">Verify replay</button><button id="rebase-history" class="button quiet small">New recording here</button></div><ol id="intervention-list" class="intervention-list"></ol>${b('capture-checkpoint','Capture checkpoint','plus','quiet small')}<div id="checkpoint-list" class="checkpoint-list">
+<p class="eyebrow">SESSION TIMELINE</p><label class="checkbox-row"><input id="guarded-stepping" type="checkbox" checked>Restore valid state on failed steps</label><p id="session-status" class="control-note"></p><div class="button-row"><button id="verify-history" class="button quiet small">Verify replay</button><button id="rebase-history" class="button quiet small">New recording here</button></div><p id="replay-status" class="control-note" role="status"></p><ol id="intervention-list" class="intervention-list"></ol>${b('capture-checkpoint','Capture checkpoint','plus','quiet small')}<div id="checkpoint-list" class="checkpoint-list">
 <p class="control-note">Keep six states in memory. Restore one to branch your experiment. Export to retain after closing.</p>
 </div>
 </section>
@@ -340,7 +340,7 @@ export function shell(){return `
 </select>
 </label>
 <label class="stacked-field">
-<span>Quality objective</span><select id="discovery-objective"><option value="dynamic-structure">Dynamic structure</option><option value="persistent-structure">Persistent structure</option><option value="perturbation-resilience">Disturbance resilience</option></select></label><label class="stacked-field"><span>Candidates</span>
+<span>Quality objective</span><select id="discovery-objective"><option value="dynamic-structure">Dynamic structure</option><option value="persistent-structure">Persistent structure</option><option value="perturbation-resilience">Disturbance resilience</option><option value="resource-network">Source-linked foraging paths</option></select></label><label class="stacked-field"><span>Candidates</span>
 <select id="discovery-candidates">
 <option>6</option>
 <option selected>12</option>

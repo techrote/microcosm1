@@ -177,18 +177,50 @@ export function restoreSession(input) {
 }
 
 /** Loading checks state integrity; explicit replay separately verifies the recorded history. */
-export function replaySession(input) {
+function prepareReplay(input) {
   const saved = restoreSession(input), ticks = saved.world.tick - saved.origin.tick;
   if (saved.world.width * saved.world.height * ticks > SESSION_LIMITS.cellTicks) throw new Error('Replay exceeds the 100 million cell-tick budget. Continue the checkpoint or rebase recording.');
   const session = new ExperimentSession(restoreWorld(saved.origin), { guarded: saved.guarded });
   session.elapsedTime = saved.originTime; session.originTime = saved.originTime; session.timeFromSeed = saved.timeFromSeed;
-  for (const event of saved.events) {
-    session.step(event.tick - session.world.tick);
-    if (session.elapsedTime !== event.time) throw new Error('Intervention model time does not match replay');
-    if (event.type === 'parameter') session.setParameter(event.key, event.value);
-    else session.paint(event.x, event.y, event.radius, event.value, event.channel);
-  }
-  session.step(saved.world.tick - session.world.tick);
+  return { saved, session, ticks };
+}
+function applyReplayEvent(session, event) {
+  if (session.elapsedTime !== event.time) throw new Error('Intervention model time does not match replay');
+  if (event.type === 'parameter') session.setParameter(event.key, event.value);
+  else session.paint(event.x, event.y, event.radius, event.value, event.channel);
+}
+function finishReplay(saved, session) {
   if (session.world.hash() !== saved.world.hash() || session.elapsedTime !== saved.elapsedTime) throw new Error('Intervention replay does not reproduce the saved checkpoint and clock');
-  return { session, verified: true, hash: session.world.hash() };
+  return { session, verified: true, cancelled: false, hash: session.world.hash() };
+}
+export function replaySession(input) {
+  const { saved, session } = prepareReplay(input);
+  const advance = tick => { while (session.world.tick < tick) session.step(Math.min(LIMITS.maxSteps, tick - session.world.tick)); };
+  for (const event of saved.events) {
+    advance(event.tick); applyReplayEvent(session, event);
+  }
+  advance(saved.world.tick);
+  return finishReplay(saved, session);
+}
+
+/** Independent verification yields between bounded batches; one solver tick remains indivisible. */
+export async function replaySessionAsync(input, { shouldStop, onProgress, batchTicks = 8, yieldControl = () => new Promise(resolve => setTimeout(resolve, 0)) } = {}) {
+  finite(batchTicks, 'Replay batch ticks', 1, 64, true);
+  const { saved, session, ticks } = prepareReplay(input);
+  let index = 0;
+  while (session.world.tick < saved.world.tick || index < saved.events.length) {
+    if (shouldStop?.()) return { session, verified: false, cancelled: true, hash: session.world.hash() };
+    const start = performance.now(); let work = 0;
+    do {
+      if (index < saved.events.length && saved.events[index].tick === session.world.tick) {
+        applyReplayEvent(session, saved.events[index++]);
+      } else if (session.world.tick < saved.world.tick) session.step(1);
+      else break;
+      work++;
+    } while (work < batchTicks && performance.now() - start < 12);
+    await onProgress?.({ completed: session.world.tick - saved.origin.tick, total: ticks, events: index, totalEvents: saved.events.length });
+    await yieldControl();
+  }
+  if (shouldStop?.()) return { session, verified: false, cancelled: true, hash: session.world.hash() };
+  return finishReplay(saved, session);
 }

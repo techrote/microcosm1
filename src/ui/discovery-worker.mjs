@@ -23,7 +23,7 @@ self.onmessage=async event=>{
   stop=false;
   try{
     const config=message.archive?.config||message.config;
-    if(!config||config.candidates>48||config.steps>1200||config.width>128||config.height>128||config.retain>8)throw new Error('Browser campaign exceeds the bounded laboratory limits.');
+    if(!config||config.candidates>48||config.steps>1200||(config.challengeSteps??0)>240||config.width>128||config.height>128||config.retain>8)throw new Error('Browser campaign exceeds the bounded laboratory limits.');
     const hooks={shouldStop:()=>stop,onProgress:p=>self.postMessage({type:'progress',completed:p.completed,total:p.total})};
     let report;
     if(message.archive||config.strategy==='map-elites'){
