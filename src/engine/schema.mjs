@@ -44,7 +44,8 @@ export function validateExperiment(input) {
   const channel=rendering.channel??info.defaultChannel;
   if(!info.channels.includes(channel)) throw new RangeError(`Unknown ${family} rendering channel: ${channel}`);
   const mode=rendering.mode??'scalar';
-  if(!['scalar','gradient','contour'].includes(mode)) throw new RangeError(`Unsupported rendering mode: ${mode}`);
+  if(!['scalar','gradient','contour','composite'].includes(mode)) throw new RangeError(`Unsupported rendering mode: ${mode}`);
+  if(rendering.channels!==undefined&&(!Array.isArray(rendering.channels)||rendering.channels.length<1||rendering.channels.length>3||rendering.channels.some(c=>!info.channels.includes(c))))throw new RangeError('Composite channels must name one to three family fields');
   const palette=rendering.palette??(family==='cyclic'?'phase':family==='gray-scott'?'lagoon':'ember');
   if(!['ember','lagoon','mineral','mono','phase'].includes(palette)) throw new RangeError(`Unsupported palette: ${palette}`);
   const gain=finite(rendering.gain??(family==='gray-scott'||family==='hybrid'?2.4:1),'render.gain',.1,20);

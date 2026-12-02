@@ -5,6 +5,7 @@ import { initialize,initializeAgents } from './initialize.mjs';
 import { grayScottStep,barkleyStep } from './chemistry.mjs';
 import { lifeStep,cyclicStep,buildCyclicMaps,buildLeniaKernel,leniaStep,leniaPotential } from './cellular.mjs';
 import { agentStep } from './agents.mjs';
+import { prepareRenaissance, renaissanceStep, refreshRenaissance, initializeRenaissanceAgents } from './renaissance.mjs';
 function canonical(value) {if(Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;if(value&&typeof value==='object') return `{${Object.keys(value).sort().map(k=>`${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;return JSON.stringify(value);}
 export class World {
   constructor(input) {
@@ -17,8 +18,8 @@ export class World {
     this._yPrev=Int32Array.from({length:h},(_,y)=>latticeIndex(y-1,h,d.boundary));this._yNext=Int32Array.from({length:h},(_,y)=>latticeIndex(y+1,h,d.boundary));
     if(d.family==='cyclic') {this._states=new Uint8Array(n);this._nextStates=new Uint8Array(n);buildCyclicMaps(this);}
     if(d.family==='lenia') buildLeniaKernel(this);
-    if(d.family==='physarum'||d.family==='hybrid') {this.agents={x:new Float32Array(this.parameters.agentCount),y:new Float32Array(this.parameters.agentCount),angle:new Float32Array(this.parameters.agentCount)};this._deposits=new Uint16Array(n);}
-    this._rebuildFeed();initialize(this);if(d.family==='lenia') leniaPotential(this);
+    if(d.family==='physarum'||d.family==='hybrid'||FAMILIES[d.family].hasAgents) {this.agents={x:new Float32Array(this.parameters.agentCount),y:new Float32Array(this.parameters.agentCount),angle:new Float32Array(this.parameters.agentCount)};this._deposits=new Uint16Array(n);}
+    prepareRenaissance(this);this._rebuildFeed();initialize(this);if(d.family==='lenia') leniaPotential(this);
   }
   get field() {return this.fields[FAMILIES[this.definition.family].defaultChannel];}
   _rebuildFeed() {if(this.parameters.feed!==undefined) this._feedX=Float64Array.from({length:this.width},(_,x)=>this.parameters.feed+this.parameters.feedGradient*(2*x/(this.width-1)-1));}
@@ -34,6 +35,7 @@ export class World {
         case 'lenia':leniaStep(this);break;
         case 'physarum':agentStep(this);break;
         case 'hybrid':agentStep(this);grayScottStep(this);break;
+        default:if(!renaissanceStep(this)) throw new RangeError(`Unknown simulation family: ${this.definition.family}`);
       }
       this.tick++;
     }
@@ -46,19 +48,39 @@ export class World {
       const old=this.agents,n=next.agentCount;
       this.agents={x:new Float32Array(n),y:new Float32Array(n),angle:new Float32Array(n)};
       for(const field of ['x','y','angle']) this.agents[field].set(old[field].subarray(0,n));
-      initializeAgents(this,old.x.length);
+      if(!initializeRenaissanceAgents(this,old.x.length))initializeAgents(this,old.x.length);
     }
     if(this.definition.family==='cyclic') {
       if(key==='radius') buildCyclicMaps(this);
       if(key==='states') for(let i=0;i<this._states.length;i++) {this._states[i]%=next.states;this.fields.phase[i]=this._states[i]/(next.states-1);}
     }
     if(this.definition.family==='lenia'&&['radius','kernelPeak','kernelWidth'].includes(key)) {buildLeniaKernel(this);leniaPotential(this);}
-    this._rebuildFeed();return this;
+    this._rebuildFeed();refreshRenaissance(this,key);return this;
   }
   paint(x,y,radius,value,channel=FAMILIES[this.definition.family].defaultChannel) {
-    finite(x,'paint x',-1000000,1000000);finite(y,'paint y',-1000000,1000000);finite(radius,'paint radius',.25,128);finite(value,'paint value',0,1);
+    finite(x,'paint x',-1000000,1000000);finite(y,'paint y',-1000000,1000000);this._validateBrush(radius,value,channel);
+    const changed=this._paintPoint(x,y,radius,value,channel);this._refreshPaint();return changed;
+  }
+  /** One authoring path, with one derived-field refresh after validated edits. */
+  paintBatch(points,radius,value,channel=FAMILIES[this.definition.family].defaultChannel) {
+    if(!Array.isArray(points)||points.length>4096)throw new RangeError('Paint path must contain at most 4096 points');
+    this._validateBrush(radius,value,channel);
+    // Read all user values first. An invalid late point cannot partially apply
+    // a stroke, and caller-owned objects cannot change after validation.
+    const path=Array.from(points,point=>{
+      if(!point||typeof point!=='object'||(Array.isArray(point)&&point.length!==2))throw new TypeError('Paint points must be [x,y] pairs or {x,y} records');
+      const x=Array.isArray(point)?point[0]:point.x,y=Array.isArray(point)?point[1]:point.y;
+      return [finite(x,'paint x',-1000000,1000000),finite(y,'paint y',-1000000,1000000)];
+    });
+    let changed=0;for(const [x,y]of path)changed+=this._paintPoint(x,y,radius,value,channel);
+    if(path.length)this._refreshPaint();return changed;
+  }
+  _validateBrush(radius,value,channel) {
+    finite(radius,'paint radius',.25,128);finite(value,'paint value',0,1);
     if(!Object.hasOwn(this.fields,channel)) throw new RangeError(`Unknown paint channel: ${channel}`);
-    if(channel==='potential') throw new RangeError('Potential is a derived channel; paint mass instead');
+    if(channel==='potential'||FAMILIES[this.definition.family].derivedChannels?.includes(channel)) throw new RangeError(`${channel} is a derived channel; paint an evolving field instead`);
+  }
+  _paintPoint(x,y,radius,value,channel) {
     const d=this.definition,w=this.width,h=this.height,r2=radius*radius,field=this.fields[channel];let changed=0;
     for(let yy=Math.floor(y-radius);yy<=Math.ceil(y+radius);yy++) for(let xx=Math.floor(x-radius);xx<=Math.ceil(x+radius);xx++) {
       if((xx-x)**2+(yy-y)**2>r2) continue;
@@ -67,13 +89,13 @@ export class World {
       field[i]=value;
       if(d.family==='life') field[i]=value>=.5?1:0;
       if(d.family==='cyclic') {this._states[i]=Math.round(value*(this.parameters.states-1));field[i]=this._states[i]/(this.parameters.states-1);}
-      if((d.family==='gray-scott'||d.family==='hybrid')&&channel==='v') this.fields.u[i]=1-.5*value;
-      if(d.family==='barkley'&&channel==='u') this.fields.v[i]=0;
+      if((d.family==='gray-scott'||d.family==='hybrid'||d.family==='chemical-weather')&&channel==='v') this.fields.u[i]=1-.5*value;
+      if((d.family==='barkley'||d.family==='memory-excitable')&&channel==='u') this.fields.v[i]=0;
       changed++;
     }
-    if(d.family==='lenia') leniaPotential(this);
     return changed;
   }
+  _refreshPaint() {if(this.definition.family==='lenia')leniaPotential(this);refreshRenaissance(this);}
   snapshot() {
     return {schemaVersion:1,kind:'checkpoint',engineVersion:ENGINE_VERSION,definition:JSON.parse(JSON.stringify(this.definition)),tick:this.tick,parameters:{...this.parameters},rngState:this._rng.state,fields:Object.fromEntries(Object.entries(this.fields).map(([k,v])=>[k,Array.from(v)])),...(this.agents?{agents:Object.fromEntries(Object.entries(this.agents).map(([k,v])=>[k,Array.from(v)]))}:{})};
   }
@@ -101,13 +123,13 @@ export function restoreWorld(checkpoint) {
   for(const key of channels) {
     const data=checkpoint.fields[key];
     if(!Array.isArray(data)||data.length!==n) throw new RangeError(`Checkpoint field ${key} must contain exactly ${n} values`);
-    const max=definition.family==='gray-scott'||definition.family==='hybrid'?(key==='trail'?1:4):1;
+    const max=FAMILIES[definition.family].channelMax?.[key]??(definition.family==='gray-scott'||definition.family==='hybrid'?(key==='trail'?1:4):1);
     for(const value of data) finite(value,`checkpoint.fields.${key}`,0,max);
     if(definition.family==='life'&&data.some(v=>v!==0&&v!==1)) throw new RangeError('Life checkpoint cells must be binary');
     if(definition.family==='cyclic'&&data.some(v=>Math.abs(v*(parameters.states-1)-Math.round(v*(parameters.states-1)))>1e-5)) throw new RangeError('Cyclic checkpoint phases must encode integer states');
     checked[key]=data;
   }
-  const hasAgents=definition.family==='physarum'||definition.family==='hybrid';
+  const hasAgents=definition.family==='physarum'||definition.family==='hybrid'||FAMILIES[definition.family].hasAgents;
   if(hasAgents) {
     if(!checkpoint.agents||typeof checkpoint.agents!=='object'||Object.keys(checkpoint.agents).length!==3) throw new TypeError('Checkpoint agents are missing or malformed');
     for(const key of ['x','y','angle']) {

@@ -2,6 +2,8 @@ import {
   ENGINE_VERSION,FAMILIES,createExperiment,validateExperiment,createWorld,restoreWorld,parseLifeRule,formatLifeRule
 }
 from '../engine/index.mjs';
+import { createSession, restoreSession, replaySession } from '../engine/continuity.mjs';
+import { measureRenaissance } from '../engine/renaissance-metrics.mjs';
 import {
   PALETTES,colorize
 }
@@ -29,7 +31,7 @@ from './charts.mjs';
 document.getElementById('app').innerHTML=shell();
 const $=id=>document.getElementById(id);
 const state={
-  world:null,atlas:[],playing:false,loading:false,failed:false,loadToken:0,skipWarm:false,dirty:false,tool:'paint',render:{
+  world:null,session:null,atlas:[],playing:false,loading:false,failed:false,loadToken:0,skipWarm:false,dirty:false,tool:'paint',render:{
     palette:'lagoon',channel:'v',mode:'scalar',gain:1
   },rgba:null,metrics:null,previous:null,previousTick:null,trace:[],sampleEvery:32,nextSample:32,probes:[],checkpoints:[],pinned:null,zoom:1,panX:0,panY:0,needsRender:true,pointer:null,worker:null,campaign:null,discoveryRunning:false
 };
@@ -69,8 +71,16 @@ function haltSimulation(error){
   return new Error((error.message||String(error))+' Restart from seed or restore a checkpoint before continuing.',{cause:error});
 }
 function advanceWorld(world,count){
-  try{world.step(count);}
-  catch(error){throw world===state.world?haltSimulation(error):error;}
+  try{
+    if(world===state.world&&state.session){
+      state.session.step(count);
+      if(state.pinned?.sync&&!state.loading){try{state.pinned.session.step(count);}catch(error){state.pinned.sync=false;$('comparison-sync').checked=false;toast('Reference stopped: '+error.message,true);}}
+    }else world.step(count);
+  }catch(error){
+    if(world!==state.world)throw error;
+    if(error.recovered){setPlaying(false);state.needsRender=true;$('health-status').textContent='Recovered last valid state · edit rules or resume';throw error;}
+    throw haltSimulation(error);
+  }
 }
 function setPlaying(value){
   state.playing=!!value&&!state.failed;
@@ -85,6 +95,7 @@ function setEditing(enabled){
   $('restore-parameters').disabled=!enabled;
 }
 function markDirty(){
+  updateSessionReadout();
   state.dirty=true;
   $('world-modified').hidden=false;
   $('world-hash').textContent='';
@@ -119,9 +130,12 @@ async function loadWorld(definition,{
 }
 ={
 }){
-  const candidate=checkpoint?restoreWorld(checkpoint):createWorld(validateExperiment(definition));
+  const session=checkpoint?.kind==='session'?restoreSession(checkpoint):createSession(checkpoint?restoreWorld(checkpoint):createWorld(validateExperiment(definition)));
+  const candidate=session.world;
   const token=++state.loadToken;
   state.world=candidate;
+  state.session=session;
+  if(state.pinned){state.pinned.sync=false;$('comparison-sync').checked=false;}
   state.failed=false;
   $('play-toggle').disabled=false;
   $('step-world').disabled=false;
@@ -141,7 +155,7 @@ async function loadWorld(definition,{
   const meta=FAMILIES[candidate.definition.family],render=candidate.definition.render||{
   };
   state.render={
-    palette:PALETTES[render.palette]?render.palette:'lagoon',channel:meta.channels.includes(render.channel)?render.channel:meta.defaultChannel,mode:['scalar','gradient','contour'].includes(render.mode)?render.mode:'scalar',gain:clamp(render.gain||1,.1,20)
+    palette:PALETTES[render.palette]?render.palette:'lagoon',channel:meta.channels.includes(render.channel)?render.channel:meta.defaultChannel,mode:['scalar','gradient','contour','composite'].includes(render.mode)?render.mode:'scalar',gain:clamp(render.gain||1,.1,20),channels:render.channels||defaultComposite(candidate)
   };
   setPlaying(false);
   describeWorld();
@@ -179,13 +193,14 @@ async function loadWorld(definition,{
       $('loading-overlay').hidden=true;
       setEditing(true);
       setPlaying(false);
-      if(!state.failed)error=haltSimulation(error);
+      if(!state.failed&&!error.recovered)error=haltSimulation(error);
     }
     throw error;
   }
   if(token!==state.loadToken)return;
   state.loading=false;
   $('loading-overlay').hidden=true;
+  if(!checkpoint)state.session.rebaseHistory();
   setEditing(true);
   state.nextSample=candidate.tick+state.sampleEvery;
   sample('observation');
@@ -211,6 +226,13 @@ function describeWorld(){
   $('health-status').textContent='Deterministic CPU engine';
   $('world-hash').textContent='';
   $('channel-select').replaceChildren(...m.channels.map(c=>new Option(c,c)));
+  $('paint-channel').replaceChildren(...m.channels.filter(c=>c!=='potential'&&!m.derivedChannels?.includes(c)).map(c=>new Option(c,c)));
+  $('paint-channel').value=m.defaultChannel;
+  for(let i=0;i<3;i++){const select=$('composite-'+i);select.replaceChildren(...m.channels.map(c=>new Option(c,c)));select.value=state.render.channels[i]||m.channels[0];}
+  $('composite-controls').hidden=state.render.mode!=='composite';
+  $('agent-overlay').disabled=!w.agents;
+  $('guarded-stepping').checked=state.session.guarded;
+  updateSessionReadout();
   $('palette-select').value=state.render.palette;
   $('channel-select').value=state.render.channel;
   $('mapping-select').value=state.render.mode;
@@ -237,7 +259,7 @@ function buildParameters(){
     $('life-rule').addEventListener('change',safe(()=>{
       if(state.world!==boundWorld||state.loading)return;
       const values=parseLifeRule($('life-rule').value);
-      for(const [key,value] of Object.entries(values))state.world.setParameter(key,value);
+      for(const [key,value] of Object.entries(values))state.session.setParameter(key,value);
       markDirty();
       for(const key of ['birthMask','survivalMask']){
         $('param-'+key).value=state.world.parameters[key];
@@ -257,7 +279,7 @@ function buildParameters(){
       if(state.world!==boundWorld||state.loading)return;
       const v=Number(source.value);
       if(!Number.isFinite(v)||v<p.min||v>p.max)throw new Error(`${p.label} must be between ${p.min} and ${p.max}.`);
-      state.world.setParameter(key,v);
+      state.session.setParameter(key,v);
       range.value=state.world.parameters[key];
       input.value=state.world.parameters[key];
       markDirty();
@@ -281,6 +303,7 @@ function updateLegend(){
   });
   c.getContext('2d').putImageData(new ImageData(colors,100,1),0,0);
   $('color-legend').style.background=`url(${c.toDataURL()}) center / 100% 100%`;
+  if(state.render.mode==='composite'){$('channel-label').textContent='RGB '+state.render.channels.join(' / ');return;}
   $('channel-label').textContent=`${state.render.mode==='scalar'?'FIELD':state.render.mode.toUpperCase()} ${state.render.channel.toUpperCase()}`;
 }
 function fitCanvas(){
@@ -308,6 +331,7 @@ function draw(){
     state.needsRender=false;
   }
   $('tick-counter').textContent=String(w.tick).padStart(6,'0');
+  $('model-time-label').textContent='t '+number(state.session.elapsedTime,2)+(state.session.timeFromSeed?'':' since checkpoint');
   drawOverlays();
 }
 function drawOverlays(){
@@ -320,6 +344,11 @@ function drawOverlays(){
   const c=overlay.getContext('2d');
   c.setTransform(dpr,0,0,dpr,0,0);
   c.clearRect(0,0,stage.width,stage.height);
+  if($('agent-overlay').checked&&state.world.agents){
+    const a=state.world.agents,stride=Math.max(1,Math.ceil(a.x.length/1200));c.strokeStyle='#fff2cfbb';c.lineWidth=.8;
+    for(let i=0;i<a.x.length;i+=stride){const x=r.left-stage.left+a.x[i]/state.world.width*r.width,y=r.top-stage.top+a.y[i]/state.world.height*r.height;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a.angle[i])*4,y+Math.sin(a.angle[i])*4);c.stroke();}
+  }
   state.probes.forEach((p,i)=>{
     const x=r.left-stage.left+(p.x+.5)/state.world.width*r.width,y=r.top-stage.top+(p.y+.5)/state.world.height*r.height;
     c.strokeStyle=COLORS[i];
@@ -345,12 +374,12 @@ function sample(reason='interval'){
   if(!state.world)return;
   const w=state.world;
   if(reason==='observation'&&state.previousTick===w.tick)return;
-  const activityInterval=state.previousTick===null?0:w.tick-state.previousTick,m=measureWorld(w,state.previous);
+  const activityInterval=state.previousTick===null?0:w.tick-state.previousTick,m={...measureWorld(w,state.previous),...measureRenaissance(w)};
   state.previous=new Float32Array(w.field);
   state.previousTick=w.tick;
   state.metrics=m;
   const row={
-    tick:w.tick,reason,activityInterval,...m
+    tick:w.tick,modelTime:state.session.elapsedTime,reason,activityInterval,...m
   };
   state.probes.forEach((p,i)=>{
     const v=w.fields[state.render.channel]?.[p.y*w.width+p.x]??0;
@@ -370,6 +399,7 @@ function sample(reason='interval'){
     fill:true
   });
   const names={
+    ...Object.fromEntries(Object.keys(measureRenaissance(w)).map(k=>[k,k.replace(/([A-Z])/g,' $1')])),
     mean:'Mean field',variance:'Variance',occupancy:'Occupancy',entropy:'Entropy',activity:'Activity',edgeDensity:'Edge density',components:'Components',bounded:'Bounded',finite:'Finite'
   };
   $('metrics-table').innerHTML=Object.entries(names).filter(([k])=>k in m).map(([k,v])=>`<div class="metric-row"><span>${v}</span><strong>${k==='components'?m[k]:k==='bounded'||k==='finite'?(m[k]?'yes':'no'):number(m[k],4)}</strong></div>`).join('');
@@ -415,7 +445,7 @@ function frame(now){
     }
   }
   catch(error){
-    reportError(state.failed?error:haltSimulation(error));
+    reportError(error.recovered||state.failed?error:haltSimulation(error));
   }
   requestAnimationFrame(frame);
 }
@@ -491,10 +521,12 @@ function paintPoint(point){
   const w=state.world,r=Number($('brush-radius').value),value=state.tool==='erase'?0:clamp(Number($('paint-value').value)||0,0,1);
   const previous=state.pointer?.last;
   const count=previous?Math.min(64,Math.max(1,Math.ceil(Math.hypot(point.x-previous.x,point.y-previous.y)/Math.max(1,r/2)))):1;
+  const points=[];
   for(let i=1;i<=count;i++){
     const x=previous?previous.x+(point.x-previous.x)*i/count:point.x,y=previous?previous.y+(point.y-previous.y)*i/count:point.y;
-    w.paint(x,y,r,value,state.render.channel);
+    points.push({x,y});
   }
+  state.session.paintStroke(points,r,value,$('paint-channel').value);
   if(state.pointer)state.pointer.last=point;
   markDirty();
   state.needsRender=true;
@@ -528,17 +560,28 @@ function addProbe(point){
 }
 function updateComparison(){
   if(!state.pinned||!state.metrics)return;
+  if(state.pinned.sync){
+    const reference=state.pinned.session.world;
+    state.pinned.metrics=measureWorld(reference);
+    const c=$('comparison-canvas');c.width=reference.width;c.height=reference.height;
+    c.getContext('2d').putImageData(new ImageData(colorize(reference,state.pinned.render),c.width,c.height),0,0);
+    $('comparison-label').textContent=`Reference tick ${reference.tick} · synchronized unedited continuation`;
+  }
+  const a=state.world.field,b=state.pinned.session.world.field;
+  let delta=0;if(a.length===b.length){for(let i=0;i<a.length;i++)delta+=Math.abs(a[i]-b[i]);delta/=a.length;}
+  $('comparison-delta').textContent=a.length===b.length?'Mean absolute field difference '+number(delta,6):'Different grid sizes';
   const keys=['occupancy','entropy','activity','edgeDensity','components'];
   $('comparison-metrics').innerHTML='<table class="comparison-table"><thead><tr><th>Descriptor</th><th>Reference</th><th>Current</th></tr></thead><tbody>'+keys.map(k=>`<tr><td>${esc(k)}</td><td>${number(state.pinned.metrics[k],k==='components'?0:3)}</td><td>${number(state.metrics[k],k==='components'?0:3)}</td></tr>`).join('')+'</tbody></table>';
 }
 function pinWorld(){
   const snapshot=currentSnapshot();
   state.pinned={
-    snapshot,metrics:{
+    snapshot,session:createSession(restoreWorld(snapshot)),sync:false,render:{...state.render},metrics:{
       ...state.metrics
     },name:$('experiment-name').value,tick:state.world.tick
   };
   $('comparison-panel').hidden=false;
+  $('comparison-sync').checked=false;
   const c=$('comparison-canvas');
   c.width=state.world.width;
   c.height=state.world.height;
@@ -548,7 +591,7 @@ function pinWorld(){
   toast('Reference state pinned. It stays fixed while your world evolves.');
 }
 function captureCheckpoint(){
-  const snapshot=JSON.stringify(currentSnapshot());
+  const snapshot=JSON.stringify(state.session.document());
   const item={
     data:snapshot,name:$('experiment-name').value,tick:state.world.tick
   };
@@ -611,8 +654,8 @@ function renderDiscoveryReport(report){
   }
 }
 // An independent worker shares the engine and search modules without mutating the observed world.
-function startDiscovery(event){
-  event.preventDefault();
+function startDiscovery(event,archive=null){
+  event?.preventDefault();
   if(state.discoveryRunning)return;
   if(!('Worker'in window))throw new Error('This browser cannot run module workers. Use the headless discovery command instead.');
   state.worker?.terminate();
@@ -622,7 +665,7 @@ function startDiscovery(event){
   });
   const family=$('discovery-family').value,size=Number($('discovery-size').value),seed=Number($('discovery-seed').value);
   const config={
-    id:`browser-${seed}-${Date.now()}`,seed,families:family==='all'?Object.keys(FAMILIES):[family],strategy:$('discovery-strategy').value,candidates:Number($('discovery-candidates').value),steps:Number($('discovery-steps').value),width:size,height:size,retain:6
+    id:`browser-${seed}`,seed,objective:$('discovery-objective').value,challengeSteps:$('discovery-objective').value==='perturbation-resilience'?80:0,families:family==='all'?Object.keys(FAMILIES):[family],strategy:$('discovery-strategy').value,candidates:Number($('discovery-candidates').value),steps:Number($('discovery-steps').value),width:size,height:size,retain:6
   };
   state.discoveryRunning=true;
   state.campaign=null;
@@ -643,6 +686,7 @@ function startDiscovery(event){
     else if(data.type==='report'){
       state.campaign=data.report;
       $('export-campaign').disabled=false;
+      $('resume-discovery').hidden=!data.report.archive||data.report.archive.status==='complete';
       renderDiscoveryReport(data.report);
       $('discovery-status').textContent='Rendering retained candidates…';
     }
@@ -673,7 +717,7 @@ function startDiscovery(event){
     reportError(new Error(event.message||'Discovery worker failed.'));
   };
   state.worker.postMessage({
-    type:'run',config
+    type:'run',config,archive
   });
 }
 function updateNewFamily(){
@@ -734,11 +778,12 @@ function bind(){
     fitCanvas();
     toast(on?'Observation mode. Press Escape to return.':'Laboratory view restored.');
   });
-  for(const id of ['palette-select','channel-select','mapping-select','gain-range'])$(id).addEventListener(id==='gain-range'?'input':'change',safe(()=>{
+  for(const id of ['palette-select','channel-select','mapping-select','gain-range','composite-0','composite-1','composite-2'])$(id).addEventListener(id==='gain-range'?'input':'change',safe(()=>{
     const previousChannel=state.render.channel;
     state.render={
-      palette:$('palette-select').value,channel:$('channel-select').value,mode:$('mapping-select').value,gain:Number($('gain-range').value)
+      palette:$('palette-select').value,channel:$('channel-select').value,mode:$('mapping-select').value,gain:Number($('gain-range').value),channels:[0,1,2].map(i=>$('composite-'+i).value)
     };
+    $('composite-controls').hidden=state.render.mode!=='composite';
     if(previousChannel!==state.render.channel)state.probes.forEach(p=>p.values=[]);
     $('gain-value').value=number(state.render.gain,1);
     updateLegend();
@@ -746,6 +791,7 @@ function bind(){
     updateProbes();
     if(!$('panel-observe').hidden)histogram($('histogram-chart'),state.world.fields[state.render.channel]);
   }));
+  $('agent-overlay').addEventListener('change',()=>{state.needsRender=true;draw();});
   $('smooth-display').addEventListener('change',()=>canvas.style.imageRendering=$('smooth-display').checked?'auto':'pixelated');
   $('mutate-world').addEventListener('click',safe(()=>{
     const seed=crypto.getRandomValues(new Uint32Array(1))[0];
@@ -758,7 +804,7 @@ function bind(){
     });
   }));
   $('restore-parameters').addEventListener('click',safe(()=>{
-    for(const [key,value]of Object.entries(state.world.definition.parameters))state.world.setParameter(key,value);
+    for(const [key,value]of Object.entries(state.world.definition.parameters))state.session.setParameter(key,value);
     buildParameters();
     markDirty();
     toast('Original parameter values restored. Current field is preserved.');
@@ -779,9 +825,9 @@ function bind(){
     if(file.size>32*1024*1024)throw new Error('Files are limited to 32 MiB.');
     const input=parseImport(await file.text());
     await loadWorld(input.value,{
-      warm:false,checkpoint:input.kind==='checkpoint'?input.value:null,play:false
+      warm:false,checkpoint:['checkpoint','session'].includes(input.kind)?input.value:null,play:false
     });
-    toast(input.kind==='checkpoint'?'Exact checkpoint restored, paused.':'Experiment definition loaded at tick zero, paused.');
+    toast(input.kind==='session'?'Session, clock and intervention history restored.':input.kind==='checkpoint'?'Exact checkpoint restored, paused.':'Experiment definition loaded at tick zero, paused.');
   }));
   $('capture-checkpoint').addEventListener('click',safe(captureCheckpoint));
   $('hash-world').addEventListener('click',safe(()=>$('world-hash').textContent=state.world.hash()));
@@ -794,6 +840,21 @@ function bind(){
     },'image/png');
   }));
   $('pin-world').addEventListener('click',safe(pinWorld));
+  $('comparison-sync').addEventListener('change',()=>{
+    if(!state.pinned)return;
+    state.pinned.sync=$('comparison-sync').checked;
+    updateComparison();
+  });
+  $('guarded-stepping').addEventListener('change',()=>{state.session.guarded=$('guarded-stepping').checked;updateSessionReadout();});
+  $('save-session').addEventListener('click',safe(()=>{
+    const text=JSON.stringify(state.session.document());
+    if(new Blob([text]).size>32*1024*1024)throw new Error('Session exceeds 32 MiB; export an exact checkpoint instead.');
+    download(text,slug($('experiment-name').value)+'.session.json');
+  }));
+  $('rebase-history').addEventListener('click',safe(()=>{state.session.rebaseHistory();updateSessionReadout();toast('New recording begins at the current checkpoint. Model time is preserved.');}));
+  $('verify-history').addEventListener('click',safe(()=>{
+    setPlaying(false);const result=replaySession(state.session.document());toast('Interventions replayed exactly: '+result.hash);
+  }));
   $('close-comparison').addEventListener('click',()=>{
     state.pinned=null;
     $('comparison-panel').hidden=true;
@@ -821,6 +882,15 @@ function bind(){
     });
   }));
   $('discovery-form').addEventListener('submit',safe(startDiscovery));
+  $('resume-discovery').addEventListener('click',safe(event=>startDiscovery(event,state.campaign?.archive)));
+  $('import-campaign').addEventListener('click',()=>$('campaign-file').click());
+  $('campaign-file').addEventListener('change',safe(async()=>{
+    const file=$('campaign-file').files[0];$('campaign-file').value='';if(!file)return;
+    if(file.size>32*1024*1024)throw new Error('Archive exceeds 32 MiB.');
+    const value=JSON.parse(await file.text()),archive=value.archive||value;
+    if(archive.schema!=='microcosm/quality-diversity')throw new Error('Select a versioned quality-diversity archive.');
+    startDiscovery(null,archive);
+  }));
   $('stop-discovery').addEventListener('click',()=>{
     state.worker?.postMessage({
       type:'stop'
@@ -828,7 +898,7 @@ function bind(){
     $('stop-discovery').disabled=true;
     $('discovery-status').textContent='Stopping after the current bounded batch…';
   });
-  $('export-campaign').addEventListener('click',safe(()=>download(JSON.stringify(state.campaign,null,2),slug(state.campaign.config?.id||'campaign')+'.json')));
+  $('export-campaign').addEventListener('click',safe(()=>download(JSON.stringify(state.campaign.archive||state.campaign,null,2),slug(state.campaign.config?.id||'campaign')+'.json')));
   const stage=$('scope-stage');
   stage.addEventListener('contextmenu',event=>event.preventDefault());
   stage.addEventListener('pointerdown',safe(event=>{
@@ -934,6 +1004,9 @@ async function init(){
       const response=await fetch(new URL('../../atlas/index.json',import.meta.url));
       if(!response.ok)throw new Error(`Atlas request returned ${response.status}`);
       atlas=await response.json();
+      const additions=await fetch(new URL('../../atlas/renaissance.json',import.meta.url));
+      if(!additions.ok)throw new Error('Renaissance Atlas could not be loaded');
+      atlas.push(...await additions.json());
     }
     if(!Array.isArray(atlas))throw new Error('Atlas index must be an array.');
     state.atlas=atlas.map(validateExperiment);
@@ -954,6 +1027,11 @@ async function init(){
   await loadWorld(def);
   document.documentElement.dataset.ready='true';
 }
+window.microcosmLab={
+  get world(){return state.world;},get session(){return state.session;},get atlas(){return state.atlas;},
+  loadWorld,setPlaying,step:(count=1)=>{advanceWorld(state.world,count);state.needsRender=true;sample('manual');draw();return state.world.hash();},
+  snapshot:()=>currentSnapshot(),sessionDocument:()=>state.session.document(),get playing(){return state.playing;}
+};
 init().catch(error=>{
   state.loading=false;
   $('loading-overlay').hidden=false;
@@ -962,3 +1040,16 @@ init().catch(error=>{
   $('cancel-loading').hidden=true;
   reportError(error);
 });
+
+function updateSessionReadout(){
+  if(!state.session)return;
+  const session=state.session;
+  $('session-status').textContent=`${session.events.length} interventions · recording from tick ${session.origin.tick} · ${session.guarded?'guarded steps':'unguarded steps'}`;
+  $('intervention-list').replaceChildren(...session.events.slice(-12).reverse().map(event=>{
+    const row=document.createElement('li');
+    row.textContent=`${event.tick} / ${event.type==='parameter'?event.key+' = '+event.value:'paint '+event.channel+' at '+number(event.x,1)+', '+number(event.y,1)}`;
+    return row;
+  }));
+}
+
+function defaultComposite(world){const f=world.definition.family,c=FAMILIES[f].channels;return f==='foraging-garden'?['resource','trail','activity']:f==='symbiotic-matter'?['a','b','resource']:[c[0],c[1]||c[0],c[2]||c[0]];}

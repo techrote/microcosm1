@@ -27,7 +27,7 @@ function boundedInteger(value, fallback, min, max, name) {
 export function validateCampaign(input = {}) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new TypeError('Campaign must be an object.');
   const families = input.families ?? ['gray-scott', 'cyclic', 'physarum', 'hybrid'];
-  if (!Array.isArray(families) || !families.length || families.length > 7 || families.some(f => !Object.hasOwn(FAMILIES, f))) throw new RangeError('Campaign has an unknown or empty simulation family list.');
+  if (!Array.isArray(families) || !families.length || families.length > Object.keys(FAMILIES).length || families.some(f => !Object.hasOwn(FAMILIES, f))) throw new RangeError('Campaign has an unknown or empty simulation family list.');
   const strategy = input.strategy ?? 'novelty';
   if (!['random', 'latin', 'novelty', 'grid'].includes(strategy)) throw new RangeError('Unknown search strategy.');
   const seed = boundedInteger(input.seed, 101, 0, 0xffffffff, 'seed');

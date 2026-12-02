@@ -1668,3 +1668,10 @@ kbd{
     animation-duration:6s
   }
 }
+
+.intervention-list{list-style:none;padding:0;margin:12px 0;font:10px/1.8 var(--mono);color:var(--muted);max-height:180px;overflow:auto}
+#comparison-delta{margin:8px 14px;overflow-wrap:anywhere}
+.comparison-panel>.checkbox-row{margin:10px 14px}
+#session-status{margin:10px 0}
+#model-time-label{color:var(--mint)}
+.discovery-run-row{flex-wrap:wrap}

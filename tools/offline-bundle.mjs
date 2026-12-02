@@ -1,3 +1,4 @@
+import { readAtlas } from './atlas-source.mjs';
 /** Self-contained delivery with native Blob modules for the page and a closed
  * factory bundle for its classic Worker. Numerical function bodies remain unchanged.
  * Only our static, relative, named-import/export DAG is supported; unsupported
@@ -101,13 +102,13 @@ function bootstrapOffline() {
 
 export async function buildOffline(root,destination) {
   root=resolve(root);destination=resolve(destination);
-  const [modules,atlasText,css,index]=await Promise.all([
+  const [modules,atlas,css,index]=await Promise.all([
     collectModules(root,['src/ui/app.mjs','src/ui/discovery-worker.mjs']),
-    readFile(resolve(root,'atlas/index.json'),'utf8'),
+    readAtlas(root),
     readFile(resolve(root,'styles/laboratory.css'),'utf8'),
     readFile(resolve(root,'index.html'),'utf8'),
   ]);
-  const atlas=JSON.parse(atlasText),thumbnails={};
+  const thumbnails={};
   if(!Array.isArray(atlas)||!atlas.length)throw new Error('Offline Atlas is empty');
   for(const definition of atlas) {
     if(typeof definition.id!=='string'||!/^[-a-zA-Z0-9_]+$/.test(definition.id))throw new Error('Unsafe Atlas thumbnail identifier');

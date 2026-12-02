@@ -1,3 +1,4 @@
+import { runQualityDiversity, archiveDefinitions } from '../discovery/quality-diversity.mjs';
 import {
   runCampaign
 }
@@ -21,13 +22,14 @@ self.onmessage=async event=>{
   busy=true;
   stop=false;
   try{
-    const config=message.config;
+    const config=message.archive?.config||message.config;
     if(!config||config.candidates>48||config.steps>1200||config.width>128||config.height>128||config.retain>8)throw new Error('Browser campaign exceeds the bounded laboratory limits.');
-    const report=await runCampaign(config,{
-      shouldStop:()=>stop,onProgress:p=>self.postMessage({
-        type:'progress',completed:p.completed,total:p.total
-      })
-    });
+    const hooks={shouldStop:()=>stop,onProgress:p=>self.postMessage({type:'progress',completed:p.completed,total:p.total})};
+    let report;
+    if(message.archive||config.strategy==='map-elites'){
+      const archive=await runQualityDiversity(message.archive||{...config,objective:config.objective||'dynamic-structure'},hooks);
+      report={config:archive.config,results:archive.results,retained:archiveDefinitions(archive),summary:{cancelled:archive.status!=='complete'},archive};
+    }else report=await runCampaign(config,hooks);
     self.postMessage({
       type:'report',report
     });

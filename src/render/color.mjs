@@ -27,6 +27,18 @@ export function colorize(world, options = {}, output) {
   const palette = lookup(options.palette || world.definition?.render?.palette || 'lagoon');
   const gain = Number.isFinite(options.gain) ? Math.max(0.01, Math.min(20, options.gain)) : 1;
   const mode = options.mode || 'scalar';
+  if (mode === 'composite') {
+    const available=Object.keys(world.fields),fallback=world.definition?.family==='foraging-garden'?['resource','trail','activity']:world.definition?.family==='symbiotic-matter'?['a','b','resource']:available.slice(0,3);
+    const channels=options.channels||fallback;
+    if(!Array.isArray(channels)||channels.length<1||channels.length>3||channels.some(k=>!world.fields[k]||world.fields[k].length!==n))throw new Error('Composite needs one to three valid channels');
+    const fields=[0,1,2].map(i=>world.fields[channels[i]||channels[0]]);
+    for(let i=0;i<n;i++){
+      for(let c=0;c<3;c++)target[i*4+c]=[7,12,19][c]+Math.sqrt(Math.max(0,Math.min(1,fields[c][i]*gain)))*[238,231,221][c];
+      if(world.fields.barrier?.[i]>=.5){target[i*4]=88;target[i*4+1]=101;target[i*4+2]=112;}
+      target[i*4+3]=255;
+    }
+    return target;
+  }
   const wrap = world.definition?.boundary !== 'reflect';
   for (let y = 0, i = 0; y < height; y++) {
     const up = (y > 0 ? y - 1 : wrap ? height - 1 : 0) * width;

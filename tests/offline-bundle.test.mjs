@@ -44,13 +44,13 @@ test('offline delivery is byte-reproducible and embeds every actual Atlas image 
   }finally{await rm(out,{recursive:true,force:true});}
 });
 
-test('packaged classic worker exactly reproduces native search across all seven families',async()=>{
+test('packaged classic worker exactly reproduces native search across all registered families',async()=>{
   const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
   const modules=await collectModules(root,['src/ui/discovery-worker.mjs']);
   const source=workerBundle(modules),messages=[];
   const self={postMessage:message=>messages.push(message)};
   new Script(source).runInContext(createContext({self,setTimeout,structuredClone,TextEncoder,TextDecoder}));
-  const config={id:'offline-worker-equivalence',seed:22019,families:Object.keys(FAMILIES),candidates:7,steps:24,width:16,height:16,retain:7,strategy:'latin'};
+  const config={id:'offline-worker-equivalence',seed:22019,families:Object.keys(FAMILIES),candidates:Object.keys(FAMILIES).length,steps:24,width:16,height:16,retain:7,strategy:'latin'};
   const expected=await runCampaign(config);
   await self.onmessage({data:{type:'run',config}});
   const actual=messages.find(message=>message.type==='report');

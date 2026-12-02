@@ -1,3 +1,4 @@
+import { RENAISSANCE_FAMILIES } from './renaissance.mjs';
 export const ENGINE_VERSION = '0.1.0';
 const p = (label, min, max, step, value, extra = {}) => ({ label, min, max, step, default: value, ...extra });
 const chemistry = {
@@ -14,6 +15,7 @@ const agents = {
   trailDiffusion: p('Trail diffusion', 0, 1, .02, .7), wander: p('Angular noise', 0, .5, .01, .015),
 };
 export const FAMILIES = {
+  ...RENAISSANCE_FAMILIES,
   'gray-scott': { name: 'Gray–Scott', description: 'Autocatalytic chemistry: substrate feeds activator, which diffuses and decays.',
     parameters: chemistry, channels: ['u', 'v'], defaultChannel: 'v', initializations: ['spots','center','ring','noise','stripes'], defaultInitialization: 'spots', defaultSteps: 1400 },
   barkley: { name: 'Excitable medium', description: 'Barkley activation and recovery fields support pulses and spiral waves.',
