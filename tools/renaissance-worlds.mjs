@@ -36,7 +36,7 @@ const presets = [
     { memoryFeedback: -.015, memoryRate: .18, memoryDecay: .002, memoryDiffusion: .02 }, 'spiral', 1100, 'u', 'mineral', 1],
   ['living-labyrinth', 'foraging-garden', 'Living Labyrinth', 'Foragers navigate authored walls, consume finite nutrients and reinforce trails in proportion to feeding. Remove a wall, remove supply or ablate nutrient sensing to inspect causal responses.',
     { agentCount: 2400, foodTrail: 1.2, deposit: .04, nutrientSense: .7, trailSense: 1.5, mobilityDependence: .3, recharge: .02, decay: .02 }, 'labyrinth', 1000, 'trail', 'lagoon', 1],
-  ['nutrient-archipelago', 'foraging-garden', 'Nutrient Archipelago', 'A mobile collective reorganizes around three replenishing resource islands. Trail feedback, resource depletion and slower motion under scarcity produce mutually changing fields and paths.',
+  ['nutrient-archipelago', 'foraging-garden', 'Nutrient Archipelago', 'A source-bound feeding control: the collective gathers around three replenishing resource islands and forms dense local trail clusters. Compare these clusters with the search-discovered Resource Braid and Parallel Gatherers.',
     { agentCount: 2800, foodTrail: 1.6, deposit: .006, consumption: .04, nutrientSense: 1.6, trailSense: 1.2, mobilityDependence: .7, recharge: .02 }, 'islands', 900, 'trail', 'ember', 1],
 ];
 
@@ -47,14 +47,20 @@ if (record) atlas = presets.map(([id, family, name, description, parameters, kin
     mode: family === 'symbiotic-matter' || family === 'foraging-garden' ? 'composite' : 'scalar',
     ...(family === 'symbiotic-matter' ? { channels: ['a', 'b', 'resource'] } : family === 'foraging-garden' ? { channels: ['resource', 'trail', 'activity'] } : {}) },
   tags: ['renaissance', family, 'candidate'], curation: {
-    disposition: id === 'excitable-archipelago' ? 'LAB' : id === 'resource-fronts' ? 'CANDIDATE' : 'PROMOTE',
+    disposition: ['excitable-archipelago', 'nutrient-archipelago'].includes(id) ? 'LAB' : id === 'resource-fronts' ? 'CANDIDATE' : 'PROMOTE',
     basis: id === 'excitable-archipelago' ? 'Useful inhibitory-memory transient; excitation eventually extinguishes, so it is not a persistent autonomous oscillator.'
+      : id === 'nutrient-archipelago' ? 'Resource-sensitive source-bound feeding clusters, retained as the useful negative control for claims of spatial trail networks.'
       : id === 'resource-fronts' ? 'Qualified coarse-feedback and directional-pattern control; late evolution is weak and substantially aligned.'
       : 'Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline.' },
   provenance: { kind: 'constructed-reference', mission: 'EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001', modelRevision: '1', algorithm: 'CPU Float32 reference', sources: family === 'phase-ocean' ? ['https://arxiv.org/abs/1512.02335'] : family === 'symbiotic-matter' ? ['https://arxiv.org/abs/2005.03742'] : [] },
 }));
 else atlas = JSON.parse(await readFile(resolve(root, 'atlas/renaissance.json'), 'utf8'));
+if (record) {
+  const discovered = JSON.parse(await readFile(resolve(root, 'atlas/renaissance-discovery.json'), 'utf8'));
+  for (const definition of discovered) atlas.push(createExperiment(definition.family, definition));
+}
 await mkdir(resolve(out, 'frames'), { recursive: true }); await mkdir(resolve(out, 'checkpoints'), { recursive: true });
+if (record) await mkdir(resolve(root, 'atlas/thumbnails'), { recursive: true });
 let sourceCommit = 'unavailable'; try { sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(); } catch {}
 const sourceFiles = {};
 for (const file of (await readdir(resolve(root, 'src/engine'))).filter(x => x.endsWith('.mjs') && x !== 'continuity.mjs').sort()) sourceFiles[`src/engine/${file}`] = createHash('sha256').update(await readFile(resolve(root, 'src/engine', file))).digest('hex');
@@ -73,9 +79,11 @@ for (const definition of atlas) {
     observations.push({ tick, hash, metrics, sampleLag: observations.length ? tick - observations.at(-1).tick : 0 });
     if (tick === definition.steps) {
       observedHash = hash;
+      if (definition.provenance.sourceObservationHash && definition.provenance.sourceObservationHash !== hash) throw new Error(`Discovered source changed: ${definition.id}`);
       const checkpoint = world.snapshot(), restored = restoreWorld(JSON.parse(JSON.stringify(checkpoint))), direct = restoreWorld(checkpoint);
       restored.step(71); direct.step(71); if (restored.hash() !== direct.hash()) throw new Error(`Continuation mismatch: ${definition.id}`);
       await writeFile(resolve(out, 'checkpoints', `${definition.id}.json`), JSON.stringify(checkpoint) + '\n');
+      if (record) await writeFile(resolve(root, 'atlas/thumbnails', `${definition.id}.png`), encodePNG(world.width, world.height, colorize(world, definition.render), 2));
       if (record) { definition.provenance.stateHash = hash; definition.observation = { tick, stateHash: hash, metrics }; }
       else if (definition.provenance.stateHash !== hash) throw new Error(`Recorded hash mismatch: ${definition.id}: ${hash}`);
     }

@@ -20,16 +20,18 @@ try{
  page.on('pageerror',e=>report.errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))report.network.push(r.url());});
  await page.goto(pathToFileURL(artifact).href);
  await page.waitForFunction(()=>{if(document.documentElement.dataset.ready==='true'){microcosmLab.setPlaying(false);return true;}},null,{timeout:120000});check('standalone-launch');
- for(const family of Object.keys(FAMILIES)){
-  const definition=createExperiment(family,{width:32,height:32,seed:314159,steps:0}),expected=createWorld(definition);expected.step(64);
+ const cases=[...Object.keys(FAMILIES).map(family=>({family})),...['lenia','symbiotic-matter'].map(family=>({family,numerics:{schemaVersion:1,convolution:'fft64-v1'}}))];
+ for(const {family,numerics} of cases){
+  const definition=createExperiment(family,{width:32,height:32,seed:314159,steps:0,...(numerics?{numerics}:{})}),expected=createWorld(definition);expected.step(64);
   const result=await page.evaluate(async d=>{await microcosmLab.loadWorld(d,{warm:false,play:false});microcosmLab.step(64);const w=microcosmLab.world,checkpoint=w.snapshot();microcosmLab.step(12);return {checkpoint,future:w.hash()};},definition);
   const native=expected.snapshot();let maxAbs=0;
   for(const key of Object.keys(native.fields))for(let i=0;i<native.fields[key].length;i++)maxAbs=Math.max(maxAbs,Math.abs(native.fields[key][i]-result.checkpoint.fields[key][i]));
   if(native.agents)for(const key of Object.keys(native.agents))for(let i=0;i<native.agents[key].length;i++)maxAbs=Math.max(maxAbs,Math.abs(native.agents[key][i]-result.checkpoint.agents[key][i]));
   assert.ok(maxAbs<=2e-5,`${family} browser/Node maximum difference ${maxAbs}`);
   const continued=await page.evaluate(async checkpoint=>{await microcosmLab.loadWorld(null,{checkpoint,play:false});microcosmLab.step(12);return microcosmLab.world.hash();},result.checkpoint);
-  assert.equal(continued,result.future,`${family} exact browser continuation`);check('browser-headless-and-continuation',{family,maxAbs,exactAt64:restoreWorld(result.checkpoint).hash()===expected.hash()});
+  assert.equal(continued,result.future,`${family} exact browser continuation`);check('browser-headless-and-continuation',{family,backend:numerics?.convolution||'direct',maxAbs,exactAt64:restoreWorld(result.checkpoint).hash()===expected.hash()});
  }
+ await page.click('#new-experiment');await page.selectOption('#new-family','lenia');await page.selectOption('#new-width','64');await page.selectOption('#new-height','64');await page.selectOption('#new-convolution','fft64-v1');await page.selectOption('#new-boundary','reflect');assert.equal(await page.inputValue('#new-convolution'),'direct');await page.selectOption('#new-boundary','wrap');await page.selectOption('#new-convolution','fft64-v1');await page.click('#new-form button[type="submit"]');await page.waitForFunction(()=>microcosmLab.world.definition.numerics?.convolution==='fft64-v1');await page.evaluate(()=>microcosmLab.setPlaying(false));assert.equal(await page.evaluate(()=>microcosmLab.world.definition.schemaVersion),2);check('explicit-fft-creation-and-versioned-persistence');
  await page.click('#new-experiment');await page.selectOption('#new-family','phase-ocean');await page.selectOption('#new-width','64');await page.selectOption('#new-height','64');await page.click('#new-form button[type="submit"]');
  await page.waitForFunction(()=>microcosmLab.world.definition.family==='phase-ocean'&&!document.querySelector('#loading-overlay:not([hidden])'));
  await page.evaluate(()=>microcosmLab.setPlaying(false));await page.selectOption('#paint-channel','intrinsic');
@@ -38,7 +40,7 @@ try{
  await page.click('#pin-world');await page.check('#comparison-sync');const pairedBox=await page.locator('#world-canvas').boundingBox();await page.mouse.click(pairedBox.x+pairedBox.width*.6,pairedBox.y+pairedBox.height*.5);
  for(let i=0;i<4;i++)await page.click('#step-world');assert.ok((await page.evaluate(()=>microcosmLab.session.events.length))>=3);
  await page.click('#tab-record');const downloading=page.waitForEvent('download');await page.click('#save-session');const saved=resolve(out,'edited-session.json');await(await downloading).saveAs(saved);
- const sessionDoc=JSON.parse(await readFile(saved,'utf8'));assert.equal(replaySession(sessionDoc).hash,sessionDoc.finalHash);check('real-field-parameter-session-and-comparison',{events:sessionDoc.events.length,clock:sessionDoc.elapsedTime});
+ const sessionDoc=JSON.parse(await readFile(saved,'utf8'));assert.equal(replaySession(sessionDoc).hash,sessionDoc.finalHash);check('real-field-parameter-session-and-comparison',{events:sessionDoc.events.length,clock:sessionDoc.elapsedTime});await page.click('#verify-history');await page.waitForFunction(()=>document.querySelector('#replay-status').textContent.startsWith('Exact replay verified'));check('actual-cancellable-history-verifier');
  const original=await page.evaluate(()=>{const h=microcosmLab.world.hash();microcosmLab.world.step=function(){this.field[0]=NaN;this.tick++;throw new Error('qualification partial step');};return h;});
  await page.click('#step-world');assert.equal(await page.evaluate(()=>microcosmLab.world.hash()),original);assert.equal(await page.evaluate(()=>microcosmLab.session.status),'recovered');await page.click('#step-world');check('actual-ui-partial-step-recovery');
  await page.screenshot({path:resolve(out,'workbench.png'),fullPage:true});
@@ -46,7 +48,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('#discovery-status').textContent.startsWith('Campaign complete'),null,{timeout:120000});
  const archiveDownload=page.waitForEvent('download');await page.click('#export-campaign');await(await archiveDownload).saveAs(resolve(out,'discovery-archive.json'));
  const archive=JSON.parse(await readFile(resolve(out,'discovery-archive.json'),'utf8'));assert.equal(archive.status,'complete');assert.equal(archive.results.length,6);check('offline-quality-diversity-worker',{candidates:archive.results.length,archiveCells:Object.keys(archive.archive).length});
- await page.screenshot({path:resolve(out,'discovery.png'),fullPage:true});await page.click('[data-close="discovery-dialog"]');
+ await page.selectOption('#archive-family','phase-ocean');assert.equal(await page.locator('#archive-map-box').isVisible(),true);check('interactive-behavioural-archive-map');await page.screenshot({path:resolve(out,'discovery.png'),fullPage:true});await page.locator('.discovery-card-body button').filter({hasText:'Mutate & compare'}).first().click();assert.equal(await page.isChecked('#comparison-sync'),true);assert.ok(await page.evaluate(()=>microcosmLab.world.definition.provenance.mutation));await page.click('#step-world');check('searched-world-mutation-and-paired-evolution');
  await page.setViewportSize({width:900,height:900});await page.screenshot({path:resolve(out,'compact-layout.png'),fullPage:true});
  assert.equal(report.network.length,0);assert.equal(report.errors.length,0);check('offline-zero-network-and-no-page-errors');report.status='passed';
 }catch(error){report.status='failed';report.failure={message:error.message,stack:error.stack};if(page)try{await page.screenshot({path:resolve(out,'failure.png'),fullPage:true});await writeFile(resolve(out,'failure-dom.html'),await page.content());}catch{}throw error;}

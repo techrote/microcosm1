@@ -162,7 +162,7 @@ export function restoreSession(input) {
   finite(input.elapsedTime, 'Session time', 0, Number.MAX_VALUE); finite(input.originTime, 'Recording origin time', 0, input.elapsedTime);
   if (typeof input.timeFromSeed !== 'boolean') throw new Error('Session time origin is missing');
   const world = restoreWorld(input.checkpoint), originWorld = restoreWorld(input.origin), a = world.definition, b = originWorld.definition;
-  if (a.family !== b.family || a.width !== b.width || a.height !== b.height || a.seed !== b.seed || a.boundary !== b.boundary || originWorld.tick > world.tick) throw new Error('Recording origin belongs to another world');
+  if (a.family !== b.family || a.width !== b.width || a.height !== b.height || a.seed !== b.seed || a.boundary !== b.boundary || a.numerics?.convolution !== b.numerics?.convolution || originWorld.tick > world.tick) throw new Error('Recording origin belongs to another world or numerical implementation');
   if (!Array.isArray(input.events) || input.events.length > SESSION_LIMITS.events) throw new Error('Invalid intervention history length');
   let lastTick = input.origin.tick, lastTime = input.originTime;
   for (const event of input.events) {

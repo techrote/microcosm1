@@ -9,6 +9,12 @@ const SCHEMA = 'microcosm/quality-diversity';
 const clone = value => JSON.parse(JSON.stringify(value));
 const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, value));
 const pause = () => new Promise(resolve => setTimeout(resolve, 0));
+const descriptorAxes = (family, objective) => ({
+  'phase-ocean': ['localCoherence', 'defects'], 'chemical-weather': ['resourceContrast', 'coarseOrganization'],
+  'symbiotic-matter': ['coexistence', 'populationMass'], 'memory-excitable': ['storedHistory', 'historyContrast'],
+  'foraging-garden': objective === 'persistent-resource-network' ? ['minimumConnectivity', 'maximumCoverage']
+    : objective === 'resource-network' ? ['sourceConnectivity', 'trailCoverage'] : ['feedingFraction', 'exploredSites'],
+}[family] ?? ['occupancy', 'temporalChange']);
 const canonical = value => Array.isArray(value) ? `[${value.map(canonical).join(',')}]`
   : value && typeof value === 'object' ? `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}` : JSON.stringify(value);
 
@@ -136,8 +142,9 @@ export function validateQualityDiversityConfig(input = {}) {
   const mutationStrength = finite(input.mutationStrength, 0.16, 0, 1, 'mutationStrength');
   const resampleProbability = finite(input.resampleProbability, 0.2, 0, 1, 'resampleProbability');
   const objective = input.objective ?? 'persistent-structure';
-  if (!['persistent-structure', 'dynamic-structure', 'perturbation-resilience', 'resource-network'].includes(objective)) throw new RangeError('Unknown quality objective.');
-  if (objective === 'resource-network' && families.some(family => family !== 'foraging-garden')) throw new RangeError('Resource-network objective requires the foraging family.');
+  if (!['persistent-structure', 'dynamic-structure', 'perturbation-resilience', 'resource-network', 'persistent-resource-network'].includes(objective)) throw new RangeError('Unknown quality objective.');
+  if (objective.endsWith('resource-network') && families.some(family => family !== 'foraging-garden')) throw new RangeError('Resource-network objective requires the foraging family.');
+  if (objective === 'persistent-resource-network' && (steps < 4 || sampleEvery > Math.floor(steps / 4))) throw new RangeError('Persistent network selection needs at least three late-window observations.');
   if (objective === 'perturbation-resilience' && !challengeSteps) throw new RangeError('Resilience search requires a nonzero challengeSteps horizon.');
   const ranges = input.ranges ?? {};
   object(ranges, 'ranges');
@@ -153,6 +160,10 @@ export function validateQualityDiversityConfig(input = {}) {
   if (!Array.isArray(bases) || bases.length > 128) throw new RangeError('At most 128 base definitions are supported.');
   const validatedBases = bases.map(validateExperiment);
   if (validatedBases.some(base => !families.includes(base.family))) throw new RangeError('Base family is outside this campaign.');
+  for (const base of validatedBases) {
+    try { validateExperiment({ ...base, width, height }); }
+    catch (error) { throw new RangeError(`Base ${base.id} is incompatible with the campaign grid or boundary: ${error.message}`); }
+  }
   const id = input.id ?? `renaissance-${seed}`;
   if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,80}$/.test(id)) throw new RangeError('Campaign id must contain 1–80 letters, digits, underscores or dashes.');
   if (input.varyInitializations !== undefined && typeof input.varyInitializations !== 'boolean') throw new TypeError('varyInitializations must be boolean.');
@@ -172,7 +183,8 @@ export function createQualityDiversity(input = {}) {
 
 function candidateKey(definition) {
   return discoveryIdentity({ family: definition.family, width: definition.width, height: definition.height, boundary: definition.boundary,
-    parameters: definition.parameters, initialization: definition.initialization, seed: definition.seed });
+    parameters: definition.parameters, initialization: definition.initialization, seed: definition.seed,
+    ...(definition.numerics ? { numerics: definition.numerics } : {}) });
 }
 
 export function mutateQualityCandidate(input, seed, strength = 0.16, overrides = {}, options = {}) {
@@ -244,7 +256,8 @@ function prepareCandidate(state) {
   const world = createWorld(definition);
   state.pending = { index, id, definition, identity: candidateKey(definition), parent: parentId, operations, stage: 'evolve',
     world: world.snapshot(), previousField: Array.from(world.field), previousTick: 0,
-    samples: [{ tick: 0, activityInterval: 0, ...measureWorld(world), model: measureRenaissance(world) }] };
+    samples: [{ tick: 0, activityInterval: 0, ...measureWorld(world), model: measureRenaissance(world),
+      ...(config.objective === 'persistent-resource-network' ? { network: measureForagingNetwork(world) } : {}) }] };
   return world;
 }
 
@@ -257,7 +270,7 @@ function finalizeCandidate(state, world, control, changed) {
   const temporalChange = late.reduce((sum, sample) => sum + sample.activity, 0) / Math.max(1, late.length);
   let descriptors = { occupancy: metrics.occupancy, temporalChange: clamp(Math.sqrt(Math.max(0, temporalChange)) * 2, 0, 1) };
   let quality = interestScore(metrics) * (0.35 + 0.65 * persistence);
-  let network = null;
+  let network = null, networkPersistence = null;
   const family = pending.definition.family;
   if (family === 'phase-ocean') {
     // Phase histograms have an arbitrary cut at one turn; use circular measures.
@@ -275,13 +288,27 @@ function finalizeCandidate(state, world, control, changed) {
   } else if (family === 'foraging-garden') {
     descriptors = { feedingFraction: clamp(model.meanIntake / Math.max(1e-12, world.parameters.consumption), 0, 1), exploredSites: model.activeSiteFraction };
     quality *= 0.25 + 0.75 * descriptors.feedingFraction;
-    if (config.objective === 'resource-network') {
+    if (config.objective.endsWith('resource-network')) {
       network = measureForagingNetwork(world);
       const sparse = clamp(1 - network.trailCoverage / 0.7, 0, 1);
       quality = (0.6 * network.sourceConnectivity + 0.25 * network.remoteTrailShare + 0.15 * descriptors.feedingFraction)
         * sparse * (0.3 + 0.7 * clamp(network.remoteTrafficFraction * 4, 0, 1));
       descriptors = { sourceConnectivity: network.sourceConnectivity, trailCoverage: network.trailCoverage };
       if (!['extinct', 'uniform', 'unbounded'].includes(classification)) classification = network.sourceConnectivity > 0 ? 'source-linked-trails' : 'source-bound-feeding';
+      if (config.objective === 'persistent-resource-network') {
+        const observed = pending.samples.filter(sample => sample.tick >= config.steps / 2);
+        networkPersistence = { windowStart: config.steps / 2, observations: observed.length,
+          minimumConnectivity: Math.min(...observed.map(sample => sample.network.sourceConnectivity)),
+          meanConnectivity: observed.reduce((sum, sample) => sum + sample.network.sourceConnectivity, 0) / observed.length,
+          maximumCoverage: Math.max(...observed.map(sample => sample.network.trailCoverage)),
+          minimumRemoteTraffic: Math.min(...observed.map(sample => sample.network.remoteTrafficFraction)),
+          meanFeeding: observed.reduce((sum, sample) => sum + clamp(sample.model.meanIntake / Math.max(1e-12, world.parameters.consumption), 0, 1), 0) / observed.length };
+        const p = networkPersistence;
+        quality = (0.65 * p.minimumConnectivity + 0.2 * p.meanConnectivity + 0.15 * p.meanFeeding)
+          * clamp(1 - p.maximumCoverage / 0.7, 0, 1) * (0.3 + 0.7 * clamp(p.minimumRemoteTraffic * 4, 0, 1));
+        descriptors = { minimumConnectivity: p.minimumConnectivity, maximumCoverage: p.maximumCoverage };
+        if (classification === 'source-linked-trails' && p.minimumConnectivity > 0.5 && p.minimumRemoteTraffic > 0) classification = 'persistent-source-linked-trails';
+      }
     }
   }
   if (config.objective === 'dynamic-structure') quality *= 0.25 + 0.75 * clamp(Math.sqrt(Math.max(0, temporalChange)) * 2, 0, 1);
@@ -296,7 +323,7 @@ function finalizeCandidate(state, world, control, changed) {
   const result = { index: pending.index, id: pending.id, identity: pending.identity, definition: pending.definition,
     parent: pending.parent, operations: pending.operations, status: 'ok', classification, metrics,
     features: featureVector(metrics), descriptors, persistence, quality, cell, hash: world.hash(), samples: pending.samples,
-    response, ...(network ? { network } : {}), disposition: ['extinct', 'uniform', 'unbounded'].includes(classification) ? 'REJECT' : 'CANDIDATE' };
+    response, ...(network ? { network } : {}), ...(networkPersistence ? { networkPersistence } : {}), disposition: ['extinct', 'uniform', 'unbounded'].includes(classification) ? 'REJECT' : 'CANDIDATE' };
   const incumbentIndex = state.archive[cell], incumbent = incumbentIndex === undefined ? null : state.results[incumbentIndex];
   const accepted = result.disposition !== 'REJECT' && quality > 0 && (!incumbent || quality > incumbent.quality);
   result.archiveAccepted = accepted;
@@ -333,6 +360,7 @@ export function validateQualityDiversityCheckpoint(input) {
   integer(input.rngState, undefined, 0, 0xffffffff, 'rngState');
   integer(input.nextIndex, undefined, 0, config.candidates, 'nextIndex');
   if (!Array.isArray(input.results) || input.results.length !== input.nextIndex || !Array.isArray(input.archiveHistory)) throw new RangeError('Incomplete result history.');
+  const reconstructedArchive = {}, reconstructedHistory = [], identities = new Set();
   for (let index = 0; index < input.results.length; index++) {
     const result = input.results[index];
     if (result.index !== index || result.definition?.family !== config.families[index % config.families.length]) throw new RangeError('Result order violates family scheduling.');
@@ -340,12 +368,34 @@ export function validateQualityDiversityCheckpoint(input) {
     if (result.identity !== candidateKey(result.definition)) throw new RangeError('Candidate identity differs from its definition.');
     if (!['ok', 'failed'].includes(result.status)) throw new RangeError('Unknown candidate status.');
     if (result.status === 'ok' && (!Number.isFinite(result.quality) || result.quality < 0 || !result.descriptors || Object.values(result.descriptors).length !== 2 || Object.values(result.descriptors).some(value => !Number.isFinite(value) || value < 0 || value > 1))) throw new RangeError('Invalid candidate measurements.');
+    if (result.id !== result.definition.id || identities.has(result.id)) throw new RangeError('Candidate identifiers must be unique and match their definitions.');
+    identities.add(result.id);
+    if (result.status === 'failed') {
+      if (result.archiveAccepted !== false) throw new RangeError('A failed candidate cannot enter the archive.');
+      continue;
+    }
+    const bin = value => Math.min(config.bins - 1, Math.floor(value * config.bins));
+    const axes = descriptorAxes(result.definition.family, config.objective);
+    if (axes.some(axis => !Object.hasOwn(result.descriptors, axis))) throw new RangeError('Candidate descriptor axes differ from the family model.');
+    const cell = `${result.definition.family}:${axes.map(axis => bin(result.descriptors[axis])).join(':')}`;
+    if (result.cell !== cell) throw new RangeError('Descriptor values do not match the recorded archive cell.');
+    const incumbent = reconstructedArchive[cell] === undefined ? null : input.results[reconstructedArchive[cell]];
+    const accepted = result.disposition !== 'REJECT' && result.quality > 0 && (!incumbent || result.quality > incumbent.quality);
+    if (result.archiveAccepted !== accepted) throw new RangeError('Candidate acceptance differs from its recorded comparison.');
+    if (accepted) {
+      reconstructedArchive[cell] = index;
+      reconstructedHistory.push({ evaluation: index + 1, cell, previous: incumbent?.id ?? null, candidate: result.id,
+        quality: result.quality, occupied: Object.keys(reconstructedArchive).length });
+    }
+    if (!Array.isArray(result.samples) || !result.samples.length || result.samples[0].tick !== 0 || result.samples.at(-1).tick !== config.steps || canonical(result.metrics) !== canonical(result.samples.at(-1))) throw new RangeError('Candidate measurement history is incomplete.');
   }
   object(input.archive, 'archive');
   for (const [cell, index] of Object.entries(input.archive)) {
     integer(index, undefined, 0, input.results.length - 1, 'archive result');
     if (input.results[index].cell !== cell || input.results[index].status !== 'ok' || input.results[index].disposition === 'REJECT') throw new RangeError('Archive references a mismatched candidate.');
   }
+  if (canonical(input.archive) !== canonical(reconstructedArchive) || canonical(input.archiveHistory) !== canonical(reconstructedHistory)) throw new RangeError('Archive or archive evolution differs from the complete result history.');
+  if (!['ready', 'running', 'paused', 'complete'].includes(input.status) || input.status === 'complete' && (input.nextIndex !== config.candidates || input.pending)) throw new RangeError('Inconsistent campaign completion status.');
   if (input.pending) {
     const pending = input.pending;
     if (pending.index !== input.nextIndex || pending.definition?.family !== config.families[input.nextIndex % config.families.length] || pending.identity !== candidateKey(pending.definition)) throw new RangeError('Pending candidate identity differs.');
@@ -356,6 +406,7 @@ export function validateQualityDiversityCheckpoint(input) {
     if (pending.stage === 'challenge') {
       const control = restoreWorld(pending.control), changed = restoreWorld(pending.changed);
       if (world.tick !== config.steps || control.tick !== changed.tick || control.tick < config.steps || control.tick > config.steps + config.challengeSteps) throw new RangeError('Invalid challenge continuation.');
+      if (discoveryIdentity(control.definition) !== discoveryIdentity(pending.definition) || discoveryIdentity(changed.definition) !== discoveryIdentity(pending.definition)) throw new RangeError('Challenge world definitions differ from their recorded candidate.');
     }
   }
   return clone({ ...input, config });
@@ -395,7 +446,8 @@ export async function runQualityDiversity(input = {}, hooks = {}) {
         if (world.tick === nextSample) {
           const metrics = measureWorld(world, pending.previousField);
           if (!metrics.finite || !metrics.bounded) throw new Error('Candidate left its declared numerical domain.');
-          pending.samples.push({ tick: world.tick, activityInterval: world.tick - pending.previousTick, ...metrics, model: measureRenaissance(world, pending.previousField) });
+          pending.samples.push({ tick: world.tick, activityInterval: world.tick - pending.previousTick, ...metrics, model: measureRenaissance(world, pending.previousField),
+            ...(config.objective === 'persistent-resource-network' ? { network: measureForagingNetwork(world) } : {}) });
           pending.previousTick = world.tick; pending.previousField = Array.from(world.field);
         }
         if (world.tick === config.steps) {
@@ -444,7 +496,8 @@ export async function evaluateQualityCandidate(input, options = {}, hooks = {}) 
   state.pending = { index: 0, id: definition.id, definition, identity: candidateKey(definition),
     parent: definition.provenance?.parent ?? null, operations: definition.provenance?.operations ?? [], stage: 'evolve',
     world: world.snapshot(), previousField: Array.from(world.field), previousTick: 0,
-    samples: [{ tick: 0, activityInterval: 0, ...measureWorld(world), model: measureRenaissance(world) }] };
+    samples: [{ tick: 0, activityInterval: 0, ...measureWorld(world), model: measureRenaissance(world),
+      ...(state.config.objective === 'persistent-resource-network' ? { network: measureForagingNetwork(world) } : {}) }] };
   const result = await runQualityDiversity(state, hooks);
   if (result.status !== 'complete') return { status: 'paused', continuation: result };
   return result.results[0];

@@ -23,9 +23,19 @@ function textValue(value,key,fallback,max=4000) {
   if(typeof value!=='string'||value.length>max) throw new TypeError(`${key} must be a string of at most ${max} characters`);
   return value;
 }
+export function validateNumerics(input,family,width,height,boundary) {
+  if(input===undefined)return undefined;
+  if(!plain(input))throw new TypeError('numerics must be an object');
+  if(Object.keys(input).some(key=>!['schemaVersion','convolution'].includes(key)))throw new RangeError('Unknown numerical implementation option');
+  if(input.schemaVersion!==1||input.convolution!=='fft64-v1')throw new RangeError('Unsupported numerical implementation; expected fft64-v1 schemaVersion 1');
+  if(!['lenia','symbiotic-matter'].includes(family))throw new RangeError('FFT convolution is supported only for continuous cellular matter');
+  if(boundary!=='wrap')throw new RangeError('FFT convolution requires wrapped boundaries');
+  if((width&(width-1))!==0||(height&(height-1))!==0)throw new RangeError('FFT convolution requires power-of-two width and height');
+  return {schemaVersion:1,convolution:'fft64-v1'};
+}
 export function validateExperiment(input) {
   if(!plain(input)) throw new TypeError('Experiment must be an object');
-  if(input.schemaVersion!==1) throw new RangeError(`Unsupported experiment schemaVersion: ${input.schemaVersion}`);
+  if(input.schemaVersion!==1&&input.schemaVersion!==2) throw new RangeError(`Unsupported experiment schemaVersion: ${input.schemaVersion}`);
   if(input.engineVersion!==ENGINE_VERSION) throw new RangeError(`Unsupported engineVersion: ${input.engineVersion}; expected ${ENGINE_VERSION}`);
   const family=input.family;
   if(typeof family!=='string'||!Object.hasOwn(FAMILIES,family)) throw new RangeError(`Unknown simulation family: ${String(family)}`);
@@ -33,6 +43,8 @@ export function validateExperiment(input) {
   const width=finite(input.width,'width',16,512,true),height=finite(input.height,'height',16,512,true),seed=finite(input.seed,'seed',0,0xffffffff,true);
   const boundary=input.boundary??'wrap';
   if(boundary!=='wrap'&&boundary!=='reflect') throw new RangeError('boundary must be wrap or reflect');
+  const numerics=validateNumerics(input.numerics,family,width,height,boundary);
+  if(input.schemaVersion===2&&!numerics)throw new RangeError('Experiment schemaVersion 2 requires an explicit numerical implementation');
   const parameters=validateParameters(family,input.parameters);
   const initial=input.initialization??{};
   if(!plain(initial)) throw new TypeError('initialization must be an object');
@@ -53,7 +65,7 @@ export function validateExperiment(input) {
   const provenance=input.provenance??{};
   if(!plain(provenance)) throw new TypeError('provenance must be an object');
   if(input.tags!==undefined&&(!Array.isArray(input.tags)||input.tags.length>40||input.tags.some(t=>typeof t!=='string'||t.length>100))) throw new TypeError('tags must be an array of short strings');
-  return jsonClone({...input,schemaVersion:1,engineVersion:ENGINE_VERSION,id:textValue(input.id,'id',`${family}-${seed}`,128),name:textValue(input.name,'name',info.name,200),description:textValue(input.description,'description',info.description),family,seed,width,height,boundary,parameters,initialization:{...initial,kind,density},render:{...rendering,palette,channel,mode,gain},steps,provenance});
+  return jsonClone({...input,schemaVersion:numerics?2:1,engineVersion:ENGINE_VERSION,id:textValue(input.id,'id',`${family}-${seed}`,128),name:textValue(input.name,'name',info.name,200),description:textValue(input.description,'description',info.description),family,seed,width,height,boundary,...(numerics?{numerics}:{}),parameters,initialization:{...initial,kind,density},render:{...rendering,palette,channel,mode,gain},steps,provenance});
 }
 export function createExperiment(family='gray-scott',overrides={}) {
   if(!plain(overrides)) throw new TypeError('Experiment overrides must be an object');

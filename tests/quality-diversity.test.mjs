@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createExperiment, createWorld, restoreWorld } from '../src/engine/index.mjs';
-import { createQualityDiversity, runQualityDiversity, validateQualityDiversityCheckpoint, mutateQualityCandidate, archiveDefinitions, measureForagingNetwork } from '../src/discovery/quality-diversity.mjs';
+import { createQualityDiversity, runQualityDiversity, evaluateQualityCandidate, validateQualityDiversityCheckpoint, mutateQualityCandidate, archiveDefinitions, measureForagingNetwork } from '../src/discovery/quality-diversity.mjs';
 import { runPerturbationStudy, compareFields } from '../src/discovery/perturbation.mjs';
 
 const config = { id: 'qd-continuity', seed: 7809, families: ['cyclic', 'gray-scott'], candidates: 8,
@@ -123,4 +123,83 @@ test('network-specific foraging campaign and initialization exploration resume e
   const full = await runQualityDiversity(config);
   assert.deepEqual(await runQualityDiversity(partial), full);
   assert.ok(full.results.every(result => result.network && Object.keys(result.descriptors).includes('sourceConnectivity')));
+});
+
+test('network measurements explicitly distinguish wrap-edge connectivity', () => {
+  const world = createWorld(createExperiment('foraging-garden', { width: 16, height: 16, parameters: { agentCount: 32 } }));
+  for (const field of Object.values(world.fields)) field.fill(0);
+  world.fields.supply[8 * 16 + 1] = 1; world.fields.supply[8 * 16 + 14] = 1;
+  for (const x of [0, 1, 14, 15]) world.fields.trail[8 * 16 + x] = 0.8;
+  assert.equal(measureForagingNetwork(world, { wrapEdges: true }).persistentConnectivity, 1);
+  assert.equal(measureForagingNetwork(world, { wrapEdges: false }).sourceConnectivity, 0);
+  assert.throws(() => measureForagingNetwork(world, { wrapEdges: 'yes' }));
+});
+
+test('exact candidate evaluation reproduces saved metrics and challenge without parameter resampling', async () => {
+  const options = { ...config, families: ['phase-ocean', 'foraging-garden'], candidates: 2, challengeSteps: 9 };
+  const report = await runQualityDiversity(options);
+  for (const candidate of report.results) {
+    const replay = await evaluateQualityCandidate(candidate.definition, report.config);
+    for (const key of ['metrics', 'response', 'hash', 'samples', 'quality', 'descriptors']) assert.deepEqual(replay[key], candidate[key]);
+    assert.deepEqual(replay.definition, candidate.definition);
+  }
+  let batches = 0;
+  const paused = await evaluateQualityCandidate(report.results[0].definition, report.config,
+    { shouldStop: () => batches >= 2, onProgress: () => batches++ });
+  assert.equal(paused.status, 'paused');
+  const resumed = await runQualityDiversity(JSON.parse(JSON.stringify(paused.continuation)));
+  assert.equal(resumed.results[0].hash, report.results[0].hash);
+});
+
+test('archive admission reconstructs all winner replacements and rejects edited evidence', async () => {
+  const report = await runQualityDiversity(config);
+  assert.ok(report.archiveHistory.length > 0);
+  const edits = [
+    copy => { delete copy.archive[Object.keys(copy.archive)[0]]; },
+    copy => copy.archiveHistory.pop(),
+    copy => copy.archiveHistory[0].quality++,
+    copy => { copy.results[0].archiveAccepted = !copy.results[0].archiveAccepted; },
+    copy => { copy.results[1].id = copy.results[0].id; copy.results[1].definition.id = copy.results[0].id; },
+    copy => { const descriptors = copy.results[0].descriptors; const key = Object.keys(descriptors)[0]; descriptors.unknown = descriptors[key]; delete descriptors[key]; },
+    copy => copy.results[0].samples.pop(),
+  ];
+  for (const edit of edits) { const copy = structuredClone(report); edit(copy); assert.throws(() => validateQualityDiversityCheckpoint(copy)); }
+  const sort = value => Array.isArray(value) ? value.map(sort) : value && typeof value === 'object'
+    ? Object.fromEntries(Object.keys(value).sort().map(key => [key, sort(value[key])])) : value;
+  assert.doesNotThrow(() => validateQualityDiversityCheckpoint(sort(report)), 'JSON object key order has no meaning for archive admission');
+});
+
+test('persistent network selection measures a late window and resumes exact observation histories', async () => {
+  const base = createExperiment('foraging-garden', { width: 16, height: 16, boundary: 'reflect', parameters: { agentCount: 32 } });
+  const options = { id: 'persistent-interior', families: ['foraging-garden'], candidates: 3, width: 16, height: 16,
+    steps: 32, sampleEvery: 4, batchTicks: 2, objective: 'persistent-resource-network', bases: [base] };
+  const partial = await runQualityDiversity(options, { maxEvaluations: 1 }), full = await runQualityDiversity(options);
+  assert.deepEqual(await runQualityDiversity(partial), full);
+  for (const candidate of full.results) {
+    const observed = candidate.samples.filter(sample => sample.tick >= 16);
+    assert.equal(candidate.networkPersistence.observations, observed.length);
+    assert.equal(candidate.descriptors.minimumConnectivity, Math.min(...observed.map(sample => sample.network.sourceConnectivity)));
+    assert.equal(candidate.descriptors.maximumCoverage, Math.max(...observed.map(sample => sample.network.trailCoverage)));
+    assert.equal(candidate.definition.boundary, 'reflect');
+    assert.equal((await evaluateQualityCandidate(candidate.definition, full.config)).quality, candidate.quality);
+  }
+  assert.throws(() => createQualityDiversity({ ...options, sampleEvery: 16 }));
+});
+
+test('optional FFT numerics participates in candidate identity and survives discovery lineage', async () => {
+  const numerics = { schemaVersion: 1, convolution: 'fft64-v1' };
+  const base = createExperiment('lenia', { width: 16, height: 16, numerics });
+  assert.deepEqual(mutateQualityCandidate(base, 144).definition.numerics, numerics);
+  const config = { id: 'fft-discovery', families: ['lenia'], candidates: 2, width: 16, height: 16, steps: 8, sampleEvery: 2, bases: [base] };
+  const report = await runQualityDiversity(config);
+  for (const candidate of report.results) {
+    assert.deepEqual(candidate.definition.numerics, numerics);
+    const replay = await evaluateQualityCandidate(candidate.definition, report.config);
+    assert.equal(replay.hash, candidate.hash);
+    const direct = structuredClone(candidate.definition); delete direct.numerics; direct.schemaVersion = 1;
+    assert.notEqual((await evaluateQualityCandidate(direct, report.config)).identity, candidate.identity);
+  }
+  const forged = structuredClone(report); delete forged.results[0].definition.numerics;
+  assert.throws(() => validateQualityDiversityCheckpoint(forged));
+  assert.throws(() => createQualityDiversity({ ...config, width: 24 }), /incompatible/);
 });

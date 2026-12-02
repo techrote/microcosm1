@@ -1,4 +1,5 @@
 import { latticeIndex, clamp01 } from './rng.mjs';
+import { FFTConvolution } from './fft-convolution.mjs';
 export function lifeStep(world) {
   const {width:w,height:h,parameters:p,_xPrev:xl,_xNext:xr,_yPrev:yu,_yNext:yd}=world,a=world.fields.cells,b=world._buffers.cells;
   for(let y=0;y<h;y++) {const row=y*w,up=yu[y]*w,down=yd[y]*w;
@@ -31,9 +32,11 @@ export function buildLeniaKernel(world) {
     if(r<=1&&r>0) {const weight=Math.exp(-.5*((r-peak)/sigma)**2);offsets.push(dy*stride+dx);weights.push(weight);total+=weight;}
   }
   world._kernel={radius:R,stride,offsets:Int32Array.from(offsets),weights:Float64Array.from(weights,v=>v/total),padded:new Float32Array(stride*(h+2*R)),xMap:Int32Array.from({length:stride},(_,x)=>latticeIndex(x-R,w,world.definition.boundary)),yMap:Int32Array.from({length:h+2*R},(_,y)=>latticeIndex(y-R,h,world.definition.boundary))};
+  if(world.definition.numerics?.convolution==='fft64-v1')world._kernel.fft=new FFTConvolution(w,h,world._kernel);
 }
 export function leniaPotential(world) {
   const {width:w,height:h}=world,a=world.fields.mass,potential=world.fields.potential,k=world._kernel;
+  if(k.fft){k.fft.convolve(a,potential);return;}
   const {radius:R,stride,offsets,weights,padded,xMap,yMap}=k;
   for(let y=0;y<yMap.length;y++) {const source=yMap[y]*w,target=y*stride;for(let x=0;x<stride;x++) padded[target+x]=a[source+xMap[x]];}
   for(let y=0;y<h;y++) {const row=(y+R)*stride+R,target=y*w;

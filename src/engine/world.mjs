@@ -102,7 +102,7 @@ export class World {
   hash() {
     let h1=2166136261,h2=0x9e3779b9;
     const add=byte=>{h1=Math.imul(h1^byte,16777619);h2=Math.imul(h2^byte,0x85ebca6b);h2^=h2>>>13;};
-    const text=canonical({engine:ENGINE_VERSION,family:this.definition.family,width:this.width,height:this.height,boundary:this.definition.boundary,seed:this.definition.seed,tick:this.tick,parameters:this.parameters,rng:this._rng.state});
+    const text=canonical({engine:ENGINE_VERSION,family:this.definition.family,width:this.width,height:this.height,boundary:this.definition.boundary,seed:this.definition.seed,tick:this.tick,parameters:this.parameters,rng:this._rng.state,...(this.definition.numerics?{numerics:this.definition.numerics}:{})});
     for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);add(c&255);add(c>>>8);}
     for(const [name,array] of Object.entries({...this.fields,...(this.agents?{agentX:this.agents.x,agentY:this.agents.y,agentAngle:this.agents.angle}:{})}).sort(([a],[b])=>a.localeCompare(b))) {
       for(let i=0;i<name.length;i++) add(name.charCodeAt(i));

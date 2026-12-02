@@ -307,6 +307,8 @@ export function shell(){return `
 <input id="new-density" type="number" min="0" max="1" step="0.01" value="0.2" required>
 </label>
 </div>
+<label class="stacked-field"><span>Convolution implementation</span><select id="new-convolution"><option value="direct">Direct reference</option><option value="fft64-v1">FFT · explicit alternative</option></select></label>
+<p id="new-convolution-note" class="control-note">Direct reference preserves historical trajectories.</p>
 <p class="control-note">Larger worlds and broad convolution kernels require more CPU. 128–192 cells per side is a useful starting point.</p>
 <div class="modal-footer">
 <button type="button" id="random-seed" class="button quiet">Another seed</button>
@@ -340,7 +342,7 @@ export function shell(){return `
 </select>
 </label>
 <label class="stacked-field">
-<span>Quality objective</span><select id="discovery-objective"><option value="dynamic-structure">Dynamic structure</option><option value="persistent-structure">Persistent structure</option><option value="perturbation-resilience">Disturbance resilience</option><option value="resource-network">Source-linked foraging paths</option></select></label><label class="stacked-field"><span>Candidates</span>
+<span>Quality objective</span><select id="discovery-objective"><option value="dynamic-structure">Dynamic structure</option><option value="persistent-structure">Persistent structure</option><option value="perturbation-resilience">Disturbance resilience</option><option value="resource-network">Source-linked foraging paths</option><option value="persistent-resource-network">Persistent source-linked paths</option></select></label><label class="stacked-field"><span>Candidates</span>
 <select id="discovery-candidates">
 <option>6</option>
 <option selected>12</option>
@@ -374,12 +376,12 @@ export function shell(){return `
 <button id="run-discovery" class="button primary" type="submit">${icon('spark')}Launch search</button>
 <button id="stop-discovery" class="button quiet" type="button" hidden>Stop campaign</button>
 <button id="export-campaign" class="button quiet" type="button" disabled>${icon('download')}Export report</button>
-<button id="resume-discovery" class="button quiet" type="button" hidden>Resume archive</button><button id="import-campaign" class="button quiet" type="button">Import archive</button><input id="campaign-file" type="file" accept=".json" hidden><span id="discovery-status">Ready. Runs in a separate worker.</span>
+<button id="resume-discovery" class="button quiet" type="button" hidden>Resume archive</button><button id="import-campaign" class="button quiet" type="button">Import archive</button><input id="campaign-file" type="file" accept=".json,.gz" hidden><span id="discovery-status">Ready. Runs in a separate worker.</span>
 </div>
 <progress id="discovery-progress" max="1" value="0">
 </progress>
 </form>
-<div id="discovery-results" class="discovery-results">
+<div id="archive-controls" class="archive-controls" hidden><label>Archive family<select id="archive-family"><option value="all">All families · balanced view</option></select></label><button id="archive-previous" class="button quiet small" type="button">← Previous</button><span id="archive-page" class="control-note"></span><button id="archive-next" class="button quiet small" type="button">Next →</button><button id="archive-clear-selection" class="button quiet small" type="button" hidden>All retained cells</button></div><div id="archive-map-box" hidden><p id="archive-axes" class="control-note"></p><canvas id="archive-map" width="320" height="200" aria-label="Behavioural archive cells. Select an occupied cell to inspect its specimen."></canvas></div><div id="discovery-results" class="discovery-results">
 <div class="discovery-empty">
 <span class="large-orbit">
 </span>

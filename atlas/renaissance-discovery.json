@@ -1,0 +1,251 @@
+[
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "foraging-garden",
+    "seed": 629415587,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "resource-braid",
+    "name": "Resource Braid",
+    "description": "A search-discovered moving braid of trails links nutrient islands for portions of its recorded evolution. Feeding reinforcement and resource supply causally affect the pattern and measured intake. Connectivity changes over time; consumption occurs locally at agent arrivals.",
+    "parameters": {
+      "agentCount": 737,
+      "sensorDistance": 4.308921725,
+      "sensorAngle": 0.9223560559,
+      "turnAngle": 0.3520513574,
+      "speed": 1,
+      "wander": 0.04,
+      "trailSense": 1.885895566,
+      "nutrientSense": 0.5118397494,
+      "mobilityDependence": 0.2903945402,
+      "consumption": 0.08,
+      "foodTrail": 1.2,
+      "deposit": 0.01494682925,
+      "decay": 0.01295631122,
+      "trailDiffusion": 0.6,
+      "resourceDiffusion": 0.1016401937,
+      "recharge": 0.03197381298,
+      "resourceInitial": 0.25
+    },
+    "initialization": {
+      "kind": "islands",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "composite",
+      "gain": 1,
+      "channels": [
+        "resource",
+        "trail",
+        "activity"
+      ]
+    },
+    "steps": 1200,
+    "provenance": {
+      "campaign": "renaissance-resource-networks",
+      "candidate": 171,
+      "algorithm": "family-map-elites-1",
+      "searchSeed": 12022608,
+      "parent": "renaissance-resource-networks-0165",
+      "operations": [
+        {
+          "kind": "parameter",
+          "key": "sensorAngle",
+          "before": 1.009138244,
+          "after": 0.9223560559
+        },
+        {
+          "kind": "parameter",
+          "key": "trailSense",
+          "before": 1.740184158,
+          "after": 1.885895566
+        },
+        {
+          "kind": "parameter",
+          "key": "nutrientSense",
+          "before": 0.5251636555,
+          "after": 0.5118397494
+        },
+        {
+          "kind": "parameter",
+          "key": "mobilityDependence",
+          "before": 0.2882808813,
+          "after": 0.2903945402
+        },
+        {
+          "kind": "parameter",
+          "key": "consumption",
+          "before": 0.07886037261,
+          "after": 0.08
+        },
+        {
+          "kind": "parameter",
+          "key": "foodTrail",
+          "before": 1.143956457,
+          "after": 1.2
+        },
+        {
+          "kind": "parameter",
+          "key": "decay",
+          "before": 0.01359091479,
+          "after": 0.01295631122
+        },
+        {
+          "kind": "parameter",
+          "key": "recharge",
+          "before": 0.0314198908,
+          "after": 0.03197381298
+        },
+        {
+          "kind": "initial-seed",
+          "before": 1479652631,
+          "after": 629415587
+        }
+      ],
+      "mutationSeed": 629415587,
+      "mutationStrength": 0.18,
+      "kind": "search-derived",
+      "modelRevision": "1",
+      "sourceCandidate": "renaissance-resource-networks-0172",
+      "sourceDefinitionIdentity": "889132fba5371ccd",
+      "sourceObservationHash": "49156d1b96a466a2",
+      "confirmation": "campaigns/renaissance-network-confirmation/confirmation.json",
+      "ablations": "campaigns/renaissance-network-ablation/ablation.json"
+    },
+    "tags": [
+      "renaissance",
+      "foraging-garden",
+      "discovered",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "CANDIDATE",
+      "basis": "Exact saved search definition, recorded continuation, causal ablations and finite seed probes; source-linked trails are a measured spatial heuristic and do not demonstrate nutrient transport or optimized routing."
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "foraging-garden",
+    "seed": 205049614,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "parallel-gatherers",
+    "name": "Parallel Gatherers",
+    "description": "A search-discovered collective maintains parallel trail regions with continuing local nutrient intake. Some apparent links use the wrapped domain boundary. A five-thousand-tick holdout is retained, alongside seed variants and disabled-feedback controls.",
+    "parameters": {
+      "agentCount": 737,
+      "sensorDistance": 4.663288875,
+      "sensorAngle": 0.3748062878,
+      "turnAngle": 0.4959639832,
+      "speed": 1,
+      "wander": 0.04,
+      "trailSense": 1.593913212,
+      "nutrientSense": 0.506600997,
+      "mobilityDependence": 0.1609690834,
+      "consumption": 0.01521863889,
+      "foodTrail": 0.2710212419,
+      "deposit": 0.05425633689,
+      "decay": 0.02388628513,
+      "trailDiffusion": 0.6,
+      "resourceDiffusion": 0.05580113316,
+      "recharge": 0.008561430248,
+      "resourceInitial": 0.25
+    },
+    "initialization": {
+      "kind": "islands",
+      "density": 0.2995951809
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "composite",
+      "gain": 1,
+      "channels": [
+        "resource",
+        "trail",
+        "activity"
+      ]
+    },
+    "steps": 1200,
+    "provenance": {
+      "campaign": "renaissance-resource-networks",
+      "candidate": 76,
+      "algorithm": "family-map-elites-1",
+      "searchSeed": 12022608,
+      "parent": "renaissance-resource-networks-0003",
+      "operations": [
+        {
+          "kind": "parameter",
+          "key": "sensorAngle",
+          "before": 0.4008061071,
+          "after": 0.3748062878
+        },
+        {
+          "kind": "parameter",
+          "key": "turnAngle",
+          "before": 0.4850900973,
+          "after": 0.4959639832
+        },
+        {
+          "kind": "parameter",
+          "key": "trailSense",
+          "before": 1.513563442,
+          "after": 1.593913212
+        },
+        {
+          "kind": "parameter",
+          "key": "mobilityDependence",
+          "before": 0.1568175865,
+          "after": 0.1609690834
+        },
+        {
+          "kind": "parameter",
+          "key": "deposit",
+          "before": 0.05954656577,
+          "after": 0.05425633689
+        },
+        {
+          "kind": "parameter",
+          "key": "resourceDiffusion",
+          "before": 0.03779371187,
+          "after": 0.05580113316
+        },
+        {
+          "kind": "density",
+          "before": 0.28,
+          "after": 0.2995951809
+        },
+        {
+          "kind": "initial-seed",
+          "before": 1362129256,
+          "after": 205049614
+        }
+      ],
+      "mutationSeed": 205049614,
+      "mutationStrength": 0.18,
+      "kind": "search-derived",
+      "modelRevision": "1",
+      "sourceCandidate": "renaissance-resource-networks-0077",
+      "sourceDefinitionIdentity": "f90801d3995a87f7",
+      "sourceObservationHash": "a3e65d2c0e38d2d0",
+      "confirmation": "campaigns/renaissance-network-confirmation/confirmation.json",
+      "ablations": "campaigns/renaissance-network-ablation/ablation.json"
+    },
+    "tags": [
+      "renaissance",
+      "foraging-garden",
+      "discovered",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "CANDIDATE",
+      "basis": "Exact saved search definition, recorded continuation, causal ablations and finite seed probes; source-linked trails are a measured spatial heuristic and do not demonstrate nutrient transport or optimized routing."
+    }
+  }
+]

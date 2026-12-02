@@ -4,6 +4,7 @@ import {
 from '../engine/index.mjs';
 import { createSession, restoreSession, replaySessionAsync } from '../engine/continuity.mjs';
 import { measureRenaissance } from '../engine/renaissance-metrics.mjs';
+import { archivePage, browserCampaignAllowed } from './archive-view.mjs';
 import {
   PALETTES,colorize
 }
@@ -21,7 +22,7 @@ import {
 }
 from './icons.mjs';
 import {
-  clamp,esc,slug,number,csv,download,parseImport,screenToCell,nextFrame
+  clamp,esc,slug,number,csv,download,parseImport,screenToCell,nextFrame,readJsonFile
 }
 from './helpers.mjs';
 import {
@@ -224,10 +225,10 @@ function describeWorld(){
   $('dimensions-label').textContent=`${w.width} × ${w.height}`;
   $('boundary-label').textContent=d.boundary==='wrap'?'TOROIDAL BOUNDARY':'REFLECTING BOUNDARY';
   $('seed-label').textContent='SEED '+d.seed;
-  $('engine-label').textContent='CPU / ENGINE '+ENGINE_VERSION;
+  $('engine-label').textContent='CPU / '+(d.numerics?.convolution||'direct reference')+' / '+ENGINE_VERSION;
   $('experiment-name').value=d.name;
   $('world-modified').hidden=!state.dirty;
-  $('health-status').textContent='Deterministic CPU engine';
+  $('health-status').textContent=d.numerics?'FFT64 alternative · recorded numerical implementation':'Deterministic direct reference engine';
   $('world-hash').textContent='';
   $('channel-select').replaceChildren(...m.channels.map(c=>new Option(c,c)));
   $('paint-channel').replaceChildren(...m.channels.filter(c=>c!=='potential'&&!m.derivedChannels?.includes(c)).map(c=>new Option(c,c)));
@@ -635,12 +636,21 @@ function discoveryDone(){
   $('discovery-objective').disabled=$('discovery-strategy').value!=='map-elites';
 }
 function renderDiscoveryReport(report){
-  const retained=report.retained.slice(0,8),results=report.results||[];
+  const families=[...new Set(report.retained.map(d=>d.family))].sort(),select=$('archive-family'),previous=select.value;
+  select.replaceChildren(new Option('All families · balanced view','all'),...families.map(f=>new Option(FAMILIES[f].name,f)));
+  select.value=families.includes(previous)?previous:'all';
+  const page=archivePage(report.retained,{family:select.value,page:state.archivePage||0,selected:state.archiveSelected||null});
+  state.archivePage=page.page;state.archiveVisible=page.definitions;
+  const retained=page.definitions,results=report.results||[];
+  $('archive-controls').hidden=!report.retained.length;$('archive-previous').disabled=page.page===0;$('archive-next').disabled=page.page+1>=page.pages;
+  $('archive-page').textContent=`${page.total} retained · page ${page.page+1} / ${page.pages}`;
+  $('archive-clear-selection').hidden=!state.archiveSelected;
+  renderArchiveMap(report,select.value);
   const root=$('discovery-results');
   root.replaceChildren();
   const summary=document.createElement('div');
   summary.className='discovery-summary';
-  summary.textContent=`${results.length} candidates evaluated · ${retained.length} retained · ${results.filter(r=>r.status==='failed'||r.error).length} failed · ${report.summary?.cancelled?'stopped early':'complete'}`;
+  summary.textContent=`${results.length} candidates evaluated · ${report.retained.length} retained · ${results.filter(r=>r.status==='failed'||r.error).length} failed · ${report.summary?.cancelled?'stopped early':'complete'}. Quality is ranked within each family. Previews run up to 1,200 ticks.`;
   root.append(summary);
   for(const def of retained){
     const card=document.createElement('article');
@@ -651,6 +661,14 @@ function renderDiscoveryReport(report){
       $('discovery-dialog').close();
       return loadWorld(def);
     }));
+    const mutate=document.createElement('button');mutate.className='button quiet small';mutate.textContent='Mutate & compare';
+    mutate.addEventListener('click',safe(async()=>{
+      const seed=crypto.getRandomValues(new Uint32Array(1))[0],variant=mutateExperiment(def,seed,.12);
+      $('discovery-dialog').close();await loadWorld(def,{warm:false,play:false});pinWorld();
+      await loadWorld(variant,{warm:false,play:false});state.pinned.sync=true;$('comparison-sync').checked=true;updateComparison();
+      toast('Parent and seeded mutation begin at tick zero. Run to compare; export the definition to retain its lineage.');
+    }));
+    card.querySelector('.discovery-card-body').append(mutate);
     root.append(card);
   }
   if(!retained.length){
@@ -660,8 +678,20 @@ function renderDiscoveryReport(report){
     root.append(note);
   }
 }
+function renderArchiveMap(report,family){
+  const archive=report.archive,box=$('archive-map-box');box.hidden=!archive||family==='all';if(box.hidden)return;
+  const bins=archive.config.bins,canvas=$('archive-map'),ctx=canvas.getContext('2d'),cw=canvas.width/bins,ch=canvas.height/bins;
+  ctx.fillStyle='#0a1510';ctx.fillRect(0,0,canvas.width,canvas.height);state.archiveMapCells={};let axes=[];
+  for(const[cell,index]of Object.entries(archive.archive)){
+    const[prefix,x,y]=cell.split(':');if(prefix!==family)continue;const result=archive.results[index];axes=Object.keys(result.descriptors);state.archiveMapCells[`${x}:${y}`]=result.id;
+    ctx.fillStyle=`hsl(${100+result.quality*50} 35% ${25+result.quality*45}%)`;ctx.fillRect(Number(x)*cw+1,(bins-1-Number(y))*ch+1,cw-2,ch-2);
+    if(result.id===state.archiveSelected){ctx.strokeStyle='#fff1bd';ctx.lineWidth=2;ctx.strokeRect(Number(x)*cw+1,(bins-1-Number(y))*ch+1,cw-2,ch-2);}
+  }
+  $('archive-axes').textContent=`${axes[0]||'Descriptor 1'} → · ${axes[1]||'Descriptor 2'} ↑ · ${bins} × ${bins} bins · click an occupied cell`;
+}
+function refreshArchiveView(){if(!state.campaign)return;renderDiscoveryReport(state.campaign);state.worker?.postMessage({type:'previews',definitions:state.archiveVisible});}
 // An independent worker shares the engine and search modules without mutating the observed world.
-function startDiscovery(event,archive=null){
+function startDiscovery(event,archive=null,inspect=false){
   event?.preventDefault();
   if(state.discoveryRunning)return;
   if(!('Worker'in window))throw new Error('This browser cannot run module workers. Use the headless discovery command instead.');
@@ -672,28 +702,29 @@ function startDiscovery(event,archive=null){
   });
   const family=$('discovery-family').value,size=Number($('discovery-size').value),seed=Number($('discovery-seed').value);
   const config={
-    id:`browser-${seed}`,seed,objective:$('discovery-objective').value,challengeSteps:$('discovery-objective').value==='perturbation-resilience'?80:0,families:family==='all'?Object.keys(FAMILIES):[family],strategy:$('discovery-strategy').value,candidates:Number($('discovery-candidates').value),steps:Number($('discovery-steps').value),width:size,height:size,retain:6
+    id:`browser-${seed}`,seed,sampleEvery:Math.max(1,Math.floor(Number($('discovery-steps').value)/12)),objective:$('discovery-objective').value,challengeSteps:$('discovery-objective').value==='perturbation-resilience'?80:0,families:family==='all'?Object.keys(FAMILIES):[family],strategy:$('discovery-strategy').value,candidates:Number($('discovery-candidates').value),steps:Number($('discovery-steps').value),width:size,height:size,retain:6
   };
   state.discoveryRunning=true;
-  state.campaign=null;
+  state.archivePage=0;state.archiveSelected=null;
   $('run-discovery').disabled=true;
   $('export-campaign').disabled=true;
   $('stop-discovery').hidden=false;
   $('discovery-progress').max=config.candidates;
   $('discovery-progress').value=0;
-  $('discovery-status').textContent='Searching 0 / '+config.candidates+' candidates';
+  $('discovery-status').textContent=inspect?'Validating saved archive…':'Searching 0 / '+config.candidates+' candidates';
   $('discovery-results').innerHTML='<div class="discovery-empty"><span class="loading-orbit"></span><h3>Exploring possible worlds.</h3><p>Each candidate runs from a recorded seed. The worker will retain a diverse set of measured outcomes.</p></div>';
   document.querySelectorAll('#discovery-form select,#discovery-form input').forEach(el=>el.disabled=true);
   state.worker.onmessage=safe(event=>{
     const data=event.data;
     if(data.type==='progress'){
       $('discovery-progress').value=data.completed;
-      $('discovery-status').textContent=`Searching ${data.completed} / ${data.total} candidates`;
+      $('discovery-status').textContent=`Searching ${data.completed} / ${data.total} candidates · candidate tick ${data.pendingTick??0}`;
+      $('discovery-progress').dataset.pendingTick=String(data.pendingTick??0);
     }
     else if(data.type==='report'){
       state.campaign=data.report;
       $('export-campaign').disabled=false;
-      $('resume-discovery').hidden=!data.report.archive||data.report.archive.status==='complete';
+      $('resume-discovery').hidden=!data.report.archive||data.report.archive.status==='complete'||!browserCampaignAllowed(data.report.archive.config);
       renderDiscoveryReport(data.report);
       $('discovery-status').textContent='Rendering retained candidates…';
     }
@@ -708,6 +739,7 @@ function startDiscovery(event,archive=null){
     else if(data.type==='error'){
       discoveryDone();
       $('discovery-status').textContent='Campaign failed: '+data.error;
+      if(state.campaign){renderDiscoveryReport(state.campaign);$('export-campaign').disabled=false;}
       toast(data.error,true);
     }
     else if(data.type==='preview-error'){
@@ -715,7 +747,8 @@ function startDiscovery(event,archive=null){
     }
     else if(data.type==='complete'){
       discoveryDone();
-      $('discovery-status').textContent=data.cancelled?'Campaign stopped. Partial report retained.':'Campaign complete. Inspect a retained world.';
+      $('discovery-status').textContent=data.cancelled?'Campaign stopped. Partial report retained.':inspect?'Archive loaded. Inspect, mutate and compare retained worlds.':'Campaign complete. Inspect a retained world.';
+      if(state.campaign?.archive&&state.campaign.archive.status!=='complete'&&!browserCampaignAllowed(state.campaign.archive.config))$('discovery-status').textContent+=' Resume this larger campaign with the headless tool.';
     }
   });
   state.worker.onerror=event=>{
@@ -724,7 +757,7 @@ function startDiscovery(event,archive=null){
     reportError(new Error(event.message||'Discovery worker failed.'));
   };
   state.worker.postMessage({
-    type:'run',config,archive
+    type:inspect?'inspect':'run',config,archive
   });
 }
 function updateNewFamily(){
@@ -732,6 +765,14 @@ function updateNewFamily(){
   $('new-family-description').textContent=meta.description;
   $('new-initialization').replaceChildren(...meta.initializations.map(v=>new Option(v.replaceAll('-',' '),v)));
   $('new-initialization').value=meta.defaultInitialization||meta.initializations[0];
+  updateNewNumerics();
+}
+function updateNewNumerics(){
+  const width=Number($('new-width').value),height=Number($('new-height').value);
+  const eligible=['lenia','symbiotic-matter'].includes($('new-family').value)&&$('new-boundary').value==='wrap'&&(width&(width-1))===0&&(height&(height-1))===0;
+  $('new-convolution').querySelector('[value="fft64-v1"]').disabled=!eligible;
+  if(!eligible)$('new-convolution').value='direct';
+  $('new-convolution-note').textContent=eligible?'FFT is optional and often faster for broad kernels. Reordered floating-point arithmetic may change trajectories. The selected implementation is saved with the world.':'FFT requires Lenia or symbiotic matter, wrapped boundaries and power-of-two dimensions. Direct reference preserves historical trajectories.';
 }
 function bind(){
   for(const [id,meta]of Object.entries(FAMILIES)){
@@ -760,10 +801,10 @@ function bind(){
   $('new-experiment').addEventListener('click',()=>$('new-dialog').showModal());
   $('open-discovery').addEventListener('click',()=>$('discovery-dialog').showModal());
   $('discovery-objective').addEventListener('change',()=>{
-    if($('discovery-objective').value==='resource-network'){$('discovery-family').value='foraging-garden';$('discovery-strategy').value='map-elites';}
+    if(['resource-network','persistent-resource-network'].includes($('discovery-objective').value)){$('discovery-family').value='foraging-garden';$('discovery-strategy').value='map-elites';}
   });
   $('discovery-family').addEventListener('change',()=>{
-    if($('discovery-family').value!=='foraging-garden'&&$('discovery-objective').value==='resource-network')$('discovery-objective').value='dynamic-structure';
+    if($('discovery-family').value!=='foraging-garden'&&['resource-network','persistent-resource-network'].includes($('discovery-objective').value))$('discovery-objective').value='dynamic-structure';
   });
   $('discovery-strategy').addEventListener('change',()=>{$('discovery-objective').disabled=$('discovery-strategy').value!=='map-elites';});
   $('open-help').addEventListener('click',()=>$('help-dialog').showModal());
@@ -888,6 +929,7 @@ function bind(){
     updateProbes();
   });
   $('new-family').addEventListener('change',updateNewFamily);
+  for(const id of ['new-width','new-height','new-boundary'])$(id).addEventListener('change',updateNewNumerics);
   $('random-seed').addEventListener('click',()=>$('new-seed').value=crypto.getRandomValues(new Uint32Array(1))[0]);
   $('new-form').addEventListener('submit',safe(async event=>{
     event.preventDefault();
@@ -895,7 +937,7 @@ function bind(){
     const definition=createExperiment(family,{
       name:'Untitled '+FAMILIES[family].name,seed:Number($('new-seed').value),width:Number($('new-width').value),height:Number($('new-height').value),boundary:$('new-boundary').value,initialization:{
         kind:$('new-initialization').value,density:Number($('new-density').value)
-      },steps:0
+      },steps:0,...($('new-convolution').value==='fft64-v1'?{numerics:{schemaVersion:1,convolution:'fft64-v1'}}:{})
     });
     $('new-dialog').close();
     await loadWorld(definition,{
@@ -904,13 +946,21 @@ function bind(){
   }));
   $('discovery-form').addEventListener('submit',safe(startDiscovery));
   $('resume-discovery').addEventListener('click',safe(event=>startDiscovery(event,state.campaign?.archive)));
+  $('archive-family').addEventListener('change',safe(()=>{state.archivePage=0;state.archiveSelected=null;refreshArchiveView();}));
+  $('archive-previous').addEventListener('click',safe(()=>{state.archivePage--;refreshArchiveView();}));
+  $('archive-next').addEventListener('click',safe(()=>{state.archivePage++;refreshArchiveView();}));
+  $('archive-clear-selection').addEventListener('click',safe(()=>{state.archiveSelected=null;refreshArchiveView();}));
+  $('archive-map').addEventListener('click',safe(event=>{
+    const archive=state.campaign?.archive;if(!archive)return;const canvas=$('archive-map'),rect=canvas.getBoundingClientRect(),bins=archive.config.bins;
+    const x=Math.floor((event.clientX-rect.left)/rect.width*bins),y=bins-1-Math.floor((event.clientY-rect.top)/rect.height*bins);
+    const id=state.archiveMapCells?.[`${x}:${y}`];if(id){state.archiveSelected=id;state.archivePage=0;refreshArchiveView();}
+  }));
   $('import-campaign').addEventListener('click',()=>$('campaign-file').click());
   $('campaign-file').addEventListener('change',safe(async()=>{
     const file=$('campaign-file').files[0];$('campaign-file').value='';if(!file)return;
-    if(file.size>32*1024*1024)throw new Error('Archive exceeds 32 MiB.');
-    const value=JSON.parse(await file.text()),archive=value.archive||value;
+    const value=await readJsonFile(file,{maxBytes:128*1024*1024}),archive=value.archive||value;
     if(archive.schema!=='microcosm/quality-diversity')throw new Error('Select a versioned quality-diversity archive.');
-    startDiscovery(null,archive);
+    startDiscovery(null,archive,true);
   }));
   $('stop-discovery').addEventListener('click',()=>{
     state.worker?.postMessage({

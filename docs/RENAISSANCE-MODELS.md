@@ -1,6 +1,6 @@
 # Renaissance numerical worlds
 
-This candidate adds five computational families to the seven GENESIS families. The new models use the same `World`, seeded random stream, Float32 storage, definition schema, checkpoint representation and browser/headless modules. The original seven update kernels are unchanged. The compatibility engine identifier remains `0.1.0`; additive models identify their own revision as `1` in retained specimen provenance. A change to one of these numerical laws requires a new explicit model identity or migration, not silent reinterpretation of an archive.
+This candidate adds five computational families to the seven GENESIS families. The new models use the same `World`, seeded random stream, Float32 storage, definition schema, checkpoint representation and browser/headless modules. The original seven reference update laws and default trajectories remain unchanged. An optional, explicitly identified FFT convolution path is described below. The compatibility engine identifier remains `0.1.0`; additive models identify their own revision as `1` in retained specimen provenance. A change to one of these numerical laws requires a new explicit model identity or migration, not silent reinterpretation of an archive.
 
 ## Guide
 
@@ -9,6 +9,7 @@ This candidate adds five computational families to the seven GENESIS families. T
 - **Symbiotic continuous matter** — two nonlocal cellular populations, competition and growth charged to local resources.
 - **Excitable memory** — excitation writes a persistent field that changes subsequent propagation.
 - **Foraging garden** — agents consume nutrients, construct trails and respond to obstacles and changing resource fields.
+- **Explicit FFT convolution** — a separate numerical implementation for large radial kernels, with measured limits and preserved reference paths.
 - **Persistence and interventions** — authoritative state, diagnostic timing and numerical bounds.
 - **Evidence and limitations** — causal controls, rejected settings and the scope of the observations.
 
@@ -121,6 +122,28 @@ where N is the arrival count and C the actual consumed amount. Remaining nutrien
 Trail deposition uses the saturating increment `1-exp(-(deposit*N+foodTrail*C))`. Thus feeding contributes explicitly to environmental signalling. `deposit` is a separately labelled resource-independent baseline; setting it to zero makes complete starvation stop new food-dependent trail construction. Supply can be disabled with `recharge=0` to inspect a finite closed nutrient inventory.
 
 The resource sum closes as before plus replenishment minus consumed amount, with Float32 residual. Nutrient sensing, food-dependent reinforcement, resource supply and walls have independent causal tests. Population edits initialize added agents only on passable cells. Existing agents trapped by a subsequently painted wall are not silently relocated; removing the wall restores their local freedom.
+
+The manually selected Nutrient Archipelago is retained as a LAB control because it produces dense source-bound feeding clusters. A targeted quality-diversity search discovered more extended trail regions: Resource Braid and Parallel Gatherers preserve the exact seeds, parameters and mutation lineage of candidates 0172 and 0077. Their connectedness changes over time and often uses wrapped edges. The [three-candidate confirmation](../campaigns/renaissance-network-confirmation/confirmation.json) includes exact replay and fifteen held-out seed trajectories. In Parallel Gatherers, two held-out seeds lose all measured source-pair connectivity by tick 5,000 while feeding and motion continue. These are CANDIDATE temporal structures, not reliable transport machinery.
+
+The [paired ablation study](../campaigns/renaissance-network-ablation/ablation.json) separates trail sensing, feeding reinforcement, nutrient sensing, supply and consumption. Turning off trail sensing can produce a broadly filled field with high thresholded connectivity, so connectivity alone is not sufficient evidence of a useful sparse network. Food-dependent reinforcement matters to the recorded braid; source removal sharply reduces actual intake. Baseline deposition and imposed movement can persist after starvation. The agents consume nutrient locally and do not carry it along a route.
+
+## Explicit FFT convolution
+
+Lenia and symbiotic matter retain the direct left-to-right radial sum by default. A definition may explicitly opt into a second implementation:
+
+```json
+"numerics": { "schemaVersion": 1, "convolution": "fft64-v1" }
+```
+
+This mode supports only wrapped boundaries and power-of-two width and height from 16 through 512. Unsupported families, dimensions, boundary modes and implementation names are rejected before constructing arrays. There is no timed automatic switch. The numerical mode is saved in definitions and checkpoints and included in the state fingerprint. Definitions without `numerics` retain their historical fingerprint input exactly.
+
+Canonical FFT definitions use **experiment schema version 2**. The builder accepts an explicit opt-in with the ordinary construction arguments and normalizes the saved definition to version 2. The retained GENESIS validator rejects that version, preventing an older application from silently treating the numerical option as ignorable metadata and running the direct solver. Version 2 requires the FFT contract; ordinary direct definitions remain version 1. Checkpoint and session envelopes remain version 1, with their embedded definition carrying the new compatibility boundary.
+
+The implementation uses an original radix-2 complex FFT with Float64 work arrays, cached twiddle factors and kernel spectra, and Float32 output. It transforms rows, transposes, transforms the other axis, multiplies by the kernel spectrum, and applies the inverse transform. Kernel offsets are negated to match the direct source-sampling convention; repeated toroidal aliases accumulate explicitly, including kernels wider than a small domain. Positive normalized kernels mathematically map unit-bounded input into the unit interval. The code permits only tiny roundoff excursions before clamping; nonfinite or materially out-of-range transform output throws.
+
+The FFT changes floating-point association. Even a convolution that rounds identically on one input does not establish exact equivalence over arbitrary nonlinear trajectories. `tests/fft-convolution.test.mjs` compares random, impulse, uniform, checkerboard, asymmetric-tap and rectangular cases, then checks exact continuation, recorded edits, brush batching and guarded cache reconstruction within the declared FFT mode. The [long comparison receipt](../evidence/renaissance-fft-trajectories/report.json) preserves direct-versus-FFT differences rather than discarding divergent regimes. Six retained regimes had identical evolving population fields at the recorded horizons 0, 1, 10, 100, 500, 1,500 and 5,000; tiny near-zero potential differences reached approximately 2.84e-14 in an earlier sample. Every recorded FFT checkpoint continued exactly for another 101 ticks under its own numerical mode.
+
+The [paired feasibility benchmark](../evidence/renaissance-performance/fft-feasibility.json) records warm convolution samples and plan/memory costs. Its initial 512² measurements found about 4.1× acceleration at Lenia radius 12 and 10.0× for symbiotic radii 12/24, while radius 5 was slower at about 0.58×. These are selective convolution measurements, not end-to-end frame-rate guarantees. Each 512² transform instance uses about 12 MiB of typed scratch; two independent population kernels use about 24 MiB. Small kernels and reflected worlds should use the direct reference. No GPU, external library or network connection is required.
 
 ## Persistence, boundaries and failure containment
 

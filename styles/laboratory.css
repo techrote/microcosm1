@@ -1675,3 +1675,5 @@ kbd{
 #session-status{margin:10px 0}
 #model-time-label{color:var(--mint)}
 .discovery-run-row{flex-wrap:wrap}
+
+.archive-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0}.archive-controls label{font-size:11px;color:var(--muted)}.archive-controls select{display:block;margin-top:6px;max-width:260px}.archive-controls .control-note{margin:auto 0}#archive-map{width:320px;max-width:100%;height:200px;cursor:pointer;image-rendering:pixelated;background:#0a1510;border:1px solid #35472d;border-radius:5px}#archive-map-box{margin:12px 0 20px}.discovery-card-body>.button{margin-top:7px;width:100%}

@@ -1,5 +1,6 @@
 /** Two nonlocal continuous populations with shared, explicitly consumed resource. */
 import { latticeIndex, clamp01 } from './rng.mjs';
+import { FFTConvolution } from './fft-convolution.mjs';
 
 function radialKernel(world, radius, peak, sigma) {
   const w = world.width, h = world.height, stride = w + 2 * radius, offsets = [], weights = []; let total = 0;
@@ -18,9 +19,11 @@ export function prepareSymbioticMatter(world) {
     a: radialKernel(world, p.radius, .5, .15),
     b: radialKernel(world, Math.max(2, Math.round(p.radius * p.radiusRatio)), .65, .18),
   };
+  if (world.definition.numerics?.convolution === 'fft64-v1') for (const kernel of Object.values(world._symbiotic)) kernel.fft = new FFTConvolution(world.width, world.height, kernel);
 }
 
 function convolve(world, source, target, kernel) {
+  if (kernel.fft) { kernel.fft.convolve(source, target); return; }
   const { width: w, height: h } = world, { radius: r, stride, offsets, weights, padded, xMap, yMap } = kernel;
   for (let y = 0; y < yMap.length; y++) { const from = yMap[y] * w, to = y * stride; for (let x = 0; x < stride; x++) padded[to + x] = source[from + xMap[x]]; }
   for (let y = 0; y < h; y++) {

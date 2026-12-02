@@ -71,3 +71,8 @@ test('discrete state violations are contained instead of accepted as finite fiel
   assert.throws(()=>s.step(),/restored/);assert.equal(s.world.hash(),hash);assert.equal(s.status,'recovered');
  }
 });
+test('a recording cannot silently change numerical implementation at its origin',()=>{
+ const s=createSession(createExperiment('lenia',{width:32,height:32,seed:11,numerics:{schemaVersion:1,convolution:'fft64-v1'}}));s.step(3);
+ const doc=s.document();delete doc.origin.definition.numerics;doc.origin.definition.schemaVersion=1;
+ assert.throws(()=>restoreSession(doc),/numerical implementation/);
+});
