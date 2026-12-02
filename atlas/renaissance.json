@@ -1,0 +1,1269 @@
+[
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "phase-ocean",
+    "seed": 7123,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "phase-ocean",
+    "name": "Phase Ocean",
+    "description": "A coherent phase landscape retains a signed vortex pair. Inspect phase, local coherence and instantaneous frequency separately.",
+    "parameters": {
+      "coupling": 1.8,
+      "omega": 0.35,
+      "heterogeneity": 0.12,
+      "phaseLag": 0.2,
+      "anisotropy": 0,
+      "dt": 0.12
+    },
+    "initialization": {
+      "kind": "dipole",
+      "density": 0.28
+    },
+    "steps": 800,
+    "render": {
+      "channel": "phase",
+      "palette": "phase",
+      "gain": 1,
+      "mode": "scalar"
+    },
+    "tags": [
+      "renaissance",
+      "phase-ocean",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "PROMOTE",
+      "basis": "Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [
+        "https://arxiv.org/abs/1512.02335"
+      ],
+      "stateHash": "0216532befb61ad1"
+    },
+    "observation": {
+      "tick": 800,
+      "stateHash": "0216532befb61ad1",
+      "metrics": {
+        "mean": 0.633621296568177,
+        "variance": 0.11555549315130276,
+        "min": 0.000022007576262694784,
+        "max": 0.9999608397483826,
+        "occupancy": 0.84173583984375,
+        "entropy": 0.8815465833129351,
+        "activity": 0.09856411905327045,
+        "edgeDensity": 0.03673271414393198,
+        "boundaryDensity": 0.0347900390625,
+        "components": 19,
+        "largestComponent": 13628,
+        "largestComponentFraction": 0.9881806975563774,
+        "componentDensity": 0.00115966796875,
+        "spatialCorrelation": 0.8905430317095003,
+        "symmetry": 0.8484425536087292,
+        "centroidX": 0.021619801803355987,
+        "centroidY": 0.7857552722757566,
+        "centroidConcentration": 0.12238707898759858,
+        "mass": 10381.251322973012,
+        "saturated": 0.00238037109375,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "globalOrder": 0.5902440076695332,
+        "localCoherence": 0.9968156518043543,
+        "phaseDefects": 2,
+        "positiveDefects": 1,
+        "negativeDefects": 1,
+        "defectDensity": 0.0001220703125,
+        "meanAngularFrequency": -0.0056858090466994325,
+        "angularFrequencyVariance": 0.0000053457607744166995,
+        "circularActivity": 0.029325439189960223
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "phase-ocean",
+    "seed": 7140,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "temporal-shoals",
+    "name": "Temporal Shoals",
+    "description": "Phase lag and disordered intrinsic frequencies produce irregular moving phase regions. Finite-time coherence is measured; rigorous chaos and chimera states are not asserted.",
+    "parameters": {
+      "coupling": 2.2,
+      "omega": 0.35,
+      "heterogeneity": 0.24,
+      "phaseLag": 1.1,
+      "anisotropy": 0,
+      "dt": 0.12
+    },
+    "initialization": {
+      "kind": "noise",
+      "density": 0.28
+    },
+    "steps": 1000,
+    "render": {
+      "channel": "phase",
+      "palette": "phase",
+      "gain": 1,
+      "mode": "scalar"
+    },
+    "tags": [
+      "renaissance",
+      "phase-ocean",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "PROMOTE",
+      "basis": "Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [
+        "https://arxiv.org/abs/1512.02335"
+      ],
+      "stateHash": "c1b3c8d7f996c151"
+    },
+    "observation": {
+      "tick": 1000,
+      "stateHash": "c1b3c8d7f996c151",
+      "metrics": {
+        "mean": 0.4839324878616602,
+        "variance": 0.08293512180777102,
+        "min": 0.00008136551332427189,
+        "max": 0.9999695420265198,
+        "occupancy": 0.8956298828125,
+        "entropy": 0.9989915433832646,
+        "activity": 0.3348160551628787,
+        "edgeDensity": 0.2113090221033458,
+        "boundaryDensity": 0.15240478515625,
+        "components": 6,
+        "largestComponent": 14669,
+        "largestComponentFraction": 0.9996592612784517,
+        "componentDensity": 0.0003662109375,
+        "spatialCorrelation": 0.36536283447149454,
+        "symmetry": 0.6706523216244493,
+        "centroidX": 0.2031248877351124,
+        "centroidY": 0.7909632836846511,
+        "centroidConcentration": 0.005037284992727121,
+        "mass": 7928.749881125441,
+        "saturated": 0.00103759765625,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "globalOrder": 0.04982937967128459,
+        "localCoherence": 0.6980358991508524,
+        "phaseDefects": 1398,
+        "positiveDefects": 699,
+        "negativeDefects": 699,
+        "defectDensity": 0.0853271484375,
+        "meanAngularFrequency": -0.7018448582914971,
+        "angularFrequencyVariance": 0.4043053474182462,
+        "circularActivity": 0.24912700753208927
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "chemical-weather",
+    "seed": 7157,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "chemical-weather",
+    "name": "Chemical Weather",
+    "description": "Fast chemical fronts consume a slower coarse resource landscape. Local resource availability feeds back into chemistry; the organization channel shows block activity.",
+    "parameters": {
+      "feed": 0.034,
+      "kill": 0.06,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0,
+      "feedGradient": 0,
+      "blockSize": 8,
+      "resourceDiffusion": 0.025,
+      "recharge": 0.003,
+      "uptake": 0.05,
+      "feedback": 0.04,
+      "resourceInitial": 0.8,
+      "resourceContrast": 0.2
+    },
+    "initialization": {
+      "kind": "spots",
+      "density": 0.28
+    },
+    "steps": 1800,
+    "render": {
+      "channel": "v",
+      "palette": "lagoon",
+      "gain": 2.5,
+      "mode": "scalar"
+    },
+    "tags": [
+      "renaissance",
+      "chemical-weather",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "PROMOTE",
+      "basis": "Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [],
+      "stateHash": "0161f17c02b4f807"
+    },
+    "observation": {
+      "tick": 1800,
+      "stateHash": "0161f17c02b4f807",
+      "metrics": {
+        "mean": 0.11309742461438077,
+        "variance": 0.012594081645749863,
+        "min": 0.0029794741421937943,
+        "max": 0.4771636426448822,
+        "occupancy": 0.39501953125,
+        "entropy": 0.6277864252332809,
+        "activity": 0.04167556092706626,
+        "edgeDensity": 0.0230357386301705,
+        "boundaryDensity": 0.0811767578125,
+        "components": 47,
+        "largestComponent": 453,
+        "largestComponentFraction": 0.0699938195302843,
+        "componentDensity": 0.00286865234375,
+        "spatialCorrelation": 0.9571643014248865,
+        "symmetry": 0.8808482119962378,
+        "centroidX": 0.11493133905694441,
+        "centroidY": 0.19122814173090008,
+        "centroidConcentration": 0.013945236555458736,
+        "mass": 1852.9882048820145,
+        "saturated": 0,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "meanResource": 0.3461445989087224,
+        "resourceVariance": 0.00011509823366779619,
+        "coarseActivityVariance": 0.005014744422748631,
+        "activityResourceCovariance": -0.0006641314613509442,
+        "coarseBlocks": 256,
+        "resourceScale": 8
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "chemical-weather",
+    "seed": 7174,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "resource-fronts",
+    "name": "Resource Fronts",
+    "description": "Directional chemical growth couples to a larger environmental scale. Resource depletion alters the front rather than merely changing its colour.",
+    "parameters": {
+      "feed": 0.045,
+      "kill": 0.061,
+      "diffusionU": 1,
+      "diffusionV": 0.5,
+      "dt": 1,
+      "anisotropy": 0.6,
+      "feedGradient": 0,
+      "blockSize": 16,
+      "resourceDiffusion": 0.025,
+      "recharge": 0.003,
+      "uptake": 0.04,
+      "feedback": 0.028,
+      "resourceInitial": 0.8,
+      "resourceContrast": 0.2
+    },
+    "initialization": {
+      "kind": "stripes",
+      "density": 0.28
+    },
+    "steps": 1400,
+    "render": {
+      "channel": "v",
+      "palette": "ember",
+      "gain": 2.7,
+      "mode": "scalar"
+    },
+    "tags": [
+      "renaissance",
+      "chemical-weather",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "CANDIDATE",
+      "basis": "Qualified coarse-feedback and directional-pattern control; late evolution is weak and substantially aligned."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [],
+      "stateHash": "a27611dfe7fdd5d3"
+    },
+    "observation": {
+      "tick": 1400,
+      "stateHash": "a27611dfe7fdd5d3",
+      "metrics": {
+        "mean": 0.17675180981098038,
+        "variance": 0.012796630583252623,
+        "min": 0.028065431863069534,
+        "max": 0.3358272314071655,
+        "occupancy": 0.63421630859375,
+        "entropy": 0.6500572716144716,
+        "activity": 0.002342926011124291,
+        "edgeDensity": 0.021424668517624923,
+        "boundaryDensity": 0.0703125,
+        "components": 1,
+        "largestComponent": 10391,
+        "largestComponentFraction": 1,
+        "componentDensity": 0.00006103515625,
+        "spatialCorrelation": 0.967668641294339,
+        "symmetry": 0.8695093697303946,
+        "centroidX": 0.5122600442316717,
+        "centroidY": 0.4978829141138168,
+        "centroidConcentration": 0.0008284052770926696,
+        "mass": 2895.9016519431025,
+        "saturated": 0,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "meanResource": 0.2980387401767075,
+        "resourceVariance": 0.000005481935441264529,
+        "coarseActivityVariance": 0.00019932955375472988,
+        "activityResourceCovariance": -0.00003244837405560649,
+        "coarseBlocks": 64,
+        "resourceScale": 16
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "symbiotic-matter",
+    "seed": 7191,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "symbiotic-delta",
+    "name": "Symbiotic Delta",
+    "description": "Two continuous cellular populations form interacting territories while drawing on shared local resource. The resource budget charges every positive growth increment.",
+    "parameters": {
+      "radius": 5,
+      "radiusRatio": 1.2,
+      "mu": 0.2,
+      "sigma": 0.04,
+      "muB": 0.22,
+      "sigmaB": 0.045,
+      "crossCoupling": 0.12,
+      "competition": 0.08,
+      "resourceCost": 0.25,
+      "recharge": 0.005,
+      "resourceDiffusion": 0.1,
+      "resourceInitial": 0.8,
+      "dt": 0.1
+    },
+    "initialization": {
+      "kind": "territories",
+      "density": 0.28
+    },
+    "steps": 500,
+    "render": {
+      "channel": "a",
+      "palette": "lagoon",
+      "gain": 1,
+      "mode": "composite",
+      "channels": [
+        "a",
+        "b",
+        "resource"
+      ]
+    },
+    "tags": [
+      "renaissance",
+      "symbiotic-matter",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "PROMOTE",
+      "basis": "Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [
+        "https://arxiv.org/abs/2005.03742"
+      ],
+      "stateHash": "91128170f9e077d0"
+    },
+    "observation": {
+      "tick": 500,
+      "stateHash": "91128170f9e077d0",
+      "metrics": {
+        "mean": 0.2478314652204332,
+        "variance": 0.1772359261876632,
+        "min": 0,
+        "max": 1,
+        "occupancy": 0.26873779296875,
+        "entropy": 0.26179355313484354,
+        "activity": 0.023738098240341676,
+        "edgeDensity": 0.2935253026726734,
+        "boundaryDensity": 0.294189453125,
+        "components": 947,
+        "largestComponent": 16,
+        "largestComponentFraction": 0.0036338859868271633,
+        "componentDensity": 0.05780029296875,
+        "spatialCorrelation": 0.2211323636608445,
+        "symmetry": 0.6397121700813142,
+        "centroidX": 0.28699270930391907,
+        "centroidY": 0.5634747930979424,
+        "centroidConcentration": 0.0021811046636220086,
+        "mass": 4060.4707261715776,
+        "saturated": 0.21539306640625,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "populationA": 0.2478314652204332,
+        "populationB": 0.27663852719032156,
+        "coexistence": 0.9450739558282922,
+        "overlap": 0.08398665279605888,
+        "meanResource": 0.5995995553157627,
+        "resourceVariance": 0.002550386060583879
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "symbiotic-matter",
+    "seed": 7208,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "morphogenic-garden",
+    "name": "Morphogenic Garden",
+    "description": "Seeded alternating cellular patches develop nonlocal morphology. Positive growth is resource-limited; retained structure is not a claim of autonomous organisms.",
+    "parameters": {
+      "radius": 8,
+      "radiusRatio": 1.25,
+      "mu": 0.2,
+      "sigma": 0.04,
+      "muB": 0.18,
+      "sigmaB": 0.055,
+      "crossCoupling": 0.08,
+      "competition": 0.04,
+      "resourceCost": 0.3,
+      "recharge": 0.005,
+      "resourceDiffusion": 0.1,
+      "resourceInitial": 0.8,
+      "dt": 0.1
+    },
+    "initialization": {
+      "kind": "lattice",
+      "density": 0.28
+    },
+    "steps": 500,
+    "render": {
+      "channel": "a",
+      "palette": "mineral",
+      "gain": 1,
+      "mode": "composite",
+      "channels": [
+        "a",
+        "b",
+        "resource"
+      ]
+    },
+    "tags": [
+      "renaissance",
+      "symbiotic-matter",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "PROMOTE",
+      "basis": "Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [
+        "https://arxiv.org/abs/2005.03742"
+      ],
+      "stateHash": "47722a5763a4003a"
+    },
+    "observation": {
+      "tick": 500,
+      "stateHash": "47722a5763a4003a",
+      "metrics": {
+        "mean": 0.24885375077435246,
+        "variance": 0.17909229430133716,
+        "min": 0,
+        "max": 1,
+        "occupancy": 0.2666015625,
+        "entropy": 0.2459547250910702,
+        "activity": 0.02939630464299281,
+        "edgeDensity": 0.22490350499793177,
+        "boundaryDensity": 0.223388671875,
+        "components": 253,
+        "largestComponent": 39,
+        "largestComponentFraction": 0.008928571428571428,
+        "componentDensity": 0.01544189453125,
+        "spatialCorrelation": 0.41380732841176465,
+        "symmetry": 0.7750964950020682,
+        "centroidX": 0.5,
+        "centroidY": 0.4999999999999998,
+        "centroidConcentration": 0.010285881543723343,
+        "mass": 4077.2198526869906,
+        "saturated": 0.22119140625,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "populationA": 0.24885375077435246,
+        "populationB": 0.25492394656507145,
+        "coexistence": 0.9879506460433298,
+        "overlap": 0.08960093618490195,
+        "meanResource": 0.5311754452941386,
+        "resourceVariance": 0.001660852544167467
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "memory-excitable",
+    "seed": 7225,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "excitable-archipelago",
+    "name": "Excitable Archipelago",
+    "description": "Authored inhibitory islands and newly written memory shape wave propagation. Disabling memory feedback supplies the causal control.",
+    "parameters": {
+      "a": 0.75,
+      "b": 0.02,
+      "epsilon": 0.04,
+      "diffusion": 1,
+      "dx": 0.5,
+      "dt": 0.04,
+      "memoryRate": 0.12,
+      "memoryDecay": 0.003,
+      "memoryFeedback": 0.15,
+      "memoryDiffusion": 0.035
+    },
+    "initialization": {
+      "kind": "archipelago",
+      "density": 0.28
+    },
+    "steps": 700,
+    "render": {
+      "channel": "u",
+      "palette": "ember",
+      "gain": 1,
+      "mode": "scalar"
+    },
+    "tags": [
+      "renaissance",
+      "memory-excitable",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "LAB",
+      "basis": "Useful inhibitory-memory transient; excitation eventually extinguishes, so it is not a persistent autonomous oscillator."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [],
+      "stateHash": "c191f83e2093f2d6"
+    },
+    "observation": {
+      "tick": 700,
+      "stateHash": "c191f83e2093f2d6",
+      "metrics": {
+        "mean": 0.03303113150173444,
+        "variance": 0.02211809513704315,
+        "min": 1.9635030092720468e-14,
+        "max": 0.96199631690979,
+        "occupancy": 0.05419921875,
+        "entropy": 0.13619779041226276,
+        "activity": 0.12046413771132605,
+        "edgeDensity": 0.008502524440414595,
+        "boundaryDensity": 0.010009765625,
+        "components": 2,
+        "largestComponent": 450,
+        "largestComponentFraction": 0.5067567567567568,
+        "componentDensity": 0.0001220703125,
+        "spatialCorrelation": 0.9598433922846116,
+        "symmetry": 0.9456278439186918,
+        "centroidX": 0.2508789607038988,
+        "centroidY": 0.75,
+        "centroidConcentration": 0.27544855845321325,
+        "mass": 541.182058524417,
+        "saturated": 0,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "storedHistory": 0.3524947505165983,
+        "historyVariance": 0.01677669098236014,
+        "excitationHistoryCovariance": -0.0010183988919154924,
+        "meanExcitation": 0.03303113150173444,
+        "meanRecovery": 0.030087763990202354
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "memory-excitable",
+    "seed": 7242,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "memory-field",
+    "name": "Memory Field",
+    "description": "Excitation leaves a slow spatial record that gently facilitates later activity. Inspect memory alongside activation to distinguish historical structure from a current wave.",
+    "parameters": {
+      "a": 0.75,
+      "b": 0.02,
+      "epsilon": 0.04,
+      "diffusion": 1,
+      "dx": 0.5,
+      "dt": 0.04,
+      "memoryRate": 0.18,
+      "memoryDecay": 0.002,
+      "memoryFeedback": -0.015,
+      "memoryDiffusion": 0.02
+    },
+    "initialization": {
+      "kind": "spiral",
+      "density": 0.28
+    },
+    "steps": 1100,
+    "render": {
+      "channel": "u",
+      "palette": "mineral",
+      "gain": 1,
+      "mode": "scalar"
+    },
+    "tags": [
+      "renaissance",
+      "memory-excitable",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "PROMOTE",
+      "basis": "Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [],
+      "stateHash": "f15227a3b2988934"
+    },
+    "observation": {
+      "tick": 1100,
+      "stateHash": "f15227a3b2988934",
+      "metrics": {
+        "mean": 0.2870030871073753,
+        "variance": 0.15661993049749906,
+        "min": 0.0000017803472474042792,
+        "max": 0.9993517994880676,
+        "occupancy": 0.3892822265625,
+        "entropy": 0.5825104037867177,
+        "activity": 0.12582398224343444,
+        "edgeDensity": 0.04807047487391435,
+        "boundaryDensity": 0.04803466796875,
+        "components": 3,
+        "largestComponent": 3926,
+        "largestComponentFraction": 0.6155534650360615,
+        "componentDensity": 0.00018310546875,
+        "spatialCorrelation": 0.9680734735498344,
+        "symmetry": 0.7512497857245506,
+        "centroidX": 0.7460937499999999,
+        "centroidY": 0.25000000000000044,
+        "centroidConcentration": 0.035087749824894245,
+        "mass": 4702.258579167237,
+        "saturated": 0.0008544921875,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 0,
+        "storedHistory": 0.8472397416553576,
+        "historyVariance": 0.00041762269621150173,
+        "excitationHistoryCovariance": -0.001118783810550071,
+        "meanExcitation": 0.2870030871073753,
+        "meanRecovery": 0.30357999688021664
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "foraging-garden",
+    "seed": 7259,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "living-labyrinth",
+    "name": "Living Labyrinth",
+    "description": "Foragers navigate authored walls, consume finite nutrients and reinforce trails in proportion to feeding. Remove a wall, remove supply or ablate nutrient sensing to inspect causal responses.",
+    "parameters": {
+      "agentCount": 2400,
+      "sensorDistance": 7,
+      "sensorAngle": 0.65,
+      "turnAngle": 0.45,
+      "speed": 1,
+      "wander": 0.04,
+      "trailSense": 1.5,
+      "nutrientSense": 0.7,
+      "mobilityDependence": 0.3,
+      "consumption": 0.035,
+      "foodTrail": 1.2,
+      "deposit": 0.04,
+      "decay": 0.02,
+      "trailDiffusion": 0.6,
+      "resourceDiffusion": 0.18,
+      "recharge": 0.02,
+      "resourceInitial": 0.25
+    },
+    "initialization": {
+      "kind": "labyrinth",
+      "density": 0.28
+    },
+    "steps": 1000,
+    "render": {
+      "channel": "trail",
+      "palette": "lagoon",
+      "gain": 1,
+      "mode": "composite",
+      "channels": [
+        "resource",
+        "trail",
+        "activity"
+      ]
+    },
+    "tags": [
+      "renaissance",
+      "foraging-garden",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "PROMOTE",
+      "basis": "Visually inspected, causally qualified computational specimen retained for owner evaluation; this disposition does not admit it to mainline."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [],
+      "stateHash": "830c316bcff62fe4"
+    },
+    "observation": {
+      "tick": 1000,
+      "stateHash": "830c316bcff62fe4",
+      "metrics": {
+        "mean": 0.12448221958641392,
+        "variance": 0.03512138457880819,
+        "min": 0,
+        "max": 0.8463537096977234,
+        "occupancy": 0.3255615234375,
+        "entropy": 0.6171689266131998,
+        "activity": 0.03478064023257188,
+        "edgeDensity": 0.025688298934704923,
+        "boundaryDensity": 0.04998779296875,
+        "components": 12,
+        "largestComponent": 1987,
+        "largestComponentFraction": 0.3725159355080615,
+        "componentDensity": 0.000732421875,
+        "spatialCorrelation": 0.9153019294407311,
+        "symmetry": 0.8791602203471927,
+        "centroidX": 0.024587061764700602,
+        "centroidY": 0.31950771693104607,
+        "centroidConcentration": 0.023212139766126027,
+        "mass": 2039.5166857038057,
+        "saturated": 0,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 2400,
+        "meanResource": 0.3395172827245059,
+        "resourceVariance": 0.11273183549905041,
+        "trailResourceCovariance": -0.011515260840091258,
+        "activeSiteFraction": 0.07366943359375,
+        "barrierFraction": 0.071044921875,
+        "meanIntake": 0.004111281864731306
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "foraging-garden",
+    "seed": 7276,
+    "width": 128,
+    "height": 128,
+    "boundary": "wrap",
+    "id": "nutrient-archipelago",
+    "name": "Nutrient Archipelago",
+    "description": "A source-bound feeding control: the collective gathers around three replenishing resource islands and forms dense local trail clusters. Compare these clusters with the search-discovered Resource Braid and Parallel Gatherers.",
+    "parameters": {
+      "agentCount": 2800,
+      "sensorDistance": 7,
+      "sensorAngle": 0.65,
+      "turnAngle": 0.45,
+      "speed": 1,
+      "wander": 0.04,
+      "trailSense": 1.2,
+      "nutrientSense": 1.6,
+      "mobilityDependence": 0.7,
+      "consumption": 0.04,
+      "foodTrail": 1.6,
+      "deposit": 0.006,
+      "decay": 0.018,
+      "trailDiffusion": 0.6,
+      "resourceDiffusion": 0.18,
+      "recharge": 0.02,
+      "resourceInitial": 0.25
+    },
+    "initialization": {
+      "kind": "islands",
+      "density": 0.28
+    },
+    "steps": 900,
+    "render": {
+      "channel": "trail",
+      "palette": "ember",
+      "gain": 1,
+      "mode": "composite",
+      "channels": [
+        "resource",
+        "trail",
+        "activity"
+      ]
+    },
+    "tags": [
+      "renaissance",
+      "foraging-garden",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "LAB",
+      "basis": "Resource-sensitive source-bound feeding clusters, retained as the useful negative control for claims of spatial trail networks."
+    },
+    "provenance": {
+      "kind": "constructed-reference",
+      "mission": "EMERGENCE-AND-MORPHOGENESIS-RENAISSANCE-001",
+      "modelRevision": "1",
+      "algorithm": "CPU Float32 reference",
+      "sources": [],
+      "stateHash": "449e17719101a9fd"
+    },
+    "observation": {
+      "tick": 900,
+      "stateHash": "449e17719101a9fd",
+      "metrics": {
+        "mean": 0.18645092684771059,
+        "variance": 0.025903563696934855,
+        "min": 0.00004746920239995234,
+        "max": 0.6573089361190796,
+        "occupancy": 0.59228515625,
+        "entropy": 0.7699096801630306,
+        "activity": 0.08558340806249176,
+        "edgeDensity": 0.01631941921368374,
+        "boundaryDensity": 0.0198974609375,
+        "components": 2,
+        "largestComponent": 9703,
+        "largestComponentFraction": 0.9998969497114591,
+        "componentDensity": 0.0001220703125,
+        "spatialCorrelation": 0.9829079658918181,
+        "symmetry": 0.915138370319752,
+        "centroidX": 0.46069970033909846,
+        "centroidY": 0.3412106862866018,
+        "centroidConcentration": 0.2103586314511092,
+        "mass": 3054.8119854728902,
+        "saturated": 0,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 2800,
+        "meanResource": 0.5265996314037693,
+        "resourceVariance": 0.017600499349398665,
+        "trailResourceCovariance": -0.0033359290656875097,
+        "activeSiteFraction": 0.10662841796875,
+        "barrierFraction": 0,
+        "meanIntake": 0.01728912514734215
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "foraging-garden",
+    "seed": 629415587,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "resource-braid",
+    "name": "Resource Braid",
+    "description": "A search-discovered moving braid of trails links nutrient islands for portions of its recorded evolution. Feeding reinforcement and resource supply causally affect the pattern and measured intake. Connectivity changes over time; consumption occurs locally at agent arrivals.",
+    "parameters": {
+      "agentCount": 737,
+      "sensorDistance": 4.308921725,
+      "sensorAngle": 0.9223560559,
+      "turnAngle": 0.3520513574,
+      "speed": 1,
+      "wander": 0.04,
+      "trailSense": 1.885895566,
+      "nutrientSense": 0.5118397494,
+      "mobilityDependence": 0.2903945402,
+      "consumption": 0.08,
+      "foodTrail": 1.2,
+      "deposit": 0.01494682925,
+      "decay": 0.01295631122,
+      "trailDiffusion": 0.6,
+      "resourceDiffusion": 0.1016401937,
+      "recharge": 0.03197381298,
+      "resourceInitial": 0.25
+    },
+    "initialization": {
+      "kind": "islands",
+      "density": 0.28
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "composite",
+      "gain": 1,
+      "channels": [
+        "resource",
+        "trail",
+        "activity"
+      ]
+    },
+    "steps": 1200,
+    "provenance": {
+      "campaign": "renaissance-resource-networks",
+      "candidate": 171,
+      "algorithm": "family-map-elites-1",
+      "searchSeed": 12022608,
+      "parent": "renaissance-resource-networks-0165",
+      "operations": [
+        {
+          "kind": "parameter",
+          "key": "sensorAngle",
+          "before": 1.009138244,
+          "after": 0.9223560559
+        },
+        {
+          "kind": "parameter",
+          "key": "trailSense",
+          "before": 1.740184158,
+          "after": 1.885895566
+        },
+        {
+          "kind": "parameter",
+          "key": "nutrientSense",
+          "before": 0.5251636555,
+          "after": 0.5118397494
+        },
+        {
+          "kind": "parameter",
+          "key": "mobilityDependence",
+          "before": 0.2882808813,
+          "after": 0.2903945402
+        },
+        {
+          "kind": "parameter",
+          "key": "consumption",
+          "before": 0.07886037261,
+          "after": 0.08
+        },
+        {
+          "kind": "parameter",
+          "key": "foodTrail",
+          "before": 1.143956457,
+          "after": 1.2
+        },
+        {
+          "kind": "parameter",
+          "key": "decay",
+          "before": 0.01359091479,
+          "after": 0.01295631122
+        },
+        {
+          "kind": "parameter",
+          "key": "recharge",
+          "before": 0.0314198908,
+          "after": 0.03197381298
+        },
+        {
+          "kind": "initial-seed",
+          "before": 1479652631,
+          "after": 629415587
+        }
+      ],
+      "mutationSeed": 629415587,
+      "mutationStrength": 0.18,
+      "kind": "search-derived",
+      "modelRevision": "1",
+      "sourceCandidate": "renaissance-resource-networks-0172",
+      "sourceDefinitionIdentity": "889132fba5371ccd",
+      "sourceObservationHash": "49156d1b96a466a2",
+      "confirmation": "campaigns/renaissance-network-confirmation/confirmation.json",
+      "ablations": "campaigns/renaissance-network-ablation/ablation.json",
+      "stateHash": "49156d1b96a466a2"
+    },
+    "tags": [
+      "renaissance",
+      "foraging-garden",
+      "discovered",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "CANDIDATE",
+      "basis": "Exact saved search definition, recorded continuation, causal ablations and finite seed probes; source-linked trails are a measured spatial heuristic and do not demonstrate nutrient transport or optimized routing."
+    },
+    "observation": {
+      "tick": 1200,
+      "stateHash": "49156d1b96a466a2",
+      "metrics": {
+        "mean": 0.15794327141466624,
+        "variance": 0.031156289523162843,
+        "min": 0.0017339735059067607,
+        "max": 0.6753580570220947,
+        "occupancy": 0.454345703125,
+        "entropy": 0.7165334399480793,
+        "activity": 0.18659232087381383,
+        "edgeDensity": 0.02343898750388007,
+        "boundaryDensity": 0.03662109375,
+        "components": 1,
+        "largestComponent": 1861,
+        "largestComponentFraction": 1,
+        "componentDensity": 0.000244140625,
+        "spatialCorrelation": 0.9708671937112402,
+        "symmetry": 0.8422532641309886,
+        "centroidX": 0.7402200994025021,
+        "centroidY": 0.24362288581148106,
+        "centroidConcentration": 0.0952502045310477,
+        "mass": 646.9356397144729,
+        "saturated": 0,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 737,
+        "meanResource": 0.7351271201707732,
+        "resourceVariance": 0.09117482145485348,
+        "trailResourceCovariance": -0.039670275014472234,
+        "activeSiteFraction": 0.0625,
+        "barrierFraction": 0,
+        "meanIntake": 0.011192630391518663
+      }
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "engineVersion": "0.1.0",
+    "family": "foraging-garden",
+    "seed": 205049614,
+    "width": 64,
+    "height": 64,
+    "boundary": "wrap",
+    "id": "parallel-gatherers",
+    "name": "Parallel Gatherers",
+    "description": "A search-discovered collective maintains parallel trail regions with continuing local nutrient intake. Some apparent links use the wrapped domain boundary. A five-thousand-tick holdout is retained, alongside seed variants and disabled-feedback controls.",
+    "parameters": {
+      "agentCount": 737,
+      "sensorDistance": 4.663288875,
+      "sensorAngle": 0.3748062878,
+      "turnAngle": 0.4959639832,
+      "speed": 1,
+      "wander": 0.04,
+      "trailSense": 1.593913212,
+      "nutrientSense": 0.506600997,
+      "mobilityDependence": 0.1609690834,
+      "consumption": 0.01521863889,
+      "foodTrail": 0.2710212419,
+      "deposit": 0.05425633689,
+      "decay": 0.02388628513,
+      "trailDiffusion": 0.6,
+      "resourceDiffusion": 0.05580113316,
+      "recharge": 0.008561430248,
+      "resourceInitial": 0.25
+    },
+    "initialization": {
+      "kind": "islands",
+      "density": 0.2995951809
+    },
+    "render": {
+      "palette": "ember",
+      "channel": "trail",
+      "mode": "composite",
+      "gain": 1,
+      "channels": [
+        "resource",
+        "trail",
+        "activity"
+      ]
+    },
+    "steps": 1200,
+    "provenance": {
+      "campaign": "renaissance-resource-networks",
+      "candidate": 76,
+      "algorithm": "family-map-elites-1",
+      "searchSeed": 12022608,
+      "parent": "renaissance-resource-networks-0003",
+      "operations": [
+        {
+          "kind": "parameter",
+          "key": "sensorAngle",
+          "before": 0.4008061071,
+          "after": 0.3748062878
+        },
+        {
+          "kind": "parameter",
+          "key": "turnAngle",
+          "before": 0.4850900973,
+          "after": 0.4959639832
+        },
+        {
+          "kind": "parameter",
+          "key": "trailSense",
+          "before": 1.513563442,
+          "after": 1.593913212
+        },
+        {
+          "kind": "parameter",
+          "key": "mobilityDependence",
+          "before": 0.1568175865,
+          "after": 0.1609690834
+        },
+        {
+          "kind": "parameter",
+          "key": "deposit",
+          "before": 0.05954656577,
+          "after": 0.05425633689
+        },
+        {
+          "kind": "parameter",
+          "key": "resourceDiffusion",
+          "before": 0.03779371187,
+          "after": 0.05580113316
+        },
+        {
+          "kind": "density",
+          "before": 0.28,
+          "after": 0.2995951809
+        },
+        {
+          "kind": "initial-seed",
+          "before": 1362129256,
+          "after": 205049614
+        }
+      ],
+      "mutationSeed": 205049614,
+      "mutationStrength": 0.18,
+      "kind": "search-derived",
+      "modelRevision": "1",
+      "sourceCandidate": "renaissance-resource-networks-0077",
+      "sourceDefinitionIdentity": "f90801d3995a87f7",
+      "sourceObservationHash": "a3e65d2c0e38d2d0",
+      "confirmation": "campaigns/renaissance-network-confirmation/confirmation.json",
+      "ablations": "campaigns/renaissance-network-ablation/ablation.json",
+      "stateHash": "a3e65d2c0e38d2d0"
+    },
+    "tags": [
+      "renaissance",
+      "foraging-garden",
+      "discovered",
+      "candidate"
+    ],
+    "curation": {
+      "disposition": "CANDIDATE",
+      "basis": "Exact saved search definition, recorded continuation, causal ablations and finite seed probes; source-linked trails are a measured spatial heuristic and do not demonstrate nutrient transport or optimized routing."
+    },
+    "observation": {
+      "tick": 1200,
+      "stateHash": "a3e65d2c0e38d2d0",
+      "metrics": {
+        "mean": 0.13637621456430793,
+        "variance": 0.033662054371325065,
+        "min": 0.0009949802188202739,
+        "max": 0.8776578903198242,
+        "occupancy": 0.363525390625,
+        "entropy": 0.6605120275205049,
+        "activity": 0.16277295881039322,
+        "edgeDensity": 0.03226741917427489,
+        "boundaryDensity": 0.046875,
+        "components": 1,
+        "largestComponent": 1489,
+        "largestComponentFraction": 1,
+        "componentDensity": 0.000244140625,
+        "spatialCorrelation": 0.9505408645013276,
+        "symmetry": 0.8241553714975112,
+        "centroidX": 0.1014146375224565,
+        "centroidY": 0.4899920328726135,
+        "centroidConcentration": 0.0068582317507732676,
+        "mass": 558.5969748554053,
+        "saturated": 0,
+        "negative": 0,
+        "nonFinite": 0,
+        "bounded": 1,
+        "finite": 1,
+        "agentCount": 737,
+        "meanResource": 0.652946708586569,
+        "resourceVariance": 0.06761688310924081,
+        "trailResourceCovariance": -0.02886704229123166,
+        "activeSiteFraction": 0.050537109375,
+        "barrierFraction": 0,
+        "meanIntake": 0.0037771370371688646
+      }
+    }
+  }
+]

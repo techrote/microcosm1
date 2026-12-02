@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readAtlas } from './atlas-source.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +19,7 @@ for (let i = 0; i < argv.length; i++) {
 }
 function number(key, fallback, min, max) { const value = opts[key] === undefined ? fallback : Number(opts[key]); if (!Number.isFinite(value) || !Number.isInteger(value) || value < min || value > max) throw new Error(`--${key} must be an integer ${min}..${max}`); return value; }
 async function json(path) { const text = await readFile(path,'utf8'); if (text.length > 64 * 1024 * 1024) throw new Error('File exceeds 64 MiB limit'); return JSON.parse(text); }
-async function atlas() { const result=await json(join(root,'atlas/index.json')); if(!Array.isArray(result))throw new Error('Invalid Atlas index'); return result; }
+async function atlas() { const result=await readAtlas(root); if(!Array.isArray(result))throw new Error('Invalid Atlas index'); return result; }
 async function load(which) {
   if (!which) throw new Error('Specify an Atlas id, family, or JSON file');
   if (Object.hasOwn(FAMILIES, which)) return createExperiment(which);

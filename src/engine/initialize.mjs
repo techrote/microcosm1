@@ -1,4 +1,5 @@
 import { clamp01, TAU, latticeIndex } from './rng.mjs';
+import { initializeRenaissance } from './renaissance.mjs';
 function disk(world,cx,cy,radius,visit) {
   const {width:w,height:h,definition:{boundary}}=world;
   for(let yy=Math.floor(cy-radius);yy<=Math.ceil(cy+radius);yy++) for(let xx=Math.floor(cx-radius);xx<=Math.ceil(cx+radius);xx++) {
@@ -6,6 +7,7 @@ function disk(world,cx,cy,radius,visit) {
   }
 }
 export function initialize(world) {
+  if(initializeRenaissance(world)) return;
   const {width:w,height:h,fields:f,definition:d,parameters:p,_rng:rng}=world;
   const rand=()=>rng.next(), n=w*h, kind=d.initialization.kind, density=d.initialization.density, small=Math.min(w,h);
   if(d.family==='gray-scott'||d.family==='hybrid') {

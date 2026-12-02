@@ -11,7 +11,7 @@ export function shell(){return `
 </a>
 <div class="header-center">
 <span class="status-dot">
-</span> FIELD NOTES / <span>GENESIS 001</span>
+</span> FIELD NOTES / <span>RENAISSANCE 001</span>
 </div>
 <nav class="header-actions" aria-label="Laboratory actions">${b('new-experiment','New world','plus')}${b('open-discovery','Discover','spark','accent-soft')}${b('open-help','First experiment guide','book','icon-button')}</nav>
 </header>
@@ -144,11 +144,11 @@ export function shell(){return `
 </canvas>
 <div id="comparison-metrics">
 </div>
-</div>${b('restore-comparison','Branch from reference',null,'quiet small')}</div>
+</div><label class="checkbox-row"><input id="comparison-sync" type="checkbox">Evolve reference with this world</label><p id="comparison-delta" class="control-note"></p>${b('restore-comparison','Branch from reference',null,'quiet small')}</div>
 <footer class="workspace-foot">
 <span id="boundary-label">TOROIDAL BOUNDARY</span>
 <span id="seed-label">SEED —</span>
-<span id="engine-label">CPU / FIXED STEP</span>
+<span id="engine-label">CPU / FIXED STEP</span><span id="model-time-label">t 0.00</span>
 <span id="world-modified" hidden>MODIFIED</span>
 </footer>
 </section>
@@ -182,10 +182,10 @@ export function shell(){return `
 <select id="mapping-select">
 <option value="scalar">Scalar field</option>
 <option value="gradient">Gradient magnitude</option>
-<option value="contour">Contours</option>
+<option value="contour">Contours</option><option value="composite">RGB field composition</option>
 </select>
 </label>
-<label class="field-row">
+<div id="composite-controls" hidden><label class="field-row"><span>Red field</span><select id="composite-0"></select></label><label class="field-row"><span>Green field</span><select id="composite-1"></select></label><label class="field-row"><span>Blue field</span><select id="composite-2"></select></label></div><label class="checkbox-row"><input id="agent-overlay" type="checkbox">Agent headings (up to 1,200)</label><label class="field-row">
 <span>Gain <output id="gain-value">1.0</output>
 </span>
 <input id="gain-range" type="range" min="0.1" max="20" step="0.05" value="1">
@@ -195,12 +195,12 @@ export function shell(){return `
 <p class="control-note">Colour interprets state. It does not change the simulation.</p>
 </section>
 <section class="inspector-section">
-<p class="eyebrow">INTERVENTION</p>
+<p class="eyebrow">INTERVENTION</p><label class="field-row"><span>Paint field</span><select id="paint-channel"></select></label>
 <label class="field-row">
 <span>Paint value</span>
 <input id="paint-value" type="number" min="0" max="1" step="0.05" value="1">
 </label>
-<p class="control-note">Paint on the selected channel. Erase sets it to zero. Save a checkpoint to preserve interventions.</p>
+<p class="control-note">Choose a writable field independently of the view. Erase sets it to zero. Sessions retain the ordered intervention history.</p>
 </section>
 </div>
 <div class="inspector-panel" role="tabpanel" id="panel-observe" aria-labelledby="tab-observe" hidden>
@@ -236,14 +236,14 @@ export function shell(){return `
 <span>Name</span>
 <input id="experiment-name" maxlength="120">
 </label>
-<div class="record-actions">${b('save-definition','Export definition','download')}${b('save-checkpoint','Export exact checkpoint','save','accent-soft')}${b('import-experiment','Import JSON','upload')}</div>
+<div class="record-actions">${b('save-definition','Export definition','download')}${b('save-checkpoint','Export exact checkpoint','save','accent-soft')}${b('save-session','Export session + history','save')}${b('import-experiment','Import JSON','upload')}</div>
 <input id="import-file" type="file" accept=".json,application/json" hidden>
 <p class="control-note">
 <strong>Definition:</strong> current rules + seed, for a fresh run.<br>
 <strong>Checkpoint:</strong> exact evolving state, including paint and random stream, for continuation.</p>
 </section>
 <section class="inspector-section">
-<p class="eyebrow">SESSION TIMELINE</p>${b('capture-checkpoint','Capture checkpoint','plus','quiet small')}<div id="checkpoint-list" class="checkpoint-list">
+<p class="eyebrow">SESSION TIMELINE</p><label class="checkbox-row"><input id="guarded-stepping" type="checkbox" checked>Restore valid state on failed steps</label><p id="session-status" class="control-note"></p><div class="button-row"><button id="verify-history" class="button quiet small">Verify replay</button><button id="rebase-history" class="button quiet small">New recording here</button></div><p id="replay-status" class="control-note" role="status"></p><ol id="intervention-list" class="intervention-list"></ol>${b('capture-checkpoint','Capture checkpoint','plus','quiet small')}<div id="checkpoint-list" class="checkpoint-list">
 <p class="control-note">Keep six states in memory. Restore one to branch your experiment. Export to retain after closing.</p>
 </div>
 </section>
@@ -307,6 +307,8 @@ export function shell(){return `
 <input id="new-density" type="number" min="0" max="1" step="0.01" value="0.2" required>
 </label>
 </div>
+<label class="stacked-field"><span>Convolution implementation</span><select id="new-convolution"><option value="direct">Direct reference</option><option value="fft64-v1">FFT · explicit alternative</option></select></label>
+<p id="new-convolution-note" class="control-note">Direct reference preserves historical trajectories.</p>
 <p class="control-note">Larger worlds and broad convolution kernels require more CPU. 128–192 cells per side is a useful starting point.</p>
 <div class="modal-footer">
 <button type="button" id="random-seed" class="button quiet">Another seed</button>
@@ -324,6 +326,7 @@ export function shell(){return `
 </div>
 <p class="modal-description">Search the space of rules. Retain candidates with different measured structures and activity. Every result keeps its definition and seed.</p>
 <form id="discovery-form">
+<details id="discovery-settings" open><summary>Search configuration</summary>
 <div class="discovery-config">
 <label class="stacked-field">
 <span>Matter</span>
@@ -334,13 +337,13 @@ export function shell(){return `
 <label class="stacked-field">
 <span>Strategy</span>
 <select id="discovery-strategy">
-<option value="novelty">Novelty + mutation</option>
+<option value="map-elites" selected>Family map-elites</option><option value="novelty">Novelty + mutation</option>
 <option value="latin">Stratified sampling</option>
 <option value="random">Random sampling</option>
 </select>
 </label>
 <label class="stacked-field">
-<span>Candidates</span>
+<span>Quality objective</span><select id="discovery-objective"><option value="dynamic-structure">Dynamic structure</option><option value="persistent-structure">Persistent structure</option><option value="perturbation-resilience">Disturbance resilience</option><option value="resource-network">Source-linked foraging paths</option><option value="persistent-resource-network">Persistent source-linked paths</option></select></label><label class="stacked-field"><span>Candidates</span>
 <select id="discovery-candidates">
 <option>6</option>
 <option selected>12</option>
@@ -370,16 +373,16 @@ export function shell(){return `
 <input id="discovery-seed" type="number" min="0" max="4294967295" step="1" value="831407" required>
 </label>
 </div>
-<div class="discovery-run-row">
+</details><div class="discovery-run-row">
 <button id="run-discovery" class="button primary" type="submit">${icon('spark')}Launch search</button>
 <button id="stop-discovery" class="button quiet" type="button" hidden>Stop campaign</button>
 <button id="export-campaign" class="button quiet" type="button" disabled>${icon('download')}Export report</button>
-<span id="discovery-status">Ready. Runs in a separate worker.</span>
+<button id="resume-discovery" class="button quiet" type="button" hidden>Resume archive</button><button id="import-campaign" class="button quiet" type="button">Import archive</button><input id="campaign-file" type="file" accept=".json,.gz" hidden><span id="discovery-status">Ready. Runs in a separate worker.</span>
 </div>
 <progress id="discovery-progress" max="1" value="0">
 </progress>
 </form>
-<div id="discovery-results" class="discovery-results">
+<div id="archive-controls" class="archive-controls" hidden><label>Archive family<select id="archive-family"><option value="all">All families · balanced view</option></select></label><button id="archive-previous" class="button quiet small" type="button">← Previous</button><span id="archive-page" class="control-note"></span><button id="archive-next" class="button quiet small" type="button">Next →</button><button id="archive-clear-selection" class="button quiet small" type="button" hidden>All retained cells</button></div><div id="archive-map-box" hidden><p id="archive-axes" class="control-note"></p><canvas id="archive-map" width="320" height="200" aria-label="Behavioural archive cells. Select an occupied cell to inspect its specimen."></canvas></div><div id="discovery-results" class="discovery-results">
 <div class="discovery-empty">
 <span class="large-orbit">
 </span>
@@ -406,7 +409,7 @@ export function shell(){return `
 </article>`).join('')}</div>
 <div class="shortcut-grid">${[['Space','Play / pause'],['S','Single tick'],['R','Restart seed'],['B','Paint'],['E','Erase'],['I','Probe'],['H','Pan'],['?','This guide']].map(([k,a])=>`<span>
 <kbd>${k}</kbd>${a}</span>`).join('')}</div>
-<p class="control-note">Mouse wheel zooms. Drag with Pan or middle/right button. Double-click to fit. Regular traces sample every 32 ticks; manual steps and interventions record their actual intervals. Editing dt changes future increments; the instrument stores ticks, not accumulated model time.</p>
+<p class="control-note">Mouse wheel zooms. Drag with Pan or middle/right button. Double-click to fit. Regular traces sample every 32 ticks; manual steps and interventions record their actual intervals. Editing dt changes future increments. The session clock accumulates the increments actually executed; older checkpoints begin a relative clock. Session files retain ordered edits for explicit replay verification.</p>
 <div class="modal-footer">
 <span class="control-note">Small worlds reward patient attention.</span>
 <button class="button primary" data-close="help-dialog">Begin observing${icon('arrow')}</button>

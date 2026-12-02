@@ -3,7 +3,18 @@ import assert from 'node:assert/strict';
 import { inflateSync } from 'node:zlib';
 import { colorize, PALETTES } from '../src/render/color.mjs';
 import { encodePNG } from '../tools/png.mjs';
+import { createExperiment, createWorld, validateExperiment } from '../src/engine/index.mjs';
 const make = () => { const field = Float32Array.from({length:256},(_,i)=>i/255); return {width:16,height:16,field,fields:{a:field},definition:{boundary:'wrap'}}; };
 test('visual interpretations preserve all numerical state',()=>{const w=make(), before=w.field.slice();for(const palette of Object.keys(PALETTES))for(const mode of ['scalar','gradient','contour']){const p=colorize(w,{palette,mode});assert.equal(p.length,1024);assert.equal(p[3],255);}assert.deepEqual(w.field,before);});
 test('renderer rejects wrong field/buffer and reuses caller storage',()=>{const w=make(),b=new Uint8ClampedArray(1024);assert.equal(colorize(w,{},b),b);assert.throws(()=>colorize(w,{channel:'invalid'}));assert.throws(()=>colorize(w,{},new Uint8ClampedArray(12)));});
+test('composite uses independent channels, marks obstacles and leaves continuation untouched',()=>{
+ const d=createExperiment('foraging-garden',{width:16,height:16,seed:21,render:{mode:'composite',channels:['resource','trail','activity']}}),w=createWorld(d),control=createWorld(d);
+ w.fields.resource[0]=1;w.fields.trail[0]=0;w.fields.activity[0]=.25;w.fields.barrier[1]=1;
+ const fields=Object.fromEntries(Object.entries(w.fields).map(([k,v])=>[k,v.slice()])),hash=w.hash(),pixels=colorize(w,d.render);
+ assert.deepEqual(Array.from(pixels.slice(0,4)),[245,12,130,255]);assert.deepEqual(Array.from(pixels.slice(4,8)),[88,101,112,255]);
+ for(const[k,v]of Object.entries(fields))assert.deepEqual(w.fields[k],v);assert.equal(w.hash(),hash);
+ for(const[k,v]of Object.entries(fields))control.fields[k].set(v);w.step(20);control.step(20);assert.equal(w.hash(),control.hash());
+ assert.throws(()=>colorize(w,{mode:'composite',channels:['resource','missing']}),/valid channels/);
+ assert.throws(()=>validateExperiment({...d,render:{...d.render,channels:['a']}}),/Composite channels/);
+});
 test('lossless PNG reconstructs the original pixel values',()=>{const w=make(),pixels=colorize(w),png=encodePNG(16,16,pixels);assert.equal(png.toString('ascii',1,4),'PNG');let offset=8,idat;while(offset<png.length){const length=png.readUInt32BE(offset),name=png.toString('ascii',offset+4,offset+8);if(name==='IDAT')idat=png.subarray(offset+8,offset+8+length);offset+=length+12;}const rows=inflateSync(idat);for(let y=0;y<16;y++){assert.equal(rows[y*65],0);assert.deepEqual(rows.subarray(y*65+1,y*65+65),Buffer.from(pixels.subarray(y*64,y*64+64)));}});

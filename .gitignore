@@ -5,3 +5,4 @@ output/
 *.log
 !evidence/clean-checkout-logs/*.log
 .DS_Store
+.browser-renaissance/

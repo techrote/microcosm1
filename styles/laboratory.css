@@ -1668,3 +1668,14 @@ kbd{
     animation-duration:6s
   }
 }
+
+.intervention-list{list-style:none;padding:0;margin:12px 0;font:10px/1.8 var(--mono);color:var(--muted);max-height:180px;overflow:auto}
+#comparison-delta{margin:8px 14px;overflow-wrap:anywhere}
+.comparison-panel>.checkbox-row{margin:10px 14px}
+#session-status{margin:10px 0}
+#model-time-label{color:var(--mint)}
+.stencil-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.stencil-grid label{font-size:10px;color:var(--muted)}.stencil-grid input{display:block;width:100%;margin-top:4px}#stencil-preview{width:100%;max-height:180px;object-fit:contain;image-rendering:pixelated;background:#09130e;border:1px solid #3e4f35;margin:12px 0}.stencil-section .button-row{flex-wrap:wrap;gap:6px}.interaction-bar,.tool-group{flex-wrap:wrap}
+.discovery-run-row{flex-wrap:wrap}
+#discovery-settings summary{cursor:pointer;color:var(--muted);font-size:12px;margin:12px 0}#discovery-settings:not([open]){margin-bottom:15px}
+
+.archive-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0}.archive-controls label{font-size:11px;color:var(--muted)}.archive-controls select{display:block;margin-top:6px;max-width:260px}.archive-controls .control-note{margin:auto 0}#archive-map{width:320px;max-width:100%;height:200px;cursor:pointer;image-rendering:pixelated;background:#0a1510;border:1px solid #35472d;border-radius:5px}#archive-map-box{margin:12px 0 20px}.discovery-card-body>.button{margin-top:7px;width:100%}
