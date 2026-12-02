@@ -326,6 +326,7 @@ export function shell(){return `
 </div>
 <p class="modal-description">Search the space of rules. Retain candidates with different measured structures and activity. Every result keeps its definition and seed.</p>
 <form id="discovery-form">
+<details id="discovery-settings" open><summary>Search configuration</summary>
 <div class="discovery-config">
 <label class="stacked-field">
 <span>Matter</span>
@@ -372,7 +373,7 @@ export function shell(){return `
 <input id="discovery-seed" type="number" min="0" max="4294967295" step="1" value="831407" required>
 </label>
 </div>
-<div class="discovery-run-row">
+</details><div class="discovery-run-row">
 <button id="run-discovery" class="button primary" type="submit">${icon('spark')}Launch search</button>
 <button id="stop-discovery" class="button quiet" type="button" hidden>Stop campaign</button>
 <button id="export-campaign" class="button quiet" type="button" disabled>${icon('download')}Export report</button>

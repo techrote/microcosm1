@@ -2,9 +2,11 @@
 import { createWorld, restoreWorld } from './world.mjs';
 import { ENGINE_VERSION, FAMILIES } from './metadata.mjs';
 import { finite, LIMITS } from './schema.mjs';
+import { validateStencil, stampStencil } from './stencils.mjs';
 
-export const SESSION_LIMITS = Object.freeze({ events: 32768, bytes: 32 * 1024 * 1024, cellTicks: 100_000_000 });
+export const SESSION_LIMITS = Object.freeze({ events: 32768, bytes: 32 * 1024 * 1024, historyBytes: 8 * 1024 * 1024, cellTicks: 100_000_000 });
 const copy = value => JSON.parse(JSON.stringify(value));
+const jsonBytes = value => new TextEncoder().encode(JSON.stringify(value)).byteLength;
 function plain(value, label) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || Object.getPrototypeOf(value) !== Object.prototype) throw new TypeError(`${label} must be a plain object`);
 }
@@ -45,6 +47,10 @@ function validateEvent(event, origin, endTick) {
     finite(event.radius, 'Intervention radius', .25, 128);
     finite(event.value, 'Intervention value', 0, 1);
     if (!FAMILIES[origin.definition.family].channels.includes(event.channel) || event.channel === 'potential' || FAMILIES[origin.definition.family].derivedChannels?.includes(event.channel)) throw new Error('Unknown or derived intervention channel');
+  } else if (event.type === 'stencil') {
+    finite(event.x, 'Stencil x', -1_000_000, 1_000_000, true); finite(event.y, 'Stencil y', -1_000_000, 1_000_000, true);
+    const stencil = validateStencil(event.stencil);
+    if (stencil.family !== origin.definition.family || stencil.width > origin.definition.width || stencil.height > origin.definition.height) throw new Error('Stencil intervention does not fit this world');
   } else throw new Error('Unknown intervention type');
 }
 
@@ -117,14 +123,20 @@ export class ExperimentSession {
     if (this.events.length >= SESSION_LIMITS.events) throw new Error('Intervention history is full. Begin a new recording from this checkpoint.');
     const record = { ...event, tick: this.world.tick, time: this.elapsedTime };
     validateEvent(record, this.origin, this.world.tick); validateLiveState(this.world);
+    const bytes = jsonBytes(record);
+    if (this._historyBytes + bytes > SESSION_LIMITS.historyBytes) throw new Error('Intervention payload exceeds 8 MiB. Begin a new recording from this checkpoint.');
     const saved = this._capture(); let result;
     try { result = operation(); validateLiveState(this.world); }
     catch (cause) { try { this._restore(saved); } catch { this.status = 'halted'; } throw cause; }
-    this.events.push(record); this.status = 'ready'; return result;
+    this.events.push(record); this._historyBytes += bytes; this.status = 'ready'; return result;
   }
   setParameter(key, value) { return this._intervene({ type: 'parameter', key, value }, () => this.world.setParameter(key, value)); }
   paint(x, y, radius, value, channel = FAMILIES[this.world.definition.family].defaultChannel) {
     return this._intervene({ type: 'paint', x, y, radius, value, channel }, () => this.world.paint(x, y, radius, value, channel));
+  }
+  stamp(input, x, y) {
+    const stencil = validateStencil(input);
+    return this._intervene({type: 'stencil', x, y, stencil}, () => stampStencil(this.world, stencil, {x, y}));
   }
   paintStroke(points,radius,value,channel=FAMILIES[this.world.definition.family].defaultChannel){
     if(this.status==='halted')throw new Error('Session is HALTED. Restore a checkpoint or restart.');
@@ -132,12 +144,14 @@ export class ExperimentSession {
     if(this.events.length+points.length>SESSION_LIMITS.events)throw new Error('Intervention history is full. Begin a new recording from this checkpoint.');
     const records=Array.from(points,p=>({type:'paint',x:p?.x??p?.[0],y:p?.y??p?.[1],radius,value,channel,tick:this.world.tick,time:this.elapsedTime}));
     for(const event of records)validateEvent(event,this.origin,this.world.tick);
+    const bytes=records.reduce((sum,event)=>sum+jsonBytes(event),0);
+    if(this._historyBytes+bytes>SESSION_LIMITS.historyBytes)throw new Error('Intervention payload exceeds 8 MiB. Begin a new recording from this checkpoint.');
     if(!records.length)return 0;validateLiveState(this.world);const saved=this._capture();let result;
     try{result=this.world.paintBatch?this.world.paintBatch(records,radius,value,channel):records.reduce((n,p)=>n+this.world.paint(p.x,p.y,radius,value,channel),0);validateLiveState(this.world);}
     catch(cause){try{this._restore(saved);}catch{this.status='halted';}throw cause;}
-    this.events.push(...records);this.status='ready';return result;
+    this.events.push(...records);this._historyBytes+=bytes;this.status='ready';return result;
   }
-  rebaseHistory() { this.origin = this.world.snapshot(); this.originTime = this.elapsedTime; this.events = []; }
+  rebaseHistory() { this.origin = this.world.snapshot(); this.originTime = this.elapsedTime; this.events = []; this._historyBytes = 0; }
   document({ history = true } = {}) {
     if (this.status === 'halted') throw new Error('A halted invalid state cannot be exported as a continuation session.');
     validateLiveState(this.world);
@@ -164,16 +178,18 @@ export function restoreSession(input) {
   const world = restoreWorld(input.checkpoint), originWorld = restoreWorld(input.origin), a = world.definition, b = originWorld.definition;
   if (a.family !== b.family || a.width !== b.width || a.height !== b.height || a.seed !== b.seed || a.boundary !== b.boundary || a.numerics?.convolution !== b.numerics?.convolution || originWorld.tick > world.tick) throw new Error('Recording origin belongs to another world or numerical implementation');
   if (!Array.isArray(input.events) || input.events.length > SESSION_LIMITS.events) throw new Error('Invalid intervention history length');
-  let lastTick = input.origin.tick, lastTime = input.originTime;
+  let lastTick = input.origin.tick, lastTime = input.originTime, historyBytes = 0;
   for (const event of input.events) {
     validateEvent(event, input.origin, world.tick);
+    historyBytes += jsonBytes(event);
+    if (historyBytes > SESSION_LIMITS.historyBytes) throw new Error('Intervention payload exceeds 8 MiB');
     if (event.tick < lastTick || event.time < lastTime || event.time > input.elapsedTime) throw new Error('Interventions are not chronological');
     lastTick = event.tick; lastTime = event.time;
   }
   if (world.hash() !== input.finalHash) throw new Error('Session checkpoint fingerprint does not match');
   const session = new ExperimentSession(world, { guarded: input.guarded });
   session.elapsedTime = input.elapsedTime; session.timeFromSeed = input.timeFromSeed;
-  session.origin = copy(input.origin); session.originTime = input.originTime; session.events = copy(input.events); return session;
+  session.origin = copy(input.origin); session.originTime = input.originTime; session.events = copy(input.events); session._historyBytes = historyBytes; return session;
 }
 
 /** Loading checks state integrity; explicit replay separately verifies the recorded history. */
@@ -187,6 +203,7 @@ function prepareReplay(input) {
 function applyReplayEvent(session, event) {
   if (session.elapsedTime !== event.time) throw new Error('Intervention model time does not match replay');
   if (event.type === 'parameter') session.setParameter(event.key, event.value);
+  else if (event.type === 'stencil') session.stamp(event.stencil, event.x, event.y);
   else session.paint(event.x, event.y, event.radius, event.value, event.channel);
 }
 function finishReplay(saved, session) {

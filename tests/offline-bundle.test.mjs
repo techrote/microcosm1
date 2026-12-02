@@ -38,6 +38,7 @@ test('offline delivery is byte-reproducible and embeds every actual Atlas image 
     assert.equal(first,second);assert.deepEqual(a,b);assert.ok(a.atlasCount>=7);assert.ok(a.moduleCount>=15);
     const json=first.match(/<script id="microcosm-package" type="application\/json">([\s\S]*?)<\/script>/)[1],pack=JSON.parse(json);
     assert.equal(pack.atlas.length,a.atlasCount);assert.equal(Object.keys(pack.thumbnails).length,a.atlasCount);
+    assert.equal(pack.stencils.length,6);assert.equal(a.stencilCount,6);assert.equal(Object.keys(a.stencilSourceHashes).length,6);
     for(const definition of pack.atlas){const image=Buffer.from(pack.thumbnails[definition.id].split(',')[1],'base64');assert.equal(image.subarray(1,4).toString('ascii'),'PNG');}
     assert.equal(pack.modules['src/engine/chemistry.mjs'].source,await readFile(join(root,'src/engine/chemistry.mjs'),'utf8'));
     assert.ok(!first.includes('src="src/ui/app.mjs"'));assert.ok(!first.includes('href="styles/laboratory.css"'));

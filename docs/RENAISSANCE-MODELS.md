@@ -117,7 +117,7 @@ All arrivals accumulate before field publication. Passable neighbours exchange n
 R^*=D+\rho S(1-D),\qquad C=R^*(1-\exp(-\eta N)),
 \]
 
-where N is the arrival count and C the actual consumed amount. Remaining nutrient is `R*-C`. The `intake` inspection field saves C per site, so checkpointed functional intake measurements survive restoration. It is not merely a count of interesting movement.
+where N is the arrival count and C the actual consumed amount. Remaining nutrient is `R*-C`. The `intake` inspection field saves C per site, so checkpointed functional intake measurements survive restoration. The model metric `meanIntake` is the sum of that field divided by the fixed agent count: nutrient units per agent per tick, not an average over lattice sites. It is not merely a count of interesting movement.
 
 Trail deposition uses the saturating increment `1-exp(-(deposit*N+foodTrail*C))`. Thus feeding contributes explicitly to environmental signalling. `deposit` is a separately labelled resource-independent baseline; setting it to zero makes complete starvation stop new food-dependent trail construction. Supply can be disabled with `recharge=0` to inspect a finite closed nutrient inventory.
 

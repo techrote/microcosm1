@@ -1,4 +1,5 @@
 import { readAtlas } from './atlas-source.mjs';
+import { validateStencil } from '../src/engine/stencils.mjs';
 /** Self-contained delivery with native Blob modules for the page and a closed
  * factory bundle for its classic Worker. Numerical function bodies remain unchanged.
  * Only our static, relative, named-import/export DAG is supported; unsupported
@@ -92,7 +93,7 @@ function bootstrapOffline() {
     const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
     urls.set(id,url);building.delete(id);return url;
   }
-  globalThis.__MICROCOSM_OFFLINE__={atlas:pack.atlas,thumbnails:pack.thumbnails,workerURL:URL.createObjectURL(new Blob([pack.workerSource],{type:'text/javascript'})),workerType:'classic'};
+  globalThis.__MICROCOSM_OFFLINE__={atlas:pack.atlas,thumbnails:pack.thumbnails,stencils:pack.stencils,workerURL:URL.createObjectURL(new Blob([pack.workerSource],{type:'text/javascript'})),workerType:'classic'};
   import(moduleURL('src/ui/app.mjs')).catch(error=>{
     console.error(error);
     document.getElementById('app').textContent='The offline laboratory could not start: '+error.message;
@@ -115,12 +116,18 @@ export async function buildOffline(root,destination) {
     const image=await readFile(resolve(root,'atlas/thumbnails',definition.id+'.png'));
     thumbnails[definition.id]='data:image/png;base64,'+image.toString('base64');
   }
-  const payload=JSON.stringify({schemaVersion:1,modules,atlas,thumbnails,workerSource:workerBundle(modules)}).replaceAll('<','\\u003c');
+  const stencilIndex=JSON.parse(await readFile(resolve(root,'atlas/stencils/index.json'),'utf8')),stencils=[],stencilSourceHashes={};
+  for(const entry of stencilIndex.entries){
+    if(!/^[-a-zA-Z0-9_]+\.stencil\.json$/.test(entry.file))throw new Error('Invalid packaged stencil filename');
+    const bytes=await readFile(resolve(root,'atlas/stencils',entry.file));
+    stencils.push({id:entry.id,name:entry.name,stencil:validateStencil(bytes.toString('utf8'))});stencilSourceHashes['atlas/stencils/'+entry.file]=sha256(bytes);
+  }
+  const payload=JSON.stringify({schemaVersion:1,modules,atlas,thumbnails,stencils,workerSource:workerBundle(modules)}).replaceAll('<','\\u003c');
   const styleTag='<link rel="stylesheet" href="styles/laboratory.css">';
   const scriptTag='<script type="module" src="src/ui/app.mjs"></script>';
   if(!index.includes(styleTag)||!index.includes(scriptTag))throw new Error('Offline build could not locate canonical style/script entries');
   const html=index.replace(styleTag,'<style>'+css+'</style>').replace(scriptTag,`<script id="microcosm-package" type="application/json">${payload}</script><script>(${bootstrapOffline.toString()})();</script>`);
-  const manifest={schemaVersion:1,format:'single-file-module-laboratory',pageModules:'native-es-modules',workerModules:'closed-factories',file:'MICROCOSM.html',bytes:Buffer.byteLength(html),sha256:sha256(html),atlasCount:atlas.length,moduleCount:Object.keys(modules).length,sourceModules:Object.fromEntries(Object.entries(modules).map(([id,data])=>[id,data.sha256]))};
+  const manifest={schemaVersion:1,format:'single-file-module-laboratory',pageModules:'native-es-modules',workerModules:'closed-factories',file:'MICROCOSM.html',bytes:Buffer.byteLength(html),sha256:sha256(html),atlasCount:atlas.length,stencilCount:stencils.length,moduleCount:Object.keys(modules).length,sourceModules:Object.fromEntries(Object.entries(modules).map(([id,data])=>[id,data.sha256])),stencilSourceHashes};
   await mkdir(destination,{recursive:true});
   await writeFile(resolve(destination,'MICROCOSM.html'),html);
   await writeFile(resolve(destination,'offline-manifest.json'),JSON.stringify(manifest,null,2)+'\n');

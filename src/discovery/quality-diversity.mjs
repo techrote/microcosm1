@@ -9,7 +9,7 @@ const SCHEMA = 'microcosm/quality-diversity';
 const clone = value => JSON.parse(JSON.stringify(value));
 const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, value));
 const pause = () => new Promise(resolve => setTimeout(resolve, 0));
-const descriptorAxes = (family, objective) => ({
+export const descriptorAxes = (family, objective) => ({
   'phase-ocean': ['localCoherence', 'defects'], 'chemical-weather': ['resourceContrast', 'coarseOrganization'],
   'symbiotic-matter': ['coexistence', 'populationMass'], 'memory-excitable': ['storedHistory', 'historyContrast'],
   'foraging-garden': objective === 'persistent-resource-network' ? ['minimumConnectivity', 'maximumCoverage']
